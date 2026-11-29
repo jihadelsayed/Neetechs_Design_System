@@ -1,4 +1,4 @@
-# Neetechs brand palette — softer navy
+# Neetechs brand palette — obsidian
 
 This document defines the default visual language in `@neetechs/ui`. It is a color-token refresh, not a replacement for the shared appearance controller. Applications consume the library’s semantic `--nt-*` tokens instead of copying these hexadecimal values.
 
@@ -6,15 +6,15 @@ This document defines the default visual language in `@neetechs/ui`. It is a col
 
 | Role | Token | Value |
 | --- | --- | --- |
-| Page canvas | `--nt-bg-app` | `#202d42` |
-| Sidebar | `--nt-bg-sidebar` | `#182337` |
-| Card surface | `--nt-bg-surface` | `#34445d` |
-| Raised panel / overlay | `--nt-bg-surface-raised` | `#445772` |
+| Page canvas | `--nt-bg-app` | `#0b0e14` |
+| Sidebar | `--nt-bg-sidebar` | `#111622` |
+| Card surface | `--nt-bg-surface` | `#161c2a` |
+| Raised panel / overlay | `--nt-bg-surface-raised` | `#1e2638` |
 | Blue product action | `--nt-accent` | `#528ef5` |
 | AI decorative lavender | `--nt-color-ai-lavender` | `#a78bfa` |
 | Readable AI text | `--nt-ai-fg` | `#ddd6fe` |
 | Primary text | `--nt-text-primary` | `#f8fafc` |
-| Secondary text | `--nt-text-secondary` | `#d8e3f0` |
+| Secondary text | `--nt-text-secondary` | `#b6c2d2` |
 
 `--nt-color-brand-blue` and `--nt-color-ai-lavender` are primitive palette identifiers. Components should consume their semantic roles instead. Light mode retains its existing airy neutral backgrounds, with an accessible blue primary action.
 
@@ -29,7 +29,7 @@ This document defines the default visual language in `@neetechs/ui`. It is a col
 
 ## Preferences and rollout
 
-The default appearance preference is `{ theme: 'system', accent: 'blue', density: 'comfortable', reduceMotion: 'system', highContrast: 'system' }`. The resolved dark theme uses the new navy surfaces; `system` still honors OS light/dark, and the light theme remains available. High contrast and reduced motion stay independent.
+The default appearance preference is `{ theme: 'system', accent: 'blue', density: 'comfortable', reduceMotion: 'system', highContrast: 'system' }`. The resolved dark theme uses the obsidian surfaces; `system` still honors OS light/dark, and the light theme remains available. High contrast and reduced motion stay independent.
 
 The existing `orange`, `green`, `purple`, and `neutral` accent options remain supported. **Saved backend or cookie preferences outrank new defaults** and are not silently reset. Consumers must update their `@neetechs/ui` dependency to use this palette; apps with hard-coded colors or separate CSS themes will not automatically adopt it.
 

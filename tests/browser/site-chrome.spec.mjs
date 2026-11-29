@@ -135,6 +135,21 @@ test.describe('desktop', () => {
     expect(layering.card).toBe('auto');
   });
 
+  test('layered shell reserves wrapped header space and confines page z-index', async ({ page }) => {
+    await load(page);
+    await page.evaluate(() => {
+      document.body.innerHTML = '<div class="nt-app-shell nt-app-shell--layered"><aside class="nt-app-shell__sidebar"></aside><div class="nt-app-shell__main"><header class="nt-app-shell__header" id="layer-header" style="height:100px;background:var(--nt-bg-sidebar)"><button id="layer-target">Navigation</button></header><main class="nt-app-shell__content" id="layer-page" style="min-height:1600px"><div id="layer-intruder" style="position:fixed;inset:0;z-index:99999;background:transparent"></div></main></div></div>';
+    });
+    const geometry = await page.evaluate(() => {
+      const header = document.querySelector('#layer-header').getBoundingClientRect();
+      const content = document.querySelector('#layer-page').getBoundingClientRect();
+      return { bottom: header.bottom, top: content.top };
+    });
+    expect(geometry.top).toBeGreaterThanOrEqual(geometry.bottom);
+    await page.evaluate(() => window.scrollTo({top: 300, behavior: 'instant'}));
+    expect(await hitTestCenter(page.locator('#layer-target'))).toBe(true);
+  });
+
   test('account dropdown: identity, roving actions, Escape and outside click', async ({ page }) => {
     await load(page);
     const trigger = page.locator('#account-trigger');

@@ -78,8 +78,8 @@
   --nt-glass-highlight: rgba(255, 255, 255, 0.09);
   --nt-glass-item-bg: transparent;
   --nt-glass-item-hover: rgba(255, 255, 255, 0.08);
-  --nt-glass-selected-bg: #f59e0b;
-  --nt-glass-selected-fg: #0b0e14;
+  --nt-glass-selected-bg: var(--nt-accent);
+  --nt-glass-selected-fg: var(--nt-accent-contrast);
   --nt-glass-ambient-start: rgba(245, 158, 11, 0.10);
   --nt-glass-ambient-end: rgba(56, 189, 248, 0.06);
   --nt-glass-backdrop: #0b0e14;
