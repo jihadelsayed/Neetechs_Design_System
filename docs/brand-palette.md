@@ -34,3 +34,14 @@ The default appearance preference is `{ theme: 'system', accent: 'blue', density
 The existing `orange`, `green`, `purple`, and `neutral` accent options remain supported. **Saved backend or cookie preferences outrank new defaults** and are not silently reset. Consumers must update their `@neetechs/ui` dependency to use this palette; apps with hard-coded colors or separate CSS themes will not automatically adopt it.
 
 Use semantic tokens and the shared appearance controller. Validate readability on the raised surface as well as the canvas; the brand blue uses a dark foreground for action-button text.
+
+## Obsidian palette refresh (next release)
+
+The dark theme now uses canvas #0B0E14, chrome #111622, card #161C2A,
+raised #1E2638 and border #262E40. The existing orange preference maps to
+amber #F59E0B with dark foreground; the default blue and persisted accent
+preferences remain intact. Metadata uses #94A3B8 rather than #64748B for
+readability. Light and high-contrast themes are unchanged. The compact
+`.nt-brand-mark` is the default for named products using ntCreateHeaderBrand;
+the main website and explicit custom logo URLs retain their existing imagery.
+Consumers must remove hard-coded navy surface bridges to inherit the palette.

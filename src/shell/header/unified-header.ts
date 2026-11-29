@@ -58,7 +58,7 @@ export function ntRenderHeader(config: NtHeaderConfig): string {
   const logo = safeUrl(brand.logoUrl);
   const brandHref = safeUrl(brand.href);
   const brandName = escapeHtml(brand.label) + (brand.appName ? ` ${escapeHtml(brand.appName)}` : '');
-  const logoMarkup = logo ? `<img class="nt-header__logo" src="${escapeHtml(logo)}" alt="">` : '';
+  const logoMarkup = logo ? `<img class="nt-header__logo" src="${escapeHtml(logo)}" alt="">` : brand.monogram ? '<span class="nt-brand-mark" aria-hidden="true">N</span>' : '';
   const brandText = `<span class="nt-header__title-group"><span class="nt-header__brand-name">${brandName}</span>${brand.subtitle ? `<span class="nt-header__subtitle">${escapeHtml(brand.subtitle)}</span>` : ''}</span>`;
   const brandContent = `${logoMarkup}${brandText}`;
   const brandMarkup = brandHref ? `<a class="nt-header__brand" data-nt-header-item="brand" href="${escapeHtml(brandHref)}"${brand.internal ? ' data-nt-header-internal' : ''}>${brandContent}</a>` : `<span class="nt-header__brand">${brandContent}</span>`;

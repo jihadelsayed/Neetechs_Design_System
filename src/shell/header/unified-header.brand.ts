@@ -16,11 +16,13 @@ export interface NtHeaderBrandOptions {
 
 /** Construct the common brand without relying on browser globals or app routing. */
 export function ntCreateHeaderBrand(options: NtHeaderBrandOptions = {}): NtHeaderBrand {
-  const logoUrl = options.logoUrl === undefined ? NT_HEADER_LOGO_URL : options.logoUrl;
+  const monogram = options.logoUrl === undefined && !!options.appName;
+  const logoUrl = options.logoUrl === undefined ? (monogram ? null : NT_HEADER_LOGO_URL) : options.logoUrl;
   return {
     label: NT_HEADER_BRAND_NAME,
     href: options.href ?? 'https://neetechs.com/',
     ...(logoUrl === null ? {} : { logoUrl }),
+    ...(monogram ? { monogram: true } : {}),
     ...(options.appName === undefined ? {} : { appName: options.appName }),
     ...(options.subtitle === undefined ? {} : { subtitle: options.subtitle }),
     ...(options.internal === undefined ? {} : { internal: options.internal }),

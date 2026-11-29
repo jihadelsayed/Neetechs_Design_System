@@ -151,3 +151,29 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Explicit page boundary. Global overlays must be siblings of this region
+ * (or portaled to body), never children. Local dropdowns remain local. */
+.nt-layer-content {
+  position: relative;
+  isolation: isolate;
+  z-index: var(--nt-z-base);
+  min-width: 0;
+}
+
+/* Compact canonical product mark; decorative when paired with brand text. */
+.nt-brand-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--nt-radius-md);
+  background: #111622;
+  color: #f59e0b;
+  font: 800 1.25rem/1 var(--nt-font-sans);
+}
+@media (forced-colors: active) {
+  .nt-brand-mark { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+}

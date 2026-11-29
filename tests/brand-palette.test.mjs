@@ -21,14 +21,14 @@ test('defaults to blue without overriding a persisted user appearance', () => {
   assert.equal(NT_DEFAULT_APPEARANCE_PREFERENCE.theme, 'system');
 });
 
-test('soft navy semantic palette remains centralized in the dark theme', async () => {
+test('obsidian semantic palette remains centralized in the dark theme', async () => {
   const dark = await read('src/styles/themes/dark.css');
   const colors = await read('src/styles/tokens/color.css');
   for (const [role, value] of Object.entries({
-    '--nt-bg-app': '#202d42',
-    '--nt-bg-sidebar': '#182337',
-    '--nt-bg-surface': '#34445d',
-    '--nt-bg-surface-raised': '#445772',
+    '--nt-bg-app': '#0b0e14',
+    '--nt-bg-sidebar': '#111622',
+    '--nt-bg-surface': '#161c2a',
+    '--nt-bg-surface-raised': '#1e2638',
   })) {
     assert.ok(dark.includes(`${role}: ${value};`), `${role} should use ${value}`);
   }
@@ -45,8 +45,14 @@ test('legacy orange remains selectable in light and dark themes', async () => {
 });
 
 test('default dark brand colors meet key contrast targets', () => {
-  assert.ok(contrastRatio('#f8fafc', '#445772') >= 4.5, 'raised text must be readable');
-  assert.ok(contrastRatio('#d8e3f0', '#445772') >= 4.5, 'secondary text must be readable');
+  assert.ok(contrastRatio('#f8fafc', '#1e2638') >= 4.5, 'raised text must be readable');
+  assert.ok(contrastRatio('#b6c2d2', '#1e2638') >= 4.5, 'secondary text must be readable');
   assert.ok(contrastRatio('#101c31', '#528ef5') >= 4.5, 'button text must be readable');
-  assert.ok(contrastRatio('#ddd6fe', '#445772') >= 4.5, 'AI text must be readable on raised panels');
+  assert.ok(contrastRatio('#ddd6fe', '#1e2638') >= 4.5, 'AI text must be readable on raised panels');
+});
+
+test('amber controls and metadata remain readable', () => {
+  assert.ok(contrastRatio('#94a3b8', '#1e2638') >= 4.5);
+  assert.ok(contrastRatio('#0b0e14', '#f59e0b') >= 4.5);
+  assert.ok(contrastRatio('#0b0e14', '#d97706') >= 4.5);
 });

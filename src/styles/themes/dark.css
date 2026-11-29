@@ -3,17 +3,17 @@
   color-scheme: dark;
 
   /* App backgrounds */
-  --nt-bg-app: #202d42;
-  --nt-bg-shell: #202d42;
-  --nt-bg-sidebar: #182337;
-  --nt-bg-header: rgba(24, 35, 55, 0.92);
+  --nt-bg-app: #0b0e14;
+  --nt-bg-shell: #0b0e14;
+  --nt-bg-sidebar: #111622;
+  --nt-bg-header: #111622;
 
   /* Surfaces */
-  --nt-bg-surface: #34445d;
-  --nt-bg-surface-muted: #293950;
-  --nt-bg-surface-raised: #445772;
-  --nt-bg-surface-hover: #40526b;
-  --nt-bg-surface-active: #4a5f7c;
+  --nt-bg-surface: #161c2a;
+  --nt-bg-surface-muted: #111622;
+  --nt-bg-surface-raised: #1e2638;
+  --nt-bg-surface-hover: #1e2638;
+  --nt-bg-surface-active: #262e40;
   --nt-bg-backdrop: rgba(9, 16, 29, 0.68);
   --nt-bg-inverse: var(--nt-color-gray-50);
   --nt-bg-surface-subtle: var(--nt-bg-surface-hover);
@@ -21,29 +21,29 @@
   --nt-bg-surface-sunken: var(--nt-bg-shell);
 
   /* Borders */
-  --nt-border-subtle: rgba(202, 217, 237, 0.2);
-  --nt-border-muted: rgba(202, 217, 237, 0.27);
-  --nt-border-strong: rgba(202, 217, 237, 0.42);
+  --nt-border-subtle: #262e40;
+  --nt-border-muted: #374257;
+  --nt-border-strong: #58657a;
   --nt-border-interactive: rgba(82, 142, 245, 0.6);
   --nt-border-default: var(--nt-border-muted);
   --nt-border-selected: var(--nt-border-interactive);
 
   /* Text */
   --nt-text-primary: #f8fafc;
-  --nt-text-secondary: #d8e3f0;
-  --nt-text-muted: #d1e0f2;
-  --nt-text-subtle: #cbd9ea;
+  --nt-text-secondary: #b6c2d2;
+  --nt-text-muted: #94a3b8;
+  --nt-text-subtle: #94a3b8;
   --nt-text-disabled: rgba(216, 227, 240, 0.52);
   --nt-text-inverse: #020617;
-  --nt-text-link: #bfdbfe;
-  --nt-text-link-hover: #dbeafe;
+  --nt-text-link: #38bdf8;
+  --nt-text-link-hover: #7dd3fc;
   --nt-text-on-accent: var(--nt-accent-contrast);
   --nt-text-on-danger: var(--nt-bg-app);
 
   /* Icons */
   --nt-icon-primary: #f8fafc;
-  --nt-icon-secondary: #d8e3f0;
-  --nt-icon-muted: #cbd9ea;
+  --nt-icon-secondary: #b6c2d2;
+  --nt-icon-muted: #94a3b8;
   --nt-icon-disabled: rgba(216, 227, 240, 0.48);
 
   /* Accent */
@@ -72,17 +72,17 @@
   /* Glass material: opt-in translucent navigation and floating surfaces.
    * --nt-glass-backdrop is the frame color glass sits on; text over glass
    * keeps the --nt-text-* contrast because the tint stays mostly opaque. */
-  --nt-glass-bg: rgba(28, 44, 84, 0.46);
-  --nt-glass-bg-strong: rgba(24, 37, 66, 0.86);
-  --nt-glass-border: rgba(148, 178, 255, 0.24);
+  --nt-glass-bg: rgba(17, 22, 34, 0.88);
+  --nt-glass-bg-strong: #111622;
+  --nt-glass-border: #374257;
   --nt-glass-highlight: rgba(255, 255, 255, 0.09);
   --nt-glass-item-bg: transparent;
   --nt-glass-item-hover: rgba(255, 255, 255, 0.08);
-  --nt-glass-selected-bg: #eef3fc;
-  --nt-glass-selected-fg: #0b1324;
-  --nt-glass-ambient-start: rgba(56, 108, 246, 0.42);
-  --nt-glass-ambient-end: rgba(99, 102, 241, 0.3);
-  --nt-glass-backdrop: #0a1226;
+  --nt-glass-selected-bg: #f59e0b;
+  --nt-glass-selected-fg: #0b0e14;
+  --nt-glass-ambient-start: rgba(245, 158, 11, 0.10);
+  --nt-glass-ambient-end: rgba(56, 189, 248, 0.06);
+  --nt-glass-backdrop: #0b0e14;
 
   /* Scrollbar */
   --nt-scrollbar-size: 0.75rem;
@@ -91,25 +91,25 @@
   --nt-scrollbar-thumb-hover: rgba(202, 217, 237, 0.48);
 
   /* Semantic states */
-  --nt-success: var(--nt-color-green-400);
-  --nt-success-bg: rgba(34, 197, 94, 0.12);
-  --nt-success-border: rgba(34, 197, 94, 0.28);
+  --nt-success: #10b981;
+  --nt-success-bg: rgba(16, 185, 129, 0.12);
+  --nt-success-border: rgba(16, 185, 129, 0.35);
   --nt-success-text: #bbf7d0;
 
-  --nt-warning: var(--nt-color-yellow-400);
-  --nt-warning-bg: rgba(234, 179, 8, 0.12);
-  --nt-warning-border: rgba(234, 179, 8, 0.28);
+  --nt-warning: #fb923c;
+  --nt-warning-bg: rgba(251, 146, 60, 0.12);
+  --nt-warning-border: rgba(251, 146, 60, 0.35);
   --nt-warning-text: #fef08a;
 
-  --nt-danger: var(--nt-color-red-400);
+  --nt-danger: #ef4444;
   --nt-danger-bg: rgba(239, 68, 68, 0.12);
   --nt-danger-bg-hover: rgba(239, 68, 68, 0.18);
   --nt-danger-border: rgba(239, 68, 68, 0.28);
   --nt-danger-text: #fecaca;
 
-  --nt-info: var(--nt-color-blue-400);
-  --nt-info-bg: rgba(59, 130, 246, 0.12);
-  --nt-info-border: rgba(59, 130, 246, 0.28);
+  --nt-info: #38bdf8;
+  --nt-info-bg: rgba(56, 189, 248, 0.12);
+  --nt-info-border: rgba(56, 189, 248, 0.35);
   --nt-info-text: #bfdbfe;
 
   --nt-neutral: var(--nt-color-gray-400);
@@ -122,11 +122,11 @@
   --nt-border-disabled: rgba(148, 163, 184, 0.12);
 
   /* Controls */
-  --nt-control-bg: #293950;
-  --nt-control-bg-hover: #34445d;
-  --nt-control-bg-active: #40526b;
-  --nt-control-border: rgba(202, 217, 237, 0.52);
-  --nt-control-border-hover: rgba(202, 217, 237, 0.68);
+  --nt-control-bg: #111622;
+  --nt-control-bg-hover: #161c2a;
+  --nt-control-bg-active: #1e2638;
+  --nt-control-border: #64748b;
+  --nt-control-border-hover: #94a3b8;
   --nt-control-border-focus: var(--nt-focus-ring);
 
   /* Interactive surfaces and actions */
@@ -217,7 +217,7 @@
 
   /* Document preview: printed paper stays paper-colored in every theme;
    * only the surrounding canvas follows the theme. */
-  --nt-document-canvas: #162033;
+  --nt-document-canvas: #111622;
   --nt-document-paper: #ffffff;
   --nt-document-ink: #141b24;
   --nt-document-ink-muted: #46505e;

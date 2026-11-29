@@ -8,6 +8,8 @@ export interface NtHeaderBrand {
   readonly label: string;
   readonly href: string;
   readonly logoUrl?: string;
+  /** Compact Neetechs product mark when no custom image is supplied. */
+  readonly monogram?: boolean;
   readonly appName?: string;
   readonly subtitle?: string;
   /** Allow the application router to handle unmodified internal link clicks. */

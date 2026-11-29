@@ -38,3 +38,10 @@ test('explicit custom brand remains supported', () => {
   assert.equal((html.match(/Public profile/g) || []).length, 2);
   assert.equal((html.match(/src="\/profile.png"/g) || []).length, 2);
 });
+
+test('product header and drawer share the compact mark by default', () => {
+  const brand = ntCreateHeaderBrand({appName: 'Apply'});
+  assert.equal(brand.monogram, true);
+  assert.equal('logoUrl' in brand, false);
+  assert.equal((render(brand).match(/class="nt-brand-mark"/g) || []).length, 2);
+});

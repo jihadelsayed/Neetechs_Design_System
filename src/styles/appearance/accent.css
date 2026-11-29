@@ -1,5 +1,5 @@
 /* Product accent maps only product interaction roles. Status, AI and financial roles are independent. */
-/* Orange remains an opt-in legacy accent, not the default brand color. */
+/* Orange preference maps to the amber brand treatment in dark mode. */
 [data-nt-theme='light'][data-nt-accent='orange'] {
   --nt-accent: var(--nt-color-orange-600);
   --nt-accent-hover: var(--nt-color-orange-500);
@@ -21,23 +21,23 @@
 }
 
 [data-nt-theme='dark'][data-nt-accent='orange'] {
-  --nt-accent: var(--nt-color-orange-500);
-  --nt-accent-hover: var(--nt-color-orange-400);
-  --nt-accent-active: var(--nt-color-orange-600);
-  --nt-accent-muted: rgba(249, 115, 22, 0.14);
-  --nt-accent-subtle: rgba(249, 115, 22, 0.08);
-  --nt-accent-text: #fff7ed;
-  --nt-accent-contrast: #111827;
-  --nt-text-link: var(--nt-color-orange-200);
-  --nt-text-link-hover: var(--nt-color-orange-100);
-  --nt-action-primary-bg: var(--nt-color-orange-500);
-  --nt-action-primary-hover: var(--nt-color-orange-400);
-  --nt-action-primary-pressed: var(--nt-color-orange-600);
-  --nt-action-primary-border: var(--nt-color-orange-500);
-  --nt-focus-ring: rgba(249, 115, 22, 0.72);
-  --nt-focus-ring-muted: rgba(249, 115, 22, 0.28);
-  --nt-selection-bg: rgba(249, 115, 22, 0.32);
-  --nt-selection-fg: #fff7ed;
+  --nt-accent: #f59e0b;
+  --nt-accent-hover: #d97706;
+  --nt-accent-active: #d97706;
+  --nt-accent-muted: rgba(245, 158, 11, 0.18);
+  --nt-accent-subtle: rgba(245, 158, 11, 0.10);
+  --nt-accent-text: #fde68a;
+  --nt-accent-contrast: #0b0e14;
+  --nt-text-link: #38bdf8;
+  --nt-text-link-hover: #7dd3fc;
+  --nt-action-primary-bg: var(--nt-accent);
+  --nt-action-primary-hover: var(--nt-accent-hover);
+  --nt-action-primary-pressed: var(--nt-accent-active);
+  --nt-action-primary-border: var(--nt-accent);
+  --nt-focus-ring: #f59e0b;
+  --nt-focus-ring-muted: rgba(245, 158, 11, 0.28);
+  --nt-selection-bg: rgba(245, 158, 11, 0.25);
+  --nt-selection-fg: #fde68a;
 }
 
 

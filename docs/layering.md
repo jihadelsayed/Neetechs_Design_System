@@ -51,3 +51,14 @@ alias of `--nt-z-raised`.
 navbar and account panels are the topmost element at their center point even
 over positioned and hovered cards, that they stay inside the viewport, and the
 computed z-index of header (200), panel (400), and cards (`auto`).
+
+## Consumer isolation migration
+
+Use `.nt-layer-content` on a page-only region or `.nt-app-shell--layered`
+on a shell after auditing overlay placement. The content stacking context
+contains accidental high z-index descendants, but also contains local overlays.
+Keep global drawers, dialogs and toasts outside the isolated content boundary.
+Never use a global `header { z-index: ... }` selector. The sticky shell header
+owns its own layer and the grid reserves at least the header height, expanding
+for wrapped controls. Do not add a second fixed header or compensate with
+negative margins. The existing numeric layer scale is unchanged.
