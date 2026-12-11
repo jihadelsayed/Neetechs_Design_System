@@ -184,8 +184,19 @@ function applyInlineExtras(doc: Document, win: Window, extras: NtInlineAppearanc
   if (!style || typeof style.setProperty !== 'function') return;
   const stored = record.branding && typeof record.branding === 'object' ? (record.branding as Record<string, unknown>) : {};
   const brand: Record<string, unknown> = { ...extras.branding, ...stored };
-  const text = (value: unknown): string | null =>
-    typeof value === 'string' && value.length <= 200 && !/[;{}<>\\]|url\s*\(/i.test(value) ? value : null;
+  // Same rules as ntIsSafeTokenValue, kept inline because this function is serialized.
+  const allowed = ['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix',
+    'var', 'calc', 'min', 'max', 'clamp', 'round', 'mod', 'rem', 'abs', 'sign'];
+  const text = (value: unknown): string | null => {
+    if (typeof value !== 'string' || value.trim() === '' || value.length > 200 || /[;{}<>\\"&@]|javascript:/i.test(value)) {
+      return null;
+    }
+    const calls = value.match(/[a-z-]*\s*\(/gi) || [];
+    for (let index = 0; index < calls.length; index += 1) {
+      if (allowed.indexOf((calls[index] as string).replace(/[\s(]/g, '').toLowerCase()) === -1) return null;
+    }
+    return value;
+  };
   const id = typeof record.customTheme === 'string' ? record.customTheme : null;
   const custom = id && Object.prototype.hasOwnProperty.call(extras.themes, id) ? extras.themes[id] : null;
   if (custom && !highContrast && custom.base === state.theme) {

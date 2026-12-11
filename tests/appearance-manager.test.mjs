@@ -324,3 +324,17 @@ test('renderers escape labels and the header bridge routes theme actions', () =>
 test('nt-prefixed aliases point at the existing implementations', () => {
   assert.equal(ntCreateAppearanceController, createAppearanceController);
 });
+
+test('token values reject resource-loading functions and attribute-breaking characters', async () => {
+  const { ntIsSafeTokenValue, ntSerializeAppearanceStyle, ntValidateBranding } = await import('../dist/appearance/index.js');
+  for (const value of [
+    'image-set("https://example.test/a.png" 1x)', 'cross-fade(red, blue)', 'image(red)', 'src(x)', 'element(#a)',
+    'paint(worklet)', 'url(x)', 'URL (x)', 'expression(alert(1))', 'red" onmouseover="x', 'a&quot;b', '@import x', 'a' + String.fromCharCode(92) + '61',
+  ]) assert.equal(ntIsSafeTokenValue(value), false, value);
+  for (const value of ['#0f766e', 'rgb(1 2 3 / 50%)', 'color-mix(in srgb, var(--nt-accent) 20%, transparent)', 'calc(1rem + 2px)', '0.5rem'])
+    assert.equal(ntIsSafeTokenValue(value), true, value);
+  assert.equal(ntSerializeAppearanceStyle({ '--nt-a': 'red', '--nt-b': 'x" onclick="y', 'color': 'red' }), '--nt-a: red');
+  const branding = ntValidateBranding({ fontFamily: '"Inter", sans-serif' });
+  assert.equal(branding.value.fontFamily, undefined, 'double-quoted font stacks are rejected');
+  assert.equal(ntValidateBranding({ fontFamily: "'Segoe UI', sans-serif" }).value.fontFamily, "'Segoe UI', sans-serif");
+});

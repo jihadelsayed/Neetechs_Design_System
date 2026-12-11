@@ -31,8 +31,24 @@ const TOKEN_NAME = /^--nt-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PRIMITIVE_TOKEN = /^--nt-(?:color|space|shadow)-/;
 /** Brand inputs belong to branding, not themes, so precedence stays defined. */
 const BRAND_INPUT_TOKEN = /^--nt-brand-(?:primary|primary-contrast|accent)$/;
-const UNSAFE_VALUE = /[;{}<>\\]|url\s*\(|expression\s*\(|@import|javascript:/i;
-const FONT_FAMILY = /^[\p{L}\p{N} ,'"_.-]{1,200}$/u;
+/**
+ * Characters that could end a declaration, a rule, an HTML attribute or an
+ * element, or start an at-rule or escape sequence. Values that pass contain
+ * none of them, so they are safe inside a double-quoted style attribute.
+ */
+const UNSAFE_CHARACTERS = /[;{}<>\\"&@]|javascript:/i;
+/**
+ * CSS functions a token value may call. Every other function is rejected,
+ * including all that can load a resource (url, image-set, cross-fade, image,
+ * src, element, paint) or run script (expression).
+ */
+const SAFE_FUNCTIONS = new Set([
+  'rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix',
+  'var', 'calc', 'min', 'max', 'clamp', 'round', 'mod', 'rem', 'abs', 'sign',
+]);
+const FUNCTION_CALL = /([a-z-]*)\s*\(/gi;
+/** Font stacks quote names with single quotes; double quotes are rejected (attribute safety). */
+const FONT_FAMILY = /^[\p{L}\p{N} ,'_.-]{1,200}$/u;
 const MAX_TOKENS = 200;
 const MAX_VALUE_LENGTH = 200;
 
@@ -46,7 +62,13 @@ export function ntIsValidThemeId(value: unknown): value is string {
 
 /** A token value is safe when it is a short declaration value with no escape hatch. */
 export function ntIsSafeTokenValue(value: unknown): value is string {
-  return typeof value === 'string' && value.trim() !== '' && value.length <= MAX_VALUE_LENGTH && !UNSAFE_VALUE.test(value);
+  if (typeof value !== 'string' || value.trim() === '' || value.length > MAX_VALUE_LENGTH || UNSAFE_CHARACTERS.test(value)) {
+    return false;
+  }
+  for (const match of value.matchAll(FUNCTION_CALL)) {
+    if (!SAFE_FUNCTIONS.has((match[1] ?? '').toLowerCase())) return false;
+  }
+  return true;
 }
 
 function issue(code: NtAppearanceIssueCode, path: string, message: string, severity: 'error' | 'warning' = 'error'): NtAppearanceIssue {

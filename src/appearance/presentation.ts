@@ -1,4 +1,5 @@
 import type { NtBrandingConfig, NtThemeDefinition } from './types.js';
+import { ntIsSafeTokenValue } from './validation.js';
 
 /**
  * Pure mapping from branding and custom themes to root attributes and custom
@@ -52,9 +53,16 @@ export function ntAppearancePresentation(input: NtAppearancePresentationInput): 
   };
 }
 
-/** Serializes properties for a server-rendered `style` attribute. Values were validated upstream. */
+/**
+ * Serializes properties for a server-rendered, double-quoted `style`
+ * attribute. Values were validated upstream; every entry is checked again
+ * and dropped if its name is malformed or its value fails
+ * ntIsSafeTokenValue, so the result never contains quotes, angle brackets,
+ * ampersands, or semicolons other than the separators.
+ */
 export function ntSerializeAppearanceStyle(properties: Readonly<Record<string, string>>): string {
   return Object.entries(properties)
+    .filter(([name, value]) => /^--nt-[a-z0-9-]+$/.test(name) && ntIsSafeTokenValue(value))
     .map(([name, value]) => `${name}: ${value}`)
     .join('; ');
 }
