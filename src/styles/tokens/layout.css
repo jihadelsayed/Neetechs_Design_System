@@ -1,0 +1,27 @@
+/*
+ * Layout dimensions: application frame and content widths. These are part
+ * of the public customization contract (docs/customization.md). Override
+ * them on :root (or the element that carries data-nt-theme); every shell
+ * region reads them, so no component source needs to change.
+ */
+:root {
+  /* Application frame */
+  --nt-header-height: 4rem;
+  --nt-sidebar-width: 16rem;
+  --nt-sidebar-width-collapsed: 4.5rem;
+
+  /* Content width. --nt-content-max-width caps the main column; the
+   * reading width is for long-form text (articles, legal, docs). */
+  --nt-content-max-width: 90rem;
+  --nt-content-reading-width: 45rem;
+
+  /* Page gutters, from narrow to wide viewports */
+  --nt-page-padding-sm: var(--nt-space-4);
+  --nt-page-padding-md: var(--nt-space-6);
+  --nt-page-padding-lg: var(--nt-space-8);
+
+  /* Grid gaps */
+  --nt-grid-gap-sm: var(--nt-space-3);
+  --nt-grid-gap-md: var(--nt-space-4);
+  --nt-grid-gap-lg: var(--nt-space-6);
+}

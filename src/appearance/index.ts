@@ -84,3 +84,19 @@ export {
   ntAppearanceBootstrapScript,
 } from './inline-bootstrap.js';
 export type { NtAppearanceBootstrapScriptOptions } from './inline-bootstrap.js';
+
+export {
+  NT_BRAND_CONTRAST_CANVASES,
+  NT_CONTRAST_NON_TEXT,
+  NT_CONTRAST_TEXT_AA,
+  ntCheckBrandContrast,
+  ntContrastRatio,
+  ntParseColor,
+  ntRelativeLuminance,
+} from './contrast.js';
+export type {
+  NtBrandContrastIssue,
+  NtBrandContrastOptions,
+  NtBrandContrastReport,
+  NtRgb,
+} from './contrast.js';

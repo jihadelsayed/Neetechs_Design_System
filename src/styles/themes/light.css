@@ -116,6 +116,14 @@
   --nt-neutral-border: rgba(100, 116, 139, 0.16);
   --nt-neutral-text: #334155;
 
+  /* Highlight: secondary brand emphasis (new, featured, promoted). Never a
+   * status: success, warning and danger keep their own roles. */
+  --nt-highlight-preset: var(--nt-color-amber-700);
+  --nt-highlight: var(--nt-highlight-preset);
+  --nt-highlight-bg: rgba(180, 83, 9, 0.08);
+  --nt-highlight-border: rgba(180, 83, 9, 0.3);
+  --nt-highlight-text: var(--nt-color-amber-800);
+
   /* Disabled */
   --nt-bg-surface-disabled: rgba(100, 116, 139, 0.08);
   --nt-border-disabled: rgba(100, 116, 139, 0.12);

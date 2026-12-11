@@ -3,17 +3,17 @@
   color-scheme: dark;
 
   /* App backgrounds */
-  --nt-bg-app: #0b0e14;
-  --nt-bg-shell: #0b0e14;
-  --nt-bg-sidebar: #111622;
-  --nt-bg-header: #111622;
+  --nt-bg-app: var(--nt-color-obsidian-950);
+  --nt-bg-shell: var(--nt-color-obsidian-950);
+  --nt-bg-sidebar: var(--nt-color-obsidian-900);
+  --nt-bg-header: var(--nt-color-obsidian-900);
 
   /* Surfaces */
-  --nt-bg-surface: #161c2a;
-  --nt-bg-surface-muted: #111622;
-  --nt-bg-surface-raised: #1e2638;
-  --nt-bg-surface-hover: #1e2638;
-  --nt-bg-surface-active: #262e40;
+  --nt-bg-surface: var(--nt-color-obsidian-850);
+  --nt-bg-surface-muted: var(--nt-color-obsidian-900);
+  --nt-bg-surface-raised: var(--nt-color-obsidian-800);
+  --nt-bg-surface-hover: var(--nt-color-obsidian-800);
+  --nt-bg-surface-active: var(--nt-color-obsidian-750);
   --nt-bg-backdrop: rgba(9, 16, 29, 0.68);
   --nt-bg-inverse: var(--nt-color-gray-50);
   --nt-bg-surface-subtle: var(--nt-bg-surface-hover);
@@ -21,9 +21,9 @@
   --nt-bg-surface-sunken: var(--nt-bg-shell);
 
   /* Borders */
-  --nt-border-subtle: #262e40;
-  --nt-border-muted: #374257;
-  --nt-border-strong: #58657a;
+  --nt-border-subtle: var(--nt-color-obsidian-750);
+  --nt-border-muted: var(--nt-color-obsidian-700);
+  --nt-border-strong: var(--nt-color-obsidian-600);
   --nt-border-interactive: rgba(82, 142, 245, 0.6);
   --nt-border-default: var(--nt-border-muted);
   --nt-border-selected: var(--nt-border-interactive);
@@ -73,8 +73,8 @@
    * --nt-glass-backdrop is the frame color glass sits on; text over glass
    * keeps the --nt-text-* contrast because the tint stays mostly opaque. */
   --nt-glass-bg: rgba(17, 22, 34, 0.88);
-  --nt-glass-bg-strong: #111622;
-  --nt-glass-border: #374257;
+  --nt-glass-bg-strong: var(--nt-color-obsidian-900);
+  --nt-glass-border: var(--nt-color-obsidian-700);
   --nt-glass-highlight: rgba(255, 255, 255, 0.09);
   --nt-glass-item-bg: transparent;
   --nt-glass-item-hover: rgba(255, 255, 255, 0.08);
@@ -82,7 +82,7 @@
   --nt-glass-selected-fg: var(--nt-accent-contrast);
   --nt-glass-ambient-start: rgba(245, 158, 11, 0.10);
   --nt-glass-ambient-end: rgba(56, 189, 248, 0.06);
-  --nt-glass-backdrop: #0b0e14;
+  --nt-glass-backdrop: var(--nt-color-obsidian-950);
 
   /* Scrollbar */
   --nt-scrollbar-size: 0.75rem;
@@ -117,14 +117,22 @@
   --nt-neutral-border: rgba(148, 163, 184, 0.2);
   --nt-neutral-text: #cbd5e1;
 
+  /* Highlight: secondary brand emphasis (new, featured, promoted). Never a
+   * status: success, warning and danger keep their own roles. */
+  --nt-highlight-preset: var(--nt-color-amber-400);
+  --nt-highlight: var(--nt-highlight-preset);
+  --nt-highlight-bg: rgba(251, 191, 36, 0.12);
+  --nt-highlight-border: rgba(251, 191, 36, 0.35);
+  --nt-highlight-text: var(--nt-color-amber-200);
+
   /* Disabled */
   --nt-bg-surface-disabled: rgba(148, 163, 184, 0.08);
   --nt-border-disabled: rgba(148, 163, 184, 0.12);
 
   /* Controls */
-  --nt-control-bg: #111622;
-  --nt-control-bg-hover: #161c2a;
-  --nt-control-bg-active: #1e2638;
+  --nt-control-bg: var(--nt-color-obsidian-900);
+  --nt-control-bg-hover: var(--nt-color-obsidian-850);
+  --nt-control-bg-active: var(--nt-color-obsidian-800);
   --nt-control-border: #64748b;
   --nt-control-border-hover: #94a3b8;
   --nt-control-border-focus: var(--nt-focus-ring);
@@ -217,7 +225,7 @@
 
   /* Document preview: printed paper stays paper-colored in every theme;
    * only the surrounding canvas follows the theme. */
-  --nt-document-canvas: #111622;
+  --nt-document-canvas: var(--nt-color-obsidian-900);
   --nt-document-paper: #ffffff;
   --nt-document-ink: #141b24;
   --nt-document-ink-muted: #46505e;

@@ -1,17 +1,11 @@
-﻿@import './tokens/color.css';
-@import './tokens/spacing.css';
-@import './tokens/radius.css';
-@import './tokens/typography.css';
-@import './tokens/elevation.css';
-@import './tokens/motion.css';
-@import './tokens/z-index.css';
-@import './tokens/breakpoints.css';
-@import './tokens/compatibility.css';
+﻿@import './tokens/index.css';
 
 @import './themes/dark.css';
 @import './themes/light.css';
 @import './appearance/accent.css';
 @import './appearance/density.css';
+@import './appearance/shape.css';
+@import './appearance/brand.css';
 @import './themes/high-contrast.css';
 @import './appearance/motion.css';
 

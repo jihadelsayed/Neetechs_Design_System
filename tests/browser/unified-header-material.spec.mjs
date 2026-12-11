@@ -1,6 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-async function load(page) {
+// Pin the OS transparency preference: Chromium inherits it from the host
+// (for example Windows with transparency effects off), and the design system
+// intentionally removes blur under prefers-reduced-transparency: reduce.
+async function emulateTransparency(page, value) {
+  const session = await page.context().newCDPSession(page);
+  await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value }] });
+}
+
+async function load(page, transparency = 'no-preference') {
+  await emulateTransparency(page, transparency);
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/tests/pages/unified-header.html');
   await page.waitForFunction(() => Boolean(window.headerFixture));
@@ -39,6 +48,21 @@ for (const theme of ['dark', 'light']) {
     expect(values.actualCaption).toBe(values.caption);
   });
 }
+
+test('reduced transparency renders the header as a solid surface', async ({ page }) => {
+  await load(page, 'reduce');
+  const header = page.locator('#fixture-header');
+  await expect(header).toHaveCSS('backdrop-filter', 'none');
+  const solid = await header.evaluate(el => {
+    const probe = document.createElement('span');
+    el.append(probe);
+    probe.style.backgroundColor = 'var(--nt-bg-surface)';
+    const value = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return value;
+  });
+  await expect(header).toHaveCSS('background-color', solid);
+});
 
 test('sticky header stays visible while content scrolls', async ({ page }) => {
   await load(page);

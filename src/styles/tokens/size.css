@@ -1,0 +1,19 @@
+/*
+ * Component dimensions shared by every interactive control. Control heights
+ * follow the active density (src/styles/appearance/density.css); target sizes
+ * keep pointer and touch targets at or above WCAG 2.2 2.5.8 in every density.
+ */
+:root {
+  --nt-control-height-xs: var(--nt-density-control-height-xs);
+  --nt-control-height-sm: var(--nt-density-control-height-sm);
+  --nt-control-height-md: var(--nt-density-control-height-md);
+  --nt-control-height-lg: var(--nt-density-control-height-lg);
+  --nt-control-height-xl: var(--nt-density-control-height-xl);
+
+  --nt-focus-ring-width: 0.125rem;
+  --nt-focus-ring-offset: 0.125rem;
+
+  --nt-target-size-primary: 2.75rem;
+  --nt-target-size-default: 2.5rem;
+  --nt-target-size-compact: 2.5rem;
+}

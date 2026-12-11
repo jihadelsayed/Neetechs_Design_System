@@ -53,7 +53,8 @@ test('RTL mobile drawer preserves all controls', async ({ page }) => {
   const drawer = page.locator('#fixture-header-mobile');
   await expect(drawer).toHaveAttribute('dir', 'rtl');
   await expect(drawer.getByRole('button', { name: 'English' })).toBeVisible();
-  expect(await drawer.evaluate(el => el.getBoundingClientRect().right <= window.innerWidth + 1)).toBe(true);
+  // Measure the settled drawer, not a frame of its entry transition.
+  await expect.poll(() => drawer.evaluate(el => el.getBoundingClientRect().right <= window.innerWidth + 1)).toBe(true);
 });
 
 test('switching viewport clears open menus and releases modal background', async ({ page }) => {

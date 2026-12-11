@@ -1,0 +1,24 @@
+/* Header component tokens. --nt-header-height lives in ../layout.css. */
+:root {
+  --nt-header-padding-inline: var(--nt-space-5);
+  --nt-header-gap: var(--nt-space-4);
+  /* Long account names truncate beyond this width on desktop. */
+  --nt-header-account-name-max: 8rem;
+}
+
+:root,
+[data-nt-theme],
+[data-nt-accent],
+[data-nt-contrast],
+[data-nt-brand] {
+  /* Plain .nt-header */
+  --nt-header-bg: var(--nt-bg-header);
+  --nt-header-border: var(--nt-border-subtle);
+  --nt-header-fg: var(--nt-text-primary);
+
+  /* Unified header ([data-nt-header]): translucent material with a solid
+   * fallback for browsers without backdrop-filter. */
+  --nt-header-material-bg: var(--nt-glass-bg-strong);
+  --nt-header-material-solid-bg: var(--nt-bg-surface);
+  --nt-header-material-border: var(--nt-glass-border);
+}

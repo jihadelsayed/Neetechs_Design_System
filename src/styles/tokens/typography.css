@@ -1,6 +1,9 @@
 :root {
   --nt-font-sans: Inter, "Noto Sans Arabic", "Noto Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   --nt-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  /* Display, heading and title family. Defaults to the body family; brands may
+   * set a display face here without changing body text. */
+  --nt-font-heading: var(--nt-font-sans);
 
   --nt-font-weight-regular: 400;
   --nt-font-weight-medium: 500;
@@ -58,17 +61,17 @@
   --nt-letter-spacing-label: 0.01em;
   --nt-letter-spacing-wide: 0.04em;
 
-  --nt-text-display-lg: var(--nt-font-weight-bold) var(--nt-font-size-display-lg) / var(--nt-line-height-display-lg) var(--nt-font-sans);
-  --nt-text-display-md: var(--nt-font-weight-bold) var(--nt-font-size-display-md) / var(--nt-line-height-display-md) var(--nt-font-sans);
-  --nt-text-display-sm: var(--nt-font-weight-bold) var(--nt-font-size-display-sm) / var(--nt-line-height-display-sm) var(--nt-font-sans);
+  --nt-text-display-lg: var(--nt-font-weight-bold) var(--nt-font-size-display-lg) / var(--nt-line-height-display-lg) var(--nt-font-heading);
+  --nt-text-display-md: var(--nt-font-weight-bold) var(--nt-font-size-display-md) / var(--nt-line-height-display-md) var(--nt-font-heading);
+  --nt-text-display-sm: var(--nt-font-weight-bold) var(--nt-font-size-display-sm) / var(--nt-line-height-display-sm) var(--nt-font-heading);
 
-  --nt-text-heading-lg: var(--nt-font-weight-semibold) var(--nt-font-size-heading-lg) / var(--nt-line-height-heading-lg) var(--nt-font-sans);
-  --nt-text-heading-md: var(--nt-font-weight-semibold) var(--nt-font-size-heading-md) / var(--nt-line-height-heading-md) var(--nt-font-sans);
-  --nt-text-heading-sm: var(--nt-font-weight-semibold) var(--nt-font-size-heading-sm) / var(--nt-line-height-heading-sm) var(--nt-font-sans);
+  --nt-text-heading-lg: var(--nt-font-weight-semibold) var(--nt-font-size-heading-lg) / var(--nt-line-height-heading-lg) var(--nt-font-heading);
+  --nt-text-heading-md: var(--nt-font-weight-semibold) var(--nt-font-size-heading-md) / var(--nt-line-height-heading-md) var(--nt-font-heading);
+  --nt-text-heading-sm: var(--nt-font-weight-semibold) var(--nt-font-size-heading-sm) / var(--nt-line-height-heading-sm) var(--nt-font-heading);
 
-  --nt-text-title-lg: var(--nt-font-weight-semibold) var(--nt-font-size-title-lg) / var(--nt-line-height-title-lg) var(--nt-font-sans);
-  --nt-text-title-md: var(--nt-font-weight-semibold) var(--nt-font-size-title-md) / var(--nt-line-height-title-md) var(--nt-font-sans);
-  --nt-text-title-sm: var(--nt-font-weight-semibold) var(--nt-font-size-title-sm) / var(--nt-line-height-title-sm) var(--nt-font-sans);
+  --nt-text-title-lg: var(--nt-font-weight-semibold) var(--nt-font-size-title-lg) / var(--nt-line-height-title-lg) var(--nt-font-heading);
+  --nt-text-title-md: var(--nt-font-weight-semibold) var(--nt-font-size-title-md) / var(--nt-line-height-title-md) var(--nt-font-heading);
+  --nt-text-title-sm: var(--nt-font-weight-semibold) var(--nt-font-size-title-sm) / var(--nt-line-height-title-sm) var(--nt-font-heading);
 
   --nt-text-body-lg: var(--nt-font-weight-regular) var(--nt-font-size-body-lg) / var(--nt-line-height-body-lg) var(--nt-font-sans);
   --nt-text-body-md: var(--nt-font-weight-regular) var(--nt-font-size-body-md) / var(--nt-line-height-body-md) var(--nt-font-sans);

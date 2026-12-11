@@ -11,9 +11,9 @@
   container-name: nt-footer;
   width: 100%;
   min-width: 0;
-  border-block-start: 1px solid var(--nt-border-subtle);
-  background: var(--nt-bg-shell);
-  color: var(--nt-text-secondary);
+  border-block-start: 1px solid var(--nt-footer-border);
+  background: var(--nt-footer-bg);
+  color: var(--nt-footer-fg);
   font: var(--nt-text-body-sm);
 }
 
@@ -45,11 +45,11 @@
 .nt-footer__inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--nt-space-8);
+  gap: var(--nt-footer-gap);
   width: 100%;
-  max-width: var(--nt-container-xl);
+  max-width: var(--nt-footer-max-width);
   margin-inline: auto;
-  padding: var(--nt-space-10) var(--nt-space-4);
+  padding: var(--nt-footer-padding-block) var(--nt-footer-padding-inline);
 }
 
 .nt-footer__brand {
@@ -94,8 +94,8 @@
 
 .nt-footer__nav {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: var(--nt-space-6);
+  grid-template-columns: repeat(auto-fit, minmax(var(--nt-footer-column-min), 1fr));
+  gap: var(--nt-footer-column-gap);
   min-width: 0;
 }
 

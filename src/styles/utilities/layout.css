@@ -167,11 +167,11 @@
   display: inline-grid;
   place-items: center;
   flex: 0 0 auto;
-  inline-size: 2rem;
-  block-size: 2rem;
+  inline-size: var(--nt-brand-mark-size);
+  block-size: var(--nt-brand-mark-size);
   border-radius: var(--nt-radius-md);
-  background: #111622;
-  color: #f59e0b;
+  background: var(--nt-brand-mark-bg);
+  color: var(--nt-brand-mark-fg);
   font: 800 1.25rem/1 var(--nt-font-sans);
 }
 @media (forced-colors: active) {

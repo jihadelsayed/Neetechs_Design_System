@@ -1,9 +1,13 @@
-﻿@import './color.css';
+@import './color.css';
 @import './spacing.css';
+@import './size.css';
+@import './icon.css';
+@import './layout.css';
 @import './radius.css';
 @import './typography.css';
 @import './elevation.css';
 @import './motion.css';
 @import './z-index.css';
 @import './breakpoints.css';
+@import './components/index.css';
 @import './compatibility.css';

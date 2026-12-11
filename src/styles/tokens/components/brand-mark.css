@@ -1,0 +1,9 @@
+/*
+ * Neetechs product mark (.nt-brand-mark). The mark is brand artwork, so its
+ * colors are fixed across themes: amber on obsidian.
+ */
+:root {
+  --nt-brand-mark-size: 2rem;
+  --nt-brand-mark-bg: var(--nt-color-obsidian-900);
+  --nt-brand-mark-fg: var(--nt-color-amber-500);
+}

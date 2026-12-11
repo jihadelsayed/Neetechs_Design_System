@@ -10,6 +10,28 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Design tokens and visual identity
+
+- Added the obsidian and amber primitive ramps; the dark theme and the dark
+  orange accent now reference primitives instead of literals (same values).
+- Split dimension tokens into `size.css`, `icon.css` and `layout.css`, and added
+  component tokens for header, sidebar, footer, button, input, card and the
+  brand mark under `tokens/components/`.
+- Added the brand color layer (`data-nt-brand` with `--nt-brand-primary`,
+  `--nt-brand-primary-contrast`, `--nt-brand-accent`), corner style presets
+  (`data-nt-radius`, `--nt-radius-scale`), `--nt-font-heading`, the highlight
+  role family and `.nt-badge--highlight`. High contrast and forced colors keep
+  precedence over brand colors.
+- Added `ntCheckBrandContrast`, `ntContrastRatio`, `ntParseColor` and
+  `ntRelativeLuminance` to `@neetechs/ui/appearance`.
+- Added the generated token reference, customization contract and visual
+  identity docs.
+- Package: TypeScript sources, source maps, declaration maps and internal
+  planning docs are no longer published (dist ships JS and `.d.ts`; CSS is
+  still served from `src/`). Packed size dropped from 497 kB to 329 kB.
+- Fixed crowded unified-header labels at desktop widths and declared defaults
+  for the header panel runtime properties.
+
 ### Unified global header (development preview)
 
 - Added framework-independent ntRenderHeader and ntMountHeader, shared branding

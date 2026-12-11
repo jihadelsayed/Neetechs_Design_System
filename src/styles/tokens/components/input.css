@@ -1,0 +1,15 @@
+/* Text input component tokens. Heights follow density (--nt-control-height-*). */
+:root,
+[data-nt-radius] {
+  --nt-input-radius: var(--nt-radius-input);
+}
+
+:root,
+[data-nt-theme],
+[data-nt-accent],
+[data-nt-contrast],
+[data-nt-brand] {
+  --nt-input-bg: var(--nt-control-bg);
+  --nt-input-border: var(--nt-control-border);
+  --nt-input-fg: var(--nt-text-primary);
+}

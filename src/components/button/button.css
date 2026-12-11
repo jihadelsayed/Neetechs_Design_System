@@ -2,12 +2,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--nt-space-2);
+  gap: var(--nt-button-gap);
   min-width: max-content;
   height: var(--nt-control-height-md);
   padding-inline: var(--nt-density-control-padding-inline);
   border: 1px solid transparent;
-  border-radius: var(--nt-radius-button);
+  border-radius: var(--nt-button-radius);
   background: transparent;
   color: var(--nt-text-primary);
   font: var(--nt-text-label-md);

@@ -1,0 +1,66 @@
+/*
+ * Custom brand colors (public customization contract, docs/customization.md).
+ *
+ * Inputs, set by the application. The library never declares them, so they
+ * can live in any stylesheet on :root or on the element with data-nt-brand:
+ *   --nt-brand-primary           primary action, focus and selection color
+ *   --nt-brand-primary-contrast  text on the primary color (default: white)
+ *   --nt-brand-accent            secondary emphasis (highlight role)
+ *
+ * Activation: add data-nt-brand to the element that carries data-nt-theme
+ * (normally <html>). Without the attribute the Neetechs accent presets apply.
+ *
+ * Precedence: brand overrides the accent presets (same specificity, later
+ * source order). High contrast always wins: explicit [data-nt-contrast='high']
+ * is excluded here, prefers-contrast is declared later in high-contrast.css,
+ * and forced colors are excluded below.
+ *
+ * Hover and pressed shades mix toward --nt-brand-shade: darker in light
+ * themes, lighter in dark themes, so states stay visible on either canvas.
+ * Validate contrast in development with ntCheckBrandContrast() from
+ * @neetechs/ui/appearance.
+ */
+[data-nt-brand] {
+  --nt-brand-shade: var(--nt-color-white);
+}
+
+[data-nt-brand][data-nt-theme='light'] {
+  --nt-brand-shade: var(--nt-color-black);
+}
+
+@media not (forced-colors: active) {
+  [data-nt-brand]:not([data-nt-contrast='high']) {
+    --nt-accent: var(--nt-brand-primary, var(--nt-color-brand-blue));
+    --nt-accent-hover: color-mix(in oklab, var(--nt-accent) 84%, var(--nt-brand-shade));
+    --nt-accent-active: color-mix(in oklab, var(--nt-accent) 72%, var(--nt-brand-shade));
+    --nt-accent-muted: color-mix(in srgb, var(--nt-accent) 16%, transparent);
+    --nt-accent-subtle: color-mix(in srgb, var(--nt-accent) 8%, transparent);
+    --nt-accent-text: color-mix(in oklab, var(--nt-accent) 55%, var(--nt-text-primary));
+    --nt-accent-contrast: var(--nt-brand-primary-contrast, var(--nt-color-white));
+
+    --nt-action-primary-bg: var(--nt-accent);
+    --nt-action-primary-hover: var(--nt-accent-hover);
+    --nt-action-primary-pressed: var(--nt-accent-active);
+    --nt-action-primary-border: var(--nt-accent);
+    --nt-action-primary-fg: var(--nt-accent-contrast);
+    --nt-action-primary-subtle: var(--nt-accent-subtle);
+    --nt-text-on-accent: var(--nt-accent-contrast);
+
+    --nt-text-link: var(--nt-accent-text);
+    --nt-text-link-hover: var(--nt-text-primary);
+
+    --nt-focus-ring: var(--nt-accent);
+    --nt-focus-ring-muted: color-mix(in srgb, var(--nt-accent) 28%, transparent);
+    --nt-border-interactive: var(--nt-accent);
+
+    --nt-selection-bg: color-mix(in srgb, var(--nt-accent) 22%, transparent);
+    --nt-selection-fg: var(--nt-text-primary);
+    --nt-selection-indicator: var(--nt-accent);
+    --nt-selection-bg-hover: var(--nt-accent-muted);
+
+    --nt-highlight: var(--nt-brand-accent, var(--nt-highlight-preset));
+    --nt-highlight-bg: color-mix(in srgb, var(--nt-highlight) 14%, transparent);
+    --nt-highlight-border: color-mix(in srgb, var(--nt-highlight) 40%, transparent);
+    --nt-highlight-text: color-mix(in oklab, var(--nt-highlight) 55%, var(--nt-text-primary));
+  }
+}

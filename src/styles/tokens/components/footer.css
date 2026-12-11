@@ -1,0 +1,19 @@
+/* Footer component tokens. */
+:root {
+  --nt-footer-padding-block: var(--nt-space-10);
+  --nt-footer-padding-inline: var(--nt-space-4);
+  --nt-footer-gap: var(--nt-space-8);
+  --nt-footer-column-gap: var(--nt-space-6);
+  --nt-footer-column-min: 9rem;
+  --nt-footer-max-width: var(--nt-container-xl);
+}
+
+:root,
+[data-nt-theme],
+[data-nt-accent],
+[data-nt-contrast],
+[data-nt-brand] {
+  --nt-footer-bg: var(--nt-bg-shell);
+  --nt-footer-border: var(--nt-border-subtle);
+  --nt-footer-fg: var(--nt-text-secondary);
+}

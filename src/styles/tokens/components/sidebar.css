@@ -1,0 +1,11 @@
+/* Sidebar component tokens. Widths live in ../layout.css. */
+:root,
+[data-nt-theme],
+[data-nt-accent],
+[data-nt-contrast],
+[data-nt-brand] {
+  --nt-sidebar-bg: var(--nt-bg-sidebar);
+  --nt-sidebar-border: var(--nt-border-subtle);
+  --nt-sidebar-fg: var(--nt-text-secondary);
+  --nt-sidebar-brand-fg: var(--nt-text-primary);
+}

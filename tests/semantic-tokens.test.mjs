@@ -104,7 +104,9 @@ test('the main stylesheet includes the compatibility layer', async () => {
     'utf8',
   );
 
-  assert.match(source, /@import '\.\/tokens\/compatibility\.css';/);
+  assert.match(source, /@import '\.\/tokens\/index\.css';/);
+  const tokens = await readFile(join(repositoryRoot, 'src/styles/tokens/index.css'), 'utf8');
+  assert.match(tokens, /@import '\.\/compatibility\.css';/);
 });
 
 test('semantic enforcement rejects primitive colors, literals, raw shadows, and raw radii', async () => {

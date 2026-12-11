@@ -1,3 +1,10 @@
+/*
+ * Spacing scale (primitive). A 4px-based rhythm expressed in rem so it
+ * follows the user's font-size preference. Components consume these through
+ * density roles (src/styles/appearance/density.css) or component tokens
+ * (src/styles/tokens/components/*). Dimensions live in size.css, icon.css
+ * and layout.css.
+ */
 :root {
   --nt-space-0: 0;
   --nt-space-px: 1px;
@@ -22,35 +29,4 @@
   --nt-space-24: 6rem;      /* 96px */
   --nt-space-28: 7rem;      /* 112px */
   --nt-space-32: 8rem;      /* 128px */
-
-  --nt-control-height-xs: var(--nt-density-control-height-xs);
-  --nt-control-height-sm: var(--nt-density-control-height-sm);
-  --nt-control-height-md: var(--nt-density-control-height-md);
-  --nt-control-height-lg: var(--nt-density-control-height-lg);
-  --nt-control-height-xl: var(--nt-density-control-height-xl);
-
-  --nt-icon-size-xs: 0.75rem;
-  --nt-icon-size-sm: 1rem;
-  --nt-icon-size-md: 1.25rem;
-  --nt-icon-size-lg: 1.5rem;
-  --nt-icon-size-xl: 2rem;
-
-  --nt-sidebar-width: 16rem;
-  --nt-sidebar-width-collapsed: 4.5rem;
-  --nt-header-height: 4rem;
-  --nt-content-max-width: 90rem;
-
-  --nt-page-padding-sm: var(--nt-space-4);
-  --nt-page-padding-md: var(--nt-space-6);
-  --nt-page-padding-lg: var(--nt-space-8);
-
-  --nt-grid-gap-sm: var(--nt-space-3);
-  --nt-grid-gap-md: var(--nt-space-4);
-  --nt-grid-gap-lg: var(--nt-space-6);
-
-  --nt-focus-ring-width: 0.125rem;
-  --nt-focus-ring-offset: 0.125rem;
-  --nt-target-size-primary: 2.75rem;
-  --nt-target-size-default: 2.5rem;
-  --nt-target-size-compact: 2.5rem;
 }

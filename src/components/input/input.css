@@ -34,10 +34,10 @@
   height: var(--nt-control-height-md);
   min-width: 0;
   padding-inline: var(--nt-density-control-padding-inline);
-  border: 1px solid var(--nt-control-border);
-  border-radius: var(--nt-radius-input);
-  background: var(--nt-control-bg);
-  color: var(--nt-text-primary);
+  border: 1px solid var(--nt-input-border);
+  border-radius: var(--nt-input-radius);
+  background: var(--nt-input-bg);
+  color: var(--nt-input-fg);
   font: var(--nt-text-body-sm);
   appearance: none;
   outline: var(--nt-focus-ring-width) solid transparent;
@@ -104,10 +104,10 @@
   align-items: center;
   width: 100%;
   min-width: 0;
-  border: 1px solid var(--nt-control-border);
-  border-radius: var(--nt-radius-input);
-  background: var(--nt-control-bg);
-  color: var(--nt-text-primary);
+  border: 1px solid var(--nt-input-border);
+  border-radius: var(--nt-input-radius);
+  background: var(--nt-input-bg);
+  color: var(--nt-input-fg);
   transition: var(--nt-transition-colors);
 }
 

@@ -1,5 +1,16 @@
 # Migration guide
 
+## Design tokens and visual identity (Phase 2)
+
+No token was renamed or removed, and default rendering is unchanged. What is new:
+
+- Token files were split: `spacing.css` now holds only the space scale; control and target sizes moved to `size.css`, icon sizes to `icon.css`, and header height, sidebar widths and content width to `layout.css`. Importing `@neetechs/ui/tokens.css` still provides all of them.
+- Semantic radius roles are now `calc(<scale value> * var(--nt-radius-scale))`. Reading the custom property with `getComputedStyle` returns the `calc()` expression; resolved element radii are unchanged.
+- Component tokens (`--nt-header-*`, `--nt-sidebar-*`, `--nt-footer-*`, `--nt-button-*`, `--nt-input-*`, `--nt-card-*`, `--nt-brand-mark-*`) are the supported per-component override surface. Replace overrides of shared roles scoped to one component, such as `--nt-bg-surface` on a card wrapper, with the component token (`--nt-card-bg`).
+- Apps that overrode `--nt-accent` or `--nt-action-primary-*` for branding should move to `--nt-brand-primary` with `data-nt-brand` (see [customization.md](./customization.md)). Derived hover, focus and selection colors then stay consistent, and high contrast keeps precedence.
+- Headings (`h1` to `h6`) now read `--nt-font-heading`, which defaults to `--nt-font-sans`. The selector has zero specificity, so existing heading font rules still win.
+- New: `.nt-badge--highlight` and the `--nt-highlight*` role family for secondary brand emphasis.
+
 ## Upgrading consumers from 0.0.4 to 0.1.0
 
 0.1.0 is backward compatible: `npm run check:api -- --compare <extracted 0.0.4>`

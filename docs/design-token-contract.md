@@ -43,6 +43,30 @@ Current component-input tokens are:
 
 Every component token has a safe default on the relevant root selector. Consumers may override it on an instance without changing the global token layer.
 
+Appearance component tokens live in `src/styles/tokens/components/`, one file per component (header, sidebar, footer, button, input, card, brand mark). They map a component's surface, border, text, radius and spacing to semantic roles so an application can restyle one component by overriding `--nt-<component>-*`. Color-bearing component tokens are declared on `:root, [data-nt-theme], [data-nt-accent], [data-nt-contrast], [data-nt-brand]`; a value declared only on `:root` would resolve once against the outer theme and would not follow a nested `data-nt-theme` scope. Radius component tokens are re-resolved on `[data-nt-radius]` for the same reason.
+
+### Application input tokens
+
+`--nt-brand-primary`, `--nt-brand-primary-contrast` and `--nt-brand-accent` are set by applications and never declared by the library, so an application value wins regardless of stylesheet order. `check:tokens` rejects a declaration of one inside `src/` and any read without a fallback. See [customization.md](./customization.md).
+
+### Token files
+
+| File | Contents |
+| --- | --- |
+| `tokens/color.css` | Palette ramps, including obsidian (dark frame) and amber (signature) |
+| `tokens/spacing.css` | 4px space scale |
+| `tokens/size.css` | Control heights, focus ring width and offset, target sizes |
+| `tokens/icon.css` | Icon sizes and stroke width |
+| `tokens/layout.css` | Header height, sidebar widths, content and reading width, page padding, grid gaps |
+| `tokens/radius.css` | Radius scale, `--nt-radius-scale` and semantic radius roles |
+| `tokens/typography.css` | Families (sans, heading, mono), sizes, weights, line heights, text shorthands |
+| `tokens/elevation.css`, `motion.css`, `z-index.css`, `breakpoints.css` | Elevation, durations and easing, layer order, breakpoints and containers |
+| `tokens/components/*.css` | Component tokens |
+| `tokens/compatibility.css` | Deprecated aliases |
+| `appearance/brand.css`, `appearance/shape.css` | Brand color layer and corner style presets |
+
+The generated [token-reference.md](./token-reference.md) lists every token and its default; `npm run check:token-reference` fails when it is stale.
+
 ### Compatibility aliases
 
 All deprecated names live in `src/styles/tokens/compatibility.css`. An alias must point directly to one canonical token, must never be used by internal production CSS, and must not participate in an alias chain or cycle.

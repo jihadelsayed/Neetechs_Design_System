@@ -1,0 +1,6 @@
+/* Button component tokens. Heights follow density (--nt-control-height-*). */
+:root,
+[data-nt-radius] {
+  --nt-button-radius: var(--nt-radius-button);
+  --nt-button-gap: var(--nt-space-2);
+}

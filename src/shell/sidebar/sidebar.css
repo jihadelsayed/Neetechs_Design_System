@@ -4,9 +4,9 @@
   width: 100%;
   height: 100%;
   min-width: 0;
-  background: var(--nt-bg-sidebar);
-  border-inline-end: 1px solid var(--nt-border-subtle);
-  color: var(--nt-text-secondary);
+  background: var(--nt-sidebar-bg);
+  border-inline-end: 1px solid var(--nt-sidebar-border);
+  color: var(--nt-sidebar-fg);
 }
 
 .nt-sidebar__brand {
@@ -33,7 +33,7 @@
 .nt-sidebar__brand-text {
   min-width: 0;
   font: var(--nt-text-title-sm);
-  color: var(--nt-text-primary);
+  color: var(--nt-sidebar-brand-fg);
   letter-spacing: var(--nt-letter-spacing-title);
 }
 

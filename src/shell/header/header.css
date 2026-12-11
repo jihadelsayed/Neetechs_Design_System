@@ -2,14 +2,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--nt-space-4);
+  gap: var(--nt-header-gap);
   width: 100%;
   height: var(--nt-header-height);
   min-width: 0;
-  padding-inline: var(--nt-space-5);
-  background: var(--nt-bg-header);
-  border-block-end: 1px solid var(--nt-border-subtle);
-  color: var(--nt-text-primary);
+  padding-inline: var(--nt-header-padding-inline);
+  background: var(--nt-header-bg);
+  border-block-end: 1px solid var(--nt-header-border);
+  color: var(--nt-header-fg);
   backdrop-filter: blur(18px);
 }
 
@@ -418,6 +418,25 @@
   .nt-header[data-nt-header] .nt-header__extras { flex: 0 1 auto; }
   .nt-header[data-nt-header] .nt-header__extras > * { flex: 0 1 auto; }
 
+  /* Space priority when the right region is crowded: contextual action
+   * buttons give up width first, then long account names truncate, so the
+   * disclosure labels keep readable text instead of collapsing to nothing. */
+  .nt-header[data-nt-header] .nt-header__extras > .nt-button {
+    flex-shrink: 4;
+    min-inline-size: var(--nt-target-size-default);
+  }
+
+  .nt-header[data-nt-header] .nt-header__extras > .nt-button .nt-header__entry-label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nt-header[data-nt-header] .nt-header__account-name {
+    max-inline-size: var(--nt-header-account-name-max);
+  }
+
   /* Narrow desktop: secondary disclosure icons and the avatar retain their
    * accessible names while leaving room for navigation and contextual actions.
    * Do not compress the notification badge into a neighboring control. */
@@ -458,8 +477,8 @@
 .nt-header[data-nt-header] {
   box-sizing: border-box;
   min-block-size: var(--nt-header-height);
-  background: var(--nt-bg-surface);
-  border-block-end-color: var(--nt-glass-border);
+  background: var(--nt-header-material-solid-bg);
+  border-block-end-color: var(--nt-header-material-border);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   color: var(--nt-text-primary);
@@ -468,7 +487,7 @@
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .nt-header[data-nt-header] {
-    background: var(--nt-glass-bg-strong);
+    background: var(--nt-header-material-bg);
     -webkit-backdrop-filter: blur(var(--nt-glass-blur)) saturate(var(--nt-glass-saturate));
     backdrop-filter: blur(var(--nt-glass-blur)) saturate(var(--nt-glass-saturate));
   }
@@ -545,11 +564,15 @@
   inset: 0;
 }
 
+/* Runtime tokens: ntMountHeader writes measured values inline on the open
+ * panel; these declarations are the defaults before any measurement. */
 .nt-header[data-nt-header] :is(.nt-navbar__panel, .nt-dropdown__content) {
+  --nt-header-panel-shift: 0px;
+  --nt-header-panel-max-height: 100dvh;
   z-index: var(--nt-z-dropdown);
   min-inline-size: min(14rem, calc(100vw - var(--nt-space-4)));
   max-inline-size: calc(100vw - var(--nt-space-4));
-  translate: var(--nt-header-panel-shift, 0px) 0;
+  translate: var(--nt-header-panel-shift) 0;
   overflow-wrap: anywhere;
 }
 
@@ -561,13 +584,13 @@
 }
 
 .nt-header[data-nt-header] .nt-navbar__panel {
-  max-block-size: min(32rem, calc(100dvh - var(--nt-header-height) - var(--nt-space-4)), var(--nt-header-panel-max-height, 100dvh));
+  max-block-size: min(32rem, calc(100dvh - var(--nt-header-height) - var(--nt-space-4)), var(--nt-header-panel-max-height));
 }
 
 /* profile-menu.css otherwise overrides the dropdown's scrolling. */
 .nt-header[data-nt-header] .nt-dropdown__content.nt-profile-menu {
   overflow: auto;
-  max-block-size: min(28rem, calc(100dvh - var(--nt-header-height) - var(--nt-space-4)), var(--nt-header-panel-max-height, 100dvh));
+  max-block-size: min(28rem, calc(100dvh - var(--nt-header-height) - var(--nt-space-4)), var(--nt-header-panel-max-height));
 }
 
 .nt-header[data-nt-header] .nt-navbar__panel-link > .nt-header__icon {

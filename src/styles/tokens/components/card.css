@@ -1,0 +1,16 @@
+/* Card component tokens. */
+:root,
+[data-nt-radius] {
+  --nt-card-radius: var(--nt-radius-card);
+}
+
+:root,
+[data-nt-theme],
+[data-nt-accent],
+[data-nt-contrast],
+[data-nt-brand] {
+  --nt-card-bg: var(--nt-bg-surface);
+  --nt-card-border: var(--nt-border-subtle);
+  --nt-card-fg: var(--nt-text-primary);
+  --nt-card-elevation: var(--nt-elevation-card);
+}

@@ -23,6 +23,29 @@
   --nt-color-brand-blue-active: #3b82f6;
   --nt-color-ai-lavender: #a78bfa;
 
+  /* Obsidian: the blue-black neutral ramp behind the dark theme's app frame,
+   * surfaces and borders. Ordered darkest (950) to lightest (600). */
+  --nt-color-obsidian-950: #0b0e14;
+  --nt-color-obsidian-900: #111622;
+  --nt-color-obsidian-850: #161c2a;
+  --nt-color-obsidian-800: #1e2638;
+  --nt-color-obsidian-750: #262e40;
+  --nt-color-obsidian-700: #374257;
+  --nt-color-obsidian-600: #58657a;
+
+  /* Amber: the warm Neetechs signature used by the orange accent in dark mode. */
+  --nt-color-amber-50: #fffbeb;
+  --nt-color-amber-100: #fef3c7;
+  --nt-color-amber-200: #fde68a;
+  --nt-color-amber-300: #fcd34d;
+  --nt-color-amber-400: #fbbf24;
+  --nt-color-amber-500: #f59e0b;
+  --nt-color-amber-600: #d97706;
+  --nt-color-amber-700: #b45309;
+  --nt-color-amber-800: #92400e;
+  --nt-color-amber-900: #78350f;
+  --nt-color-amber-950: #451a03;
+
   /* Brand / Accent */
   --nt-color-orange-50: #fff7ed;
   --nt-color-orange-100: #ffedd5;

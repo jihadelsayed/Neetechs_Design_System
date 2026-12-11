@@ -19,6 +19,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Brand display face; defaults to the body family (--nt-font-sans). */
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--nt-font-heading);
+}
+
 ::selection {
   background: var(--nt-selection-bg);
   color: var(--nt-selection-fg);

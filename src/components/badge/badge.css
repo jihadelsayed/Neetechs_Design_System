@@ -78,6 +78,13 @@
   color: var(--nt-info-text);
 }
 
+/* Secondary brand emphasis (new, featured, promoted); not a status. */
+.nt-badge--highlight {
+  border-color: var(--nt-highlight-border);
+  background: var(--nt-highlight-bg);
+  color: var(--nt-highlight-text);
+}
+
 .nt-badge--outline {
   background: transparent;
 }

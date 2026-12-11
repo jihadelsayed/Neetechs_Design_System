@@ -1,0 +1,18 @@
+/*
+ * Component tokens: the third level of the token hierarchy
+ * (primitive -> semantic -> component). Each file maps one component's
+ * appearance to semantic roles, so an application can restyle a component
+ * by overriding its --nt-<component>-* properties without touching sources.
+ *
+ * Color-bearing component tokens are declared on the theme scope selector
+ * (:root plus every element that can carry an appearance attribute). That
+ * re-resolves them inside nested theme, accent, contrast and brand scopes;
+ * a value declared only on :root would freeze the outer theme's colors.
+ */
+@import './header.css';
+@import './sidebar.css';
+@import './footer.css';
+@import './button.css';
+@import './input.css';
+@import './card.css';
+@import './brand-mark.css';

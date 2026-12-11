@@ -1,0 +1,14 @@
+/*
+ * Icon sizes. Icons are square, inherit currentColor and sit on the same
+ * scale everywhere so mixed navigation, buttons and status rows align.
+ * Stroke width is shared so outline icons from different sets look uniform.
+ */
+:root {
+  --nt-icon-size-xs: 0.75rem;  /* 12px: inline status glyphs */
+  --nt-icon-size-sm: 1rem;     /* 16px: dense rows, small buttons */
+  --nt-icon-size-md: 1.25rem;  /* 20px: default for controls and navigation */
+  --nt-icon-size-lg: 1.5rem;   /* 24px: large buttons, empty states */
+  --nt-icon-size-xl: 2rem;     /* 32px: logos and illustrations */
+
+  --nt-icon-stroke-width: 1.75;
+}

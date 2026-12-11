@@ -24,13 +24,14 @@ test('defaults to blue without overriding a persisted user appearance', () => {
 test('obsidian semantic palette remains centralized in the dark theme', async () => {
   const dark = await read('src/styles/themes/dark.css');
   const colors = await read('src/styles/tokens/color.css');
-  for (const [role, value] of Object.entries({
-    '--nt-bg-app': '#0b0e14',
-    '--nt-bg-sidebar': '#111622',
-    '--nt-bg-surface': '#161c2a',
-    '--nt-bg-surface-raised': '#1e2638',
-  })) {
-    assert.ok(dark.includes(`${role}: ${value};`), `${role} should use ${value}`);
+  for (const [role, primitive, value] of [
+    ['--nt-bg-app', 'obsidian-950', '#0b0e14'],
+    ['--nt-bg-sidebar', 'obsidian-900', '#111622'],
+    ['--nt-bg-surface', 'obsidian-850', '#161c2a'],
+    ['--nt-bg-surface-raised', 'obsidian-800', '#1e2638'],
+  ]) {
+    assert.ok(dark.includes(`${role}: var(--nt-color-${primitive});`), `${role} should use the ${primitive} primitive`);
+    assert.ok(colors.includes(`--nt-color-${primitive}: ${value};`), `${primitive} should be ${value}`);
   }
   assert.match(dark, /--nt-accent:\s*var\(--nt-color-brand-blue\)/);
   assert.match(colors, /--nt-color-brand-blue:\s*#528ef5/);

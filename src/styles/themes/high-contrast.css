@@ -118,6 +118,12 @@
   --nt-neutral-border: rgba(255, 255, 255, 0.52);
   --nt-neutral-text: #ffffff;
 
+  --nt-highlight-preset: #ffd166;
+  --nt-highlight: var(--nt-highlight-preset);
+  --nt-highlight-bg: transparent;
+  --nt-highlight-border: #ffd166;
+  --nt-highlight-text: #ffd166;
+
   /* Disabled */
   --nt-bg-surface-disabled: rgba(255, 255, 255, 0.08);
   --nt-border-disabled: rgba(255, 255, 255, 0.22);

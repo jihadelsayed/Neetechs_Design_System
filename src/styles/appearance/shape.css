@@ -1,0 +1,20 @@
+/*
+ * Corner style presets. Set data-nt-radius on <html> (or any subtree) to
+ * change every semantic radius role at once; pills and avatars keep their
+ * shape. Apps that need an exact value set --nt-radius-scale instead.
+ */
+[data-nt-radius='none'] {
+  --nt-radius-scale: 0;
+}
+
+[data-nt-radius='small'] {
+  --nt-radius-scale: 0.5;
+}
+
+[data-nt-radius='medium'] {
+  --nt-radius-scale: 1;
+}
+
+[data-nt-radius='large'] {
+  --nt-radius-scale: 1.5;
+}

@@ -3,11 +3,11 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: 1px solid var(--nt-border-subtle);
-  border-radius: var(--nt-radius-card);
-  background: var(--nt-bg-surface);
-  color: var(--nt-text-primary);
-  box-shadow: var(--nt-elevation-card);
+  border: 1px solid var(--nt-card-border);
+  border-radius: var(--nt-card-radius);
+  background: var(--nt-card-bg);
+  color: var(--nt-card-fg);
+  box-shadow: var(--nt-card-elevation);
 }
 
 .nt-card--interactive {

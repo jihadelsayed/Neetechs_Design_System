@@ -142,6 +142,18 @@ export const REQUIRED_SEMANTIC_RADIUS_TOKENS = Object.freeze([
 
 export const SEMANTIC_COLOR_LITERAL_ALLOWLIST = Object.freeze([]);
 
+/*
+ * Application input tokens: public customization inputs that the library
+ * reads but must never declare, so an application value always wins
+ * regardless of stylesheet order (docs/customization.md). Every read must
+ * provide a fallback, and declaring one inside src/ is an error.
+ */
+export const APPLICATION_INPUT_TOKENS = Object.freeze([
+  '--nt-brand-primary',
+  '--nt-brand-primary-contrast',
+  '--nt-brand-accent',
+]);
+
 const THEME_FILES = Object.freeze([
   'src/styles/themes/dark.css',
   'src/styles/themes/light.css',
@@ -666,6 +678,7 @@ export async function validateDesignTokens({
   requireCompatibilityAliases = true,
   enforceSemanticArchitecture = false,
   semanticColorLiteralAllowlist = SEMANTIC_COLOR_LITERAL_ALLOWLIST,
+  applicationInputTokens = APPLICATION_INPUT_TOKENS,
 } = {}) {
   const absoluteRoot = resolve(rootDir);
   const absoluteSource = resolve(absoluteRoot, sourceDirectory);
@@ -696,9 +709,34 @@ export async function validateDesignTokens({
       absolutePath: analysis.absolutePath,
     })),
   );
-  const definedTokens = new Set(declarations.map(({ token }) => token));
+  const inputTokens = new Set(applicationInputTokens);
+  const definedTokens = new Set([...declarations.map(({ token }) => token), ...inputTokens]);
   const usedTokens = new Set(usages.map(({ token }) => token));
   const errors = [];
+
+  for (const declaration of declarations) {
+    if (inputTokens.has(declaration.token)) {
+      errors.push({
+        type: 'declared-application-input',
+        filePath: declaration.filePath,
+        line: declaration.line,
+        token: declaration.token,
+        message: 'application input tokens are set by applications, never declared by the library',
+      });
+    }
+  }
+
+  for (const usage of usages) {
+    if (inputTokens.has(usage.token) && !usage.hasFallback) {
+      errors.push({
+        type: 'application-input-without-fallback',
+        filePath: usage.filePath,
+        line: usage.line,
+        token: usage.token,
+        message: 'reads of application input tokens must provide a fallback',
+      });
+    }
+  }
 
   for (const analysis of analyses) {
     for (const malformed of analysis.malformed) {

@@ -1,3 +1,4 @@
+/* Primitive radius scale. Components never use these directly. */
 :root {
   --nt-radius-none: 0;
   --nt-radius-xs: 0.125rem;  /* 2px */
@@ -9,18 +10,30 @@
   --nt-radius-3xl: 1.5rem;   /* 24px */
   --nt-radius-full: 9999px;
 
-  --nt-radius-control: var(--nt-radius-md);
-  --nt-radius-button: var(--nt-radius-md);
-  --nt-radius-input: var(--nt-radius-md);
-  --nt-radius-card: var(--nt-radius-xl);
-  --nt-radius-panel: var(--nt-radius-xl);
-  --nt-radius-dialog: var(--nt-radius-2xl);
-  --nt-radius-drawer: var(--nt-radius-2xl);
+  /* Corner style multiplier (public). 1 = Neetechs default. Presets live in
+   * src/styles/appearance/shape.css ([data-nt-radius]). */
+  --nt-radius-scale: 1;
+}
+
+/*
+ * Semantic radius roles. Re-resolved on [data-nt-radius] scopes so a
+ * subtree can use a different corner style. Pill and circular shapes are not
+ * scaled: they express a shape, not a corner size.
+ */
+:root,
+[data-nt-radius] {
+  --nt-radius-control: calc(var(--nt-radius-md) * var(--nt-radius-scale));
+  --nt-radius-button: calc(var(--nt-radius-md) * var(--nt-radius-scale));
+  --nt-radius-input: calc(var(--nt-radius-md) * var(--nt-radius-scale));
+  --nt-radius-card: calc(var(--nt-radius-xl) * var(--nt-radius-scale));
+  --nt-radius-panel: calc(var(--nt-radius-xl) * var(--nt-radius-scale));
+  --nt-radius-dialog: calc(var(--nt-radius-2xl) * var(--nt-radius-scale));
+  --nt-radius-drawer: calc(var(--nt-radius-2xl) * var(--nt-radius-scale));
   --nt-radius-badge: var(--nt-radius-full);
   --nt-radius-avatar: var(--nt-radius-full);
-  --nt-radius-indicator: var(--nt-radius-sm);
-  --nt-radius-item: var(--nt-radius-lg);
-  --nt-radius-popover: var(--nt-radius-xl);
-  --nt-radius-toast: var(--nt-radius-xl);
+  --nt-radius-indicator: calc(var(--nt-radius-sm) * var(--nt-radius-scale));
+  --nt-radius-item: calc(var(--nt-radius-lg) * var(--nt-radius-scale));
+  --nt-radius-popover: calc(var(--nt-radius-xl) * var(--nt-radius-scale));
+  --nt-radius-toast: calc(var(--nt-radius-xl) * var(--nt-radius-scale));
   --nt-radius-pill: var(--nt-radius-full);
 }
