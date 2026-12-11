@@ -347,7 +347,8 @@ test('backward compatibility with the unified header contract', () => {
   assert.deepEqual(headerNav[0], { kind: 'link', id: 'home', label: 'Home', href: '/', internal: true });
   assert.equal(headerNav[2].kind, 'group');
   assert.equal(headerNav[2].current, true);
-  assert.deepEqual(headerNav[2].children.map((child) => child.id), ['all-projects', 'general', 'permissions'], 'deeper levels flatten into the header group');
+  assert.deepEqual(headerNav[2].children.map((child) => child.id), ['all-projects']);
+  assert.deepEqual(headerNav[2].sections.map((section) => [section.id, section.children.map((child) => child.id)]), [['settings', ['general', 'permissions']]], 'nested groups become labelled panel sections');
   const html = ntRenderHeader({
     id: 'compat',
     brand: { label: 'Example', href: '/' },

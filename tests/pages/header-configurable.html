@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-nt-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurable header fixture</title>
+<link rel="stylesheet" href="/src/index.css">
+</head>
+<body>
+<div id="header-host"></div>
+<main id="main" class="nt-page">
+  <h1>Configurable header fixture</h1>
+  <p>Demonstration fixture for header tests. Menus, account and notification data are examples, not product data.</p>
+</main>
+<script type="module">
+import { ntCreateHeaderConfig, ntHeaderNavigationRegion, ntMountHeader } from '/dist/index.js';
+import { ntCreateNavigation, ntToHeaderNavigation } from '/dist/navigation/index.js';
+
+const params = new URLSearchParams(location.search);
+const variant = params.get('variant') ?? 'dashboard';
+const dir = params.get('dir') ?? 'ltr';
+const long = params.has('long');
+const accountState = params.get('account') ?? 'authenticated';
+const routed = [];
+const actions = [];
+const label = (text) => (long ? `${text} with a much longer translated label` : text);
+
+const options = {
+  id: 'demo-header',
+  variant,
+  direction: dir,
+  branding: { name: long ? 'Neetechs Document Conversion and Publishing Workspace' : 'Demo App', subtitle: 'Fixture', logo: '/src/shell/header/assets/neetechs-logo.png', logoWidth: 128, logoHeight: 128 },
+  menuMode: 'append',
+  menus: [
+    {
+      id: 'products', label: label('Products'), children: [
+        { id: 'editor', label: label('Editor'), route: '/editor' },
+        { id: 'converter', label: label('Converter'), route: '/converter', badge: { value: 3, label: '3 new' } },
+        { id: 'more', label: label('More tools'), children: [{ id: 'docs', label: label('Docs'), href: 'https://docs.example.test', target: '_blank' }] },
+      ],
+    },
+    { id: 'reports', label: label('Reports'), route: '/reports' },
+    { id: 'billing', label: label('Billing'), route: '/billing' },
+    { id: 'company', label: label('Company'), route: '/company' },
+  ],
+  features: { authentication: true },
+};
+
+const nav = ntCreateNavigation({ regions: { header: ntHeaderNavigationRegion(options, [{ id: 'home', label: label('Home'), route: '/', exact: true }]) }, currentPath: params.get('path') ?? '/converter' });
+
+const accounts = {
+  authenticated: { state: 'authenticated', identity: { name: 'Sample Person', detail: 'Example organization', subscription: { label: 'Demo plan', tone: 'success' } }, items: [
+    { kind: 'link', id: 'myaccount', label: 'MyAccount', href: '/account', internal: true },
+    { kind: 'action', id: 'signout', label: 'Sign out', action: 'host.logout', danger: true },
+  ] },
+  guest: { state: 'guest', items: [{ kind: 'link', id: 'login', label: 'Sign in', href: '/login', internal: true }, { kind: 'link', id: 'register', label: 'Register', href: '/register', internal: true }] },
+  loading: undefined,
+  expired: { state: 'expired', message: 'Your session ended. Sign in again to continue.', items: [{ kind: 'link', id: 'relogin', label: 'Sign in', href: '/login', internal: true }] },
+  unavailable: { state: 'unavailable', message: 'Account details are not available right now.', items: [{ kind: 'action', id: 'retry', label: 'Try again', action: 'host.retry-session' }] },
+};
+
+function content() {
+  return {
+    navigation: ntToHeaderNavigation(nav.region('header').items),
+    account: accounts[accountState],
+    search: { kind: 'action', label: 'Search', action: 'open-search', shortcut: '/' },
+    appearance: { label: 'Theme', selectedId: 'dark', choices: [{ id: 'light', label: 'Light', action: 'theme:light' }, { id: 'dark', label: 'Dark', action: 'theme:dark' }] },
+    language: { label: 'Language', selectedId: 'en', choices: [{ id: 'en', label: 'English', action: 'lang:en' }, { id: 'ar', label: 'العربية', action: 'lang:ar' }] },
+    notifications: { label: 'Notifications', unreadCount: 2, accessibleLabel: 'Notifications, 2 unread', emptyLabel: 'Nothing new', items: [{ kind: 'link', id: 'n1', label: 'Example notification', href: '/inbox', internal: true }] },
+    help: { kind: 'group', id: 'help', label: 'Help', children: [{ kind: 'link', id: 'guide', label: 'Guide', href: '/help', internal: true }] },
+    slots: { outlets: { actions: 'append' } },
+  };
+}
+
+const host = document.getElementById('header-host');
+const config = () => ntCreateHeaderConfig(options, content());
+const controller = ntMountHeader(host, config(), {
+  onAction: ({ action }) => { actions.push(action); if (nav.actions.has(action)) nav.activate('header', action); },
+  onNavigate: ({ href }) => { routed.push(href); nav.setRoute(href); return true; },
+});
+nav.subscribe('header', () => controller.update(config()));
+
+// A framework-style slot: content the host application owns, placed in a slot host.
+const slotHost = host.querySelector('[data-nt-header-slot="actions"]');
+const usage = document.createElement('span');
+usage.id = 'usage-indicator';
+usage.className = 'nt-badge nt-badge--sm nt-badge--neutral';
+usage.textContent = 'Demo usage 40%';
+slotHost?.append(usage);
+
+window.headerFixture = { nav, controller, routed, actions, update: () => controller.update(config()) };
+document.documentElement.dataset.fixtureReady = 'true';
+</script>
+</body>
+</html>

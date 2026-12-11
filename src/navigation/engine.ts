@@ -72,6 +72,8 @@ export interface NtNavigationEngine {
   regions(): readonly string[];
   /** Resolved, visible navigation for a region (an empty view for unknown regions). */
   region(name: string): NtNavRegionView;
+  /** The configuration a region was created or last set with, or null for an unknown region. */
+  regionConfig(name: string): NtNavRegionConfig | null;
   /** Replaces a region's configuration (defaults, mode, menus). Runtime additions, removals and patches stay. */
   setRegion(name: string, config: NtNavRegionConfig): readonly NtNavIssue[];
   addItem(region: string, item: NtNavItemInput, options?: NtNavInsertOptions): readonly NtNavIssue[];
@@ -450,6 +452,7 @@ export function ntCreateNavigation(config: NtNavigationConfig = {}, options: NtN
     conditions,
     regions: () => [...regions.keys()],
     region: (name) => regions.get(name)?.view ?? EMPTY(name),
+    regionConfig: (name) => regions.get(name)?.config ?? null,
     setRegion(name, regionConfig) {
       const before = issues.length;
       regions.set(name, compose(name, regionConfig, regions.get(name)));

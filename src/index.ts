@@ -25,6 +25,15 @@ export type {
   NtHeaderNavigation,
   NtHeaderMountOptions,
   NtHeaderController,
+  NtHeaderBadge,
+  NtHeaderBrandDisplay,
+  NtHeaderLogoSize,
+  NtHeaderLogoVariants,
+  NtHeaderRegion,
+  NtHeaderSearch,
+  NtHeaderSection,
+  NtHeaderSubscription,
+  NtHeaderVariant,
 } from './shell/header/unified-header.types.js';
 
 export { ntRenderHeader } from './shell/header/unified-header.js';
@@ -40,3 +49,7 @@ export { NT_ECOSYSTEM_LINKS, ntCreateEcosystemNavigation, type NtEcosystemApp, t
 export { ntCreateHeaderAccount, type NtHeaderAccountSnapshot, type NtHeaderIdentitySource, type NtHeaderAccountDestination, type NtHeaderAccountOptions } from './shell/header/unified-header.account.js';
 
 export { ntCreateHeaderPreference, type NtHeaderPreferenceOptions } from './shell/header/unified-header.preferences.js';
+
+export { NT_HEADER_VARIANTS, ntIsHeaderVariant, type NtHeaderVariantPreset } from './shell/header/unified-header.variants.js';
+
+export { NT_HEADER_DEFAULT_LABELS, ntCreateHeaderConfig, ntHeaderNavigationRegion, type NtHeaderBrandingOptions, type NtHeaderContent, type NtHeaderFeatures, type NtHeaderOptions } from './shell/header/unified-header.configure.js';

@@ -10,6 +10,28 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Configurable header
+
+- Added `ntCreateHeaderConfig`, `ntHeaderNavigationRegion`, `NT_HEADER_VARIANTS` and
+  `NT_HEADER_DEFAULT_LABELS`. The unified header can now be configured with
+  sensible defaults, seven variants (dashboard, public, minimal, auth,
+  transparent, compact, custom), region toggles and feature toggles. Menus come
+  from the navigation engine.
+- The unified header gained:
+  - optional search (action or form), help and settings controls;
+  - branding modes (logo-only, text-only), logo size and per-theme logo variants;
+  - a platform label;
+  - entry badges, new-tab links and labelled panel sections for nested submenus;
+  - slot outlets for framework content, kept across updates;
+  - `unavailable` and `expired` session states, plus account detail and
+    subscription status;
+  - `fixed` positioning.
+- `ntToHeaderNavigation` now turns nested groups into labelled panel sections
+  instead of flattening them. It also carries badges and new-tab targets.
+- `ntCreateNavigation` engines expose `regionConfig(name)`.
+- Fixed: breadcrumb `leading` hrefs are validated like other links.
+- Existing `NtHeaderConfig` objects render unchanged.
+
 ### Navigation engine
 
 - Added `@neetechs/ui/navigation`: one typed menu model for header, sidebar,

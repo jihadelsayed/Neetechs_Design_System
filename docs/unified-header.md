@@ -4,6 +4,8 @@
 
 Import the shared stylesheet once and use the framework-independent API at the package root. All navigation, account, appearance, notification and app-switcher controls use one renderer and one controller. The UI does not authenticate users, determine permissions, call APIs, persist settings or perform logout itself.
 
+For variants, defaults, feature toggles, slots and the configuration builder, see [header-configuration.md](header-configuration.md).
+
 ## Minimal configuration
 
 ```ts

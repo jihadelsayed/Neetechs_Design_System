@@ -83,7 +83,9 @@ export function ntMountHeader(root: HTMLElement, config: NtHeaderConfig, options
   };
 
   function attach(): void {
-    navbar = ntCreateNavbar({ root: find('.nt-navbar'), onOpen: (_trigger, panel) => {
+    // Navigation and the mobile drawer are optional when regions are configured.
+    const bar = root.querySelector<HTMLElement>('.nt-navbar');
+    if (bar) navbar = ntCreateNavbar({ root: bar, onOpen: (_trigger, panel) => {
       fitPanel(panel);
       for (const menu of menus) menu.close();
       mobile?.close();
@@ -99,7 +101,9 @@ export function ntMountHeader(root: HTMLElement, config: NtHeaderConfig, options
       } });
       menus.push(menu);
     }
-    mobile = ntCreateMobileNav({ trigger: find('#' + id + '-mobile-trigger'), nav: find('#' + id + '-mobile'), backdrop: find('#' + id + '-backdrop'), onOpen: closeDisclosures });
+    if (root.querySelector('#' + id + '-mobile-trigger') || root.querySelector('#' + id + '-mobile')) {
+      mobile = ntCreateMobileNav({ trigger: find('#' + id + '-mobile-trigger'), nav: find('#' + id + '-mobile'), backdrop: find('#' + id + '-backdrop'), onOpen: closeDisclosures });
+    }
   }
 
   function prepare(html: string): HTMLTemplateElement {
@@ -118,10 +122,35 @@ export function ntMountHeader(root: HTMLElement, config: NtHeaderConfig, options
     return template;
   }
 
+  // Framework-rendered slot content (data-nt-header-slot hosts) belongs to the
+  // host application. It is moved, never recreated, when markup is replaced.
+  function takeSlots(): Map<string, Node[]> {
+    const taken = new Map<string, Node[]>();
+    for (const host of root.querySelectorAll<HTMLElement>('[data-nt-header-slot]')) {
+      const name = host.dataset.ntHeaderSlot ?? '';
+      if (host.childNodes.length) taken.set(name, [...(taken.get(name) ?? []), ...Array.from(host.childNodes)]);
+    }
+    return taken;
+  }
+
+  function restoreSlots(taken: Map<string, Node[]>): void {
+    for (const [name, nodes] of taken) {
+      const host = Array.from(root.querySelectorAll<HTMLElement>('[data-nt-header-slot]')).find((el) => el.dataset.ntHeaderSlot === name);
+      if (host) host.append(...nodes);
+    }
+  }
+
   function install(template: HTMLTemplateElement): void {
+    const taken = takeSlots();
+    const empty = (node: Node): Node => {
+      const copy = node.cloneNode(true);
+      if (copy instanceof Element) for (const host of copy.querySelectorAll('[data-nt-header-slot]')) host.replaceChildren();
+      return copy;
+    };
     const nodes = Array.from(template.content.childNodes);
     const current = Array.from(root.childNodes);
-    if (current.length !== nodes.length || current.some((node, i) => !node.isEqualNode(nodes[i]!))) root.replaceChildren(template.content);
+    if (current.length !== nodes.length || current.some((node, i) => !empty(node).isEqualNode(nodes[i]!))) root.replaceChildren(template.content);
+    restoreSlots(taken);
     attach();
   }
 

@@ -38,7 +38,8 @@ const run = (args, cwd) => execFileSync(npm, args, {
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 
-const MAX_PACKED_BYTES = 400 * 1024;
+// Raised from 400 KiB for the navigation engine and configurable header (Phase 4-5); source CSS is shipped twice (src and dist).
+const MAX_PACKED_BYTES = 440 * 1024;
 const FORBIDDEN = [
   /(^|\/)\.env/i,
   /\.(tgz|zip|log|pem|key)$/i,

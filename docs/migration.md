@@ -1,5 +1,13 @@
 # Migration guide
 
+## Configurable header (Phase 5)
+
+Existing `NtHeaderConfig` objects render unchanged.
+
+- New header fields are optional; see [header-configuration.md](./header-configuration.md).
+- `ntToHeaderNavigation` now renders nested groups as labelled sections in the dropdown instead of merging their entries into the parent list. Code that read `group.children` for deeper entries should also read `group.sections`.
+- `ntMountHeader` no longer requires a navigation bar or mobile drawer when `regions` is set; legacy configurations still render both.
+
 ## Navigation engine (Phase 4)
 
 Nothing existing changed behavior. The unified header keeps its navigation shape.
