@@ -26,6 +26,13 @@
   outline-offset: var(--nt-focus-ring-offset);
 }
 
+.nt-footer__link--disabled,
+.nt-footer__link:disabled {
+  color: var(--nt-text-disabled);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
 /* Variants */
 
 .nt-footer--compact .nt-footer__inner {
@@ -214,12 +221,52 @@
   color: var(--nt-text-link-hover);
 }
 
+/* Generated footer (ntRenderFooter): action entries, nested lists, slots. */
+.nt-footer__link--action {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  appearance: none;
+}
+
+.nt-footer__link--action:focus-visible {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+.nt-footer__subheading {
+  display: block;
+  margin-block-start: var(--nt-space-2);
+  color: var(--nt-text-muted);
+  font: var(--nt-text-caption);
+}
+
+.nt-footer__list--nested {
+  padding-inline-start: var(--nt-space-3);
+}
+
+.nt-footer__social-initial {
+  font: var(--nt-text-label-sm);
+}
+
+.nt-footer__slot {
+  display: contents;
+}
+
 /* Container-driven layout */
 
 @container nt-footer (min-width: 48rem) {
   .nt-footer__inner {
     grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr);
     padding-inline: var(--nt-space-6);
+  }
+
+  .nt-footer__inner:not(:has(.nt-footer__brand)),
+  .nt-footer__inner:not(:has(.nt-footer__nav)) {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .nt-footer__bottom {
@@ -245,6 +292,12 @@
   .nt-footer__social-link {
     width: var(--nt-target-size-primary);
     height: var(--nt-target-size-primary);
+  }
+}
+
+@media (forced-colors: active) {
+  .nt-footer__link[aria-current='page'] {
+    text-decoration-color: CanvasText;
   }
 }
 

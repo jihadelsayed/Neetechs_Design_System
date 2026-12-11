@@ -10,6 +10,22 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Configurable footer
+
+- Added `ntRenderFooter`, `ntMountFooter`, `ntCreateFooterConfig`,
+  `ntFooterNavigationRegions`, `NT_FOOTER_VARIANTS`, `NT_FOOTER_REGIONS` and
+  `NT_FOOTER_DEFAULT_LABELS`. They generate markup for the existing
+  `.nt-footer` contract.
+- Columns, legal links and social links all come from the navigation engine.
+- Five variants: standard, raised, compact, minimal and custom.
+- `start`, `end` and `bottom` slots.
+- Copyright with an explicit year, so output stays deterministic.
+- `footer.css` gained action entries, nested lists, social initials, slots, a
+  disabled state, a single-column layout when only one part is present, and
+  forced-colors underlines.
+- Added `mail`, `globe`, `rss`, `code`, `message` and `video` to the
+  navigation icon registry.
+
 ### Configurable sidebar
 
 - Added `ntMountSidebar`, `ntRenderSidebar`, `ntCreateSidebarConfig`,

@@ -219,6 +219,9 @@ becomes a single row. Variants: `.nt-footer--compact` (bottom bar only) and
 `.nt-footer--raised` (surface background). Choose heading levels that fit the
 page outline; the class carries the styling.
 
+To generate this markup from navigation-engine menus, see
+[Configurable footer](./footer-configuration.md).
+
 ## Workspace sidebar
 
 Application workspaces (Billing, Companies, MyAccount) use `.nt-app-shell`

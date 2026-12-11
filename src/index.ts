@@ -61,3 +61,9 @@ export { NT_SIDEBAR_DEFAULT_LABELS, NT_SIDEBAR_REGIONS, ntCreateSidebarConfig, n
 export { ntRenderSidebar, type NtSidebarRenderOptions } from './shell/sidebar/sidebar.render.js';
 export { ntCreateSidebarState, type NtSidebarState } from './shell/sidebar/sidebar.state.js';
 export { ntMountSidebar, type NtSidebarMount, type NtSidebarMountOptions } from './shell/sidebar/sidebar.mount.js';
+
+// Configurable footer (Phase 7): generated nt-footer markup from the navigation engine.
+export type { NtFooterBrand, NtFooterBrandingOptions, NtFooterConfig, NtFooterCopyright, NtFooterFeatures, NtFooterLabels, NtFooterOptions, NtFooterRegion, NtFooterRegionNames, NtFooterSlot, NtFooterVariant } from './shell/footer/footer.types.js';
+export { NT_FOOTER_DEFAULT_LABELS, NT_FOOTER_REGIONS, NT_FOOTER_VARIANTS, ntCreateFooterConfig, ntFooterNavigationRegions, ntIsFooterVariant, type NtFooterContent, type NtFooterMenuDefaults } from './shell/footer/footer.configure.js';
+export { ntRenderFooter, type NtFooterRenderOptions } from './shell/footer/footer.render.js';
+export { ntMountFooter, type NtFooterMount, type NtFooterMountOptions } from './shell/footer/footer.mount.js';

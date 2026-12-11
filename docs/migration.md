@@ -1,5 +1,13 @@
 # Migration guide
 
+## Configurable footer (Phase 7)
+
+Hand-written `.nt-footer` markup renders exactly as before. The only rule
+change: an `.nt-footer__inner` that contains only a brand or only a
+navigation block now uses one column at every width, instead of leaving an
+empty grid column. See [footer-configuration.md](./footer-configuration.md)
+for the generated footer.
+
 ## Configurable sidebar (Phase 6)
 
 Existing `.nt-sidebar` markup and `ntCreateSidebar` work unchanged.

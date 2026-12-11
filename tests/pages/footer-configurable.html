@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-nt-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurable footer fixture</title>
+<link rel="stylesheet" href="/src/index.css">
+</head>
+<body>
+<main id="main" class="nt-page">
+  <h1>Configurable footer fixture</h1>
+  <p>Demonstration fixture for footer tests. Links are examples, not product data.</p>
+  <p id="routed"></p>
+</main>
+<div id="footer-host"></div>
+<script type="module">
+import { ntFooterNavigationRegions, ntMountFooter } from '/dist/index.js';
+import { ntCreateNavigation } from '/dist/navigation/index.js';
+
+const params = new URLSearchParams(location.search);
+document.documentElement.dir = params.get('dir') ?? 'ltr';
+const long = params.has('long');
+const label = (text) => (long ? `${text} with a much longer translated label` : text);
+const routed = [];
+const actions = [];
+
+const options = {
+  id: 'demo-footer',
+  variant: params.get('variant') ?? 'standard',
+  branding: { name: 'Demo App', tagline: label('Demonstration tagline for the footer fixture.') },
+  copyright: { holder: 'Example Ltd', year: 2026 },
+  menus: [
+    { id: 'products', label: label('Products'), children: [
+      { id: 'billing', label: label('Billing'), route: '/billing' },
+      { id: 'calendar', label: label('Calendar'), route: '/calendar' },
+      { id: 'more', label: label('More tools'), children: [{ id: 'docs', label: label('Docs'), href: 'https://docs.example.test', target: '_blank' }] },
+    ] },
+    { id: 'company', label: label('Company'), children: [
+      { id: 'about', label: label('About'), route: '/about' },
+      { id: 'contact', label: label('Contact'), action: 'open-contact' },
+    ] },
+    { id: 'resources', label: label('Resources'), children: [
+      { id: 'guides', label: label('Guides'), route: '/guides' },
+      { id: 'status', label: label('Status'), href: 'https://status.example.test' },
+    ] },
+  ],
+  legalMenus: [
+    { id: 'privacy', label: label('Privacy policy'), route: '/privacy' },
+    { id: 'terms', label: label('Terms of service'), route: '/terms' },
+  ],
+  socialMenus: [
+    { id: 'mail', label: 'Email', href: 'mailto:hello@example.test', icon: 'mail' },
+    { id: 'code', label: 'Source code', href: 'https://code.example.test', icon: 'code', target: '_blank' },
+    { id: 'blog', label: 'Blog', route: '/blog', icon: 'rss' },
+  ],
+};
+
+const engine = ntCreateNavigation({ regions: ntFooterNavigationRegions(options), currentPath: params.get('path') ?? '/about' }, {
+  router: { navigate: (route) => { routed.push(route); engine.setRoute(route); document.getElementById('routed').textContent = route; return true; } },
+  actions: { 'open-contact': () => actions.push('open-contact') },
+});
+
+const footer = ntMountFooter(document.getElementById('footer-host'), engine, options, {
+  outlets: params.has('slots') ? { start: 'append', end: 'append', bottom: 'append' } : undefined,
+  onNavigate: (href) => { routed.push(href); return true; },
+  onRender: (element) => {
+    for (const name of ['start', 'end', 'bottom']) {
+      const slot = element?.querySelector(`[data-nt-footer-slot="${name}"]`);
+      if (slot && !slot.hasChildNodes()) {
+        const note = document.createElement('span');
+        note.className = `fixture-slot fixture-slot--${name}`;
+        note.textContent = `Custom ${name} content`;
+        slot.append(note);
+      }
+    }
+  },
+});
+
+Object.assign(window, { fixture: { engine, footer, options, routed, actions } });
+document.documentElement.setAttribute('data-fixture-ready', 'true');
+</script>
+</body>
+</html>
