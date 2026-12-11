@@ -1,0 +1,294 @@
+/*
+ * Appearance controls (theme, density, accent, brand colors, preview, reset).
+ * Markup comes from ntRender* in @neetechs/ui/appearance. Interactive parts
+ * reuse .nt-segmented-control, .nt-choice-card, .nt-dropdown, .nt-field and
+ * .nt-button; this file only adds layout, accent swatches and the preview.
+ */
+
+.nt-appearance-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nt-space-5);
+  min-width: 0;
+}
+
+.nt-appearance-control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nt-density-form-gap);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.nt-appearance-control__legend {
+  margin: 0;
+  padding: 0;
+  color: var(--nt-text-secondary);
+  font: var(--nt-text-label-md);
+  letter-spacing: var(--nt-letter-spacing-label);
+}
+
+.nt-appearance-control__options {
+  flex-wrap: wrap;
+}
+
+.nt-appearance-control__options .nt-segmented-control__label {
+  white-space: normal;
+}
+
+.nt-appearance-control__cards {
+  --nt-choice-group-min: 9rem;
+}
+
+.nt-appearance-control__status:empty {
+  display: none;
+}
+
+.nt-appearance-icon {
+  flex: 0 0 auto;
+  inline-size: var(--nt-icon-size-sm);
+  block-size: var(--nt-icon-size-sm);
+}
+
+/* Theme cards */
+
+.nt-appearance-theme-card {
+  flex-direction: column;
+}
+
+.nt-appearance-theme-card .nt-choice-card__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nt-space-2);
+}
+
+.nt-appearance-theme-card__media {
+  inline-size: 100%;
+}
+
+.nt-appearance-swatch-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nt-space-1);
+  inline-size: 100%;
+  min-block-size: var(--nt-space-16);
+  padding: var(--nt-space-1-5);
+  border: 1px solid var(--nt-border-subtle);
+  border-radius: var(--nt-radius-indicator);
+  background: var(--nt-bg-app);
+}
+
+.nt-appearance-swatch-preview__bar {
+  block-size: var(--nt-space-2);
+  border-radius: var(--nt-radius-indicator);
+  background: var(--nt-bg-header);
+  border: 1px solid var(--nt-border-subtle);
+}
+
+.nt-appearance-swatch-preview__surface {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--nt-space-1);
+  padding: var(--nt-space-1-5);
+  border: 1px solid var(--nt-border-subtle);
+  border-radius: var(--nt-radius-indicator);
+  background: var(--nt-bg-surface);
+}
+
+.nt-appearance-swatch-preview__line {
+  inline-size: 70%;
+  block-size: var(--nt-space-1);
+  border-radius: var(--nt-radius-pill);
+  background: var(--nt-text-muted);
+}
+
+.nt-appearance-swatch-preview__action {
+  align-self: flex-end;
+  inline-size: 35%;
+  block-size: var(--nt-space-2);
+  border-radius: var(--nt-radius-indicator);
+  background: var(--nt-action-primary-bg);
+}
+
+/* Theme menu */
+
+.nt-appearance-menu .nt-dropdown__check {
+  margin-inline-start: auto;
+}
+
+/* Accent swatches: each swatch carries its own data-nt-accent scope, so it
+ * shows the real preset color in the current theme without literals. */
+
+.nt-appearance-accents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nt-space-2);
+}
+
+.nt-appearance-accent {
+  position: relative;
+  display: inline-flex;
+}
+
+.nt-appearance-accent__input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nt-appearance-accent__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nt-space-2);
+  min-block-size: var(--nt-target-size-default);
+  padding-inline: var(--nt-space-3);
+  border: 1px solid var(--nt-control-border);
+  border-radius: var(--nt-radius-pill);
+  background: var(--nt-bg-surface);
+  color: var(--nt-text-secondary);
+  font: var(--nt-text-label-sm);
+  cursor: pointer;
+  transition: var(--nt-transition-colors);
+}
+
+.nt-appearance-accent__label:hover {
+  border-color: var(--nt-control-border-hover);
+  background: var(--nt-bg-surface-hover);
+}
+
+.nt-appearance-accent__input:checked + .nt-appearance-accent__label {
+  border-color: var(--nt-border-selected);
+  background: var(--nt-selection-bg);
+  color: var(--nt-text-primary);
+}
+
+.nt-appearance-accent__input:focus-visible + .nt-appearance-accent__label {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+.nt-appearance-accent__swatch {
+  inline-size: var(--nt-icon-size-sm);
+  block-size: var(--nt-icon-size-sm);
+  border: 1px solid var(--nt-border-strong);
+  border-radius: var(--nt-radius-pill);
+  background: var(--nt-accent);
+}
+
+/* Checked state is also marked by a ring, not color alone. */
+.nt-appearance-accent__input:checked + .nt-appearance-accent__label .nt-appearance-accent__swatch {
+  box-shadow: 0 0 0 var(--nt-focus-ring-width) var(--nt-bg-surface), 0 0 0 calc(var(--nt-focus-ring-width) * 2) var(--nt-text-primary);
+}
+
+/* Brand colors */
+
+.nt-appearance-colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--nt-grid-gap-sm);
+}
+
+.nt-appearance-color__input {
+  inline-size: 100%;
+  block-size: var(--nt-control-height-md);
+  padding: var(--nt-space-1);
+  border: 1px solid var(--nt-input-border);
+  border-radius: var(--nt-input-radius);
+  background: var(--nt-input-bg);
+  cursor: pointer;
+}
+
+.nt-appearance-color__input:focus-visible {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+/* Preview */
+
+.nt-appearance-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nt-density-form-gap);
+  margin: 0;
+}
+
+.nt-appearance-preview__frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nt-space-3);
+  padding: var(--nt-space-3);
+  border: 1px solid var(--nt-border-subtle);
+  border-radius: var(--nt-radius-panel);
+  background: var(--nt-bg-app);
+  color: var(--nt-text-primary);
+}
+
+.nt-appearance-preview__bar {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--nt-control-height-md);
+  padding-inline: var(--nt-space-2);
+  border: 1px solid var(--nt-border-subtle);
+  border-radius: var(--nt-radius-item);
+  background: var(--nt-bg-header);
+}
+
+.nt-appearance-preview__mark {
+  --nt-brand-mark-size: var(--nt-icon-size-lg);
+  font-size: var(--nt-font-size-body-sm);
+}
+
+.nt-appearance-preview__card {
+  gap: var(--nt-space-2);
+  padding: var(--nt-space-3);
+}
+
+.nt-appearance-preview__title {
+  font: var(--nt-text-title-sm);
+}
+
+.nt-appearance-preview__text {
+  color: var(--nt-text-secondary);
+  font: var(--nt-text-body-sm);
+}
+
+.nt-appearance-preview__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nt-space-2);
+}
+
+/* The preview sample is inert artwork; it must not look clickable. */
+.nt-appearance-preview__frame .nt-button {
+  pointer-events: none;
+}
+
+.nt-appearance-reset {
+  align-self: flex-start;
+}
+
+@media (forced-colors: active) {
+  .nt-appearance-accent__swatch,
+  .nt-appearance-swatch-preview__action {
+    forced-color-adjust: none;
+  }
+
+  .nt-appearance-accent__input:checked + .nt-appearance-accent__label {
+    border-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-appearance-accent__label {
+    transition: none;
+  }
+}

@@ -1,19 +1,9 @@
 import type { NtHeaderChoiceMenu, NtHeaderConfig, NtHeaderEntry, NtHeaderGroup, NtHeaderIdentity, NtHeaderNavItem } from './unified-header.types.js';
 import { ntRenderHeaderIcon } from './unified-header.icons.js';
+import { ntEscapeHtml, ntSafeUrl } from '../../utils/html.js';
 
-function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
-}
-
-/** Only HTTP(S) or ordinary relative URLs; no executable schemes or protocol-relative URLs. */
-function safeUrl(value: string | undefined): string | null {
-  if (!value || /[\u0000-\u0020\u007f\\]/u.test(value) || value.startsWith('//')) return null;
-  if (/^[a-z][a-z\d+.-]*:/i.test(value)) {
-    if (!/^https?:\/\//i.test(value)) return null;
-    try { new URL(value); } catch { return null; }
-  }
-  return value;
-}
+const escapeHtml = ntEscapeHtml;
+const safeUrl = ntSafeUrl;
 
 function entry(item: NtHeaderEntry, css: string, descriptionClass?: string): string {
   const id = ` data-nt-header-item="${escapeHtml(item.id)}"`;

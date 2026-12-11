@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appearance controls fixture</title>
+<link rel="stylesheet" href="/src/index.css">
+</head>
+<body>
+<main id="main" class="nt-page">
+  <h1>Appearance controls fixture</h1>
+  <p>Demonstration fixture for appearance manager tests. No product data.</p>
+  <div id="menu-host"></div>
+  <div id="panel-host"></div>
+  <button id="probe" class="nt-button nt-button--primary" type="button">Probe</button>
+</main>
+<script type="module">
+import { createAppearanceManager, ntMountAppearanceControls, ntRenderThemeMenu } from '/dist/appearance/index.js';
+const params = new URLSearchParams(location.search);
+const ocean = { id: 'ocean', label: 'Ocean (demo)', base: 'dark', tokens: { '--nt-bg-app': '#06121f' } };
+const config = {
+  theme: params.get('theme') ?? 'light',
+  allowThemeSwitching: params.get('locked') !== '1',
+  themes: [ocean],
+};
+const manager = createAppearanceManager(config);
+manager.initialize();
+const sections = ['theme', 'theme-cards', 'density', 'accent', 'branding', 'preview', 'reset'];
+const panel = ntMountAppearanceControls(document.querySelector('#panel-host'), manager, { sections });
+const menu = ntMountAppearanceControls(document.querySelector('#menu-host'), manager, { render: ntRenderThemeMenu, idPrefix: 'toolbar' });
+window.appearanceFixture = { manager, panel, menu };
+document.documentElement.dataset.fixtureReady = 'true';
+</script>
+</body>
+</html>

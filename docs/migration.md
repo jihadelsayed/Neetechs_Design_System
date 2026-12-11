@@ -1,5 +1,14 @@
 # Migration guide
 
+## Appearance manager (Phase 3)
+
+Nothing existing changed behavior. `createAppearanceController` and the cookie, cache and bootstrap contracts are unchanged; the manager is built on them.
+
+- Applications that configured appearance by calling the controller and then setting `--nt-*` properties or `data-nt-*` attributes themselves can move to `createAppearanceManager` (see [appearance-manager.md](./appearance-manager.md)). It validates values, handles high-contrast precedence and persists per-application choices.
+- Hand-written theme pickers can be replaced with the appearance controls or, in Angular, with `@neetechs/angular/appearance`.
+- Prefer the `nt`-prefixed function names (`ntCreateAppearanceController`, `ntBootstrapAppearance`, and so on). The unprefixed names remain exported.
+- `NtThemeName`, `NtAccentName` and `NtDensityName` are now aliases of the appearance types. `NtThemeName` still includes `'high-contrast'`; the accent and density aliases keep the same values.
+
 ## Design tokens and visual identity (Phase 2)
 
 No token was renamed or removed, and default rendering is unchanged. What is new:

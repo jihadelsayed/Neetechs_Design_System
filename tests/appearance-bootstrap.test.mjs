@@ -167,3 +167,29 @@ test('updatePreference changes one dimension without resetting saved accent or d
   assert.equal(unchanged.preference.accent, 'purple', 'invalid partial values are rejected');
   controller.destroy();
 });
+
+test('extended bootstrap script restores custom theme and branding standalone', () => {
+  const themes = [{ id: 'ocean', label: '</script> demo', base: 'dark', tokens: { '--nt-bg-app': '#06121f' } }];
+  const script = ntAppearanceBootstrapScript({ themes, branding: { primaryColor: '#0f766e', borderRadius: 'small' } });
+  assert.ok(!script.includes('</script>'), 'serialized data cannot close the script element');
+  const run = (cookie) => {
+    const doc = fakeDocument(cookie);
+    const props = new Map();
+    doc.documentElement.style = { setProperty: (name, value) => props.set(name, value) };
+    const storage = fakeStorage({ nt_appearance_selection: JSON.stringify({ version: 1, customTheme: 'ocean', branding: {} }) });
+    new Function('document', 'window', script)(doc, { localStorage: storage, matchMedia: fakeMatchMedia([]) });
+    return { doc, props };
+  };
+  const dark = run('nt_theme=v1|dark|blue|comfortable|s|s');
+  assert.equal(dark.doc.documentElement.getAttribute('data-nt-theme-custom'), 'ocean');
+  assert.equal(dark.props.get('--nt-bg-app'), '#06121f');
+  assert.equal(dark.props.get('--nt-brand-primary'), '#0f766e');
+  assert.equal(dark.doc.documentElement.getAttribute('data-nt-radius'), 'small');
+
+  const highContrast = run('nt_theme=v1|dark|blue|comfortable|s|1');
+  assert.equal(highContrast.doc.documentElement.getAttribute('data-nt-theme-custom'), null, 'high contrast withholds the custom theme');
+  assert.equal(highContrast.props.has('--nt-bg-app'), false);
+
+  const light = run('nt_theme=v1|light|blue|comfortable|s|s');
+  assert.equal(light.doc.documentElement.getAttribute('data-nt-theme-custom'), null, 'a different base theme drops the custom theme');
+});

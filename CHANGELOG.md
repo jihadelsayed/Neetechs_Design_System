@@ -10,6 +10,25 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Appearance manager
+
+- Added `createAppearanceManager`: configuration (theme, theme locking,
+  available themes, accent, density, branding, persistence), custom theme
+  registration, validation with fallback and reported issues, subscriptions
+  and reset, built on the existing appearance controller. High contrast and
+  forced colors keep precedence over custom themes and brand colors.
+- Added memory, local and application-provided storage adapters
+  (`ntCreateMemoryAppearanceStorage`, `ntGetLocalAppearanceStorage`).
+- Added server rendering (`ntRenderAppearanceRoot`) and extended
+  `ntAppearanceBootstrapScript` with custom themes and branding.
+- Added appearance controls: theme switcher, theme cards, theme menu,
+  density and accent selectors, brand color controls, preview, reset, panel
+  and icons, with `ntMountAppearanceControls` and a header menu bridge, plus
+  the `.nt-appearance-*` pattern classes.
+- Added `nt`-prefixed aliases for the appearance functions and unified the
+  deprecated `NtThemeName`, `NtAccentName` and `NtDensityName` types with
+  the appearance types.
+
 ### Design tokens and visual identity
 
 - Added the obsidian and amber primitive ramps; the dark theme and the dark

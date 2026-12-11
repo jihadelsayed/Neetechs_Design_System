@@ -1,4 +1,17 @@
-import type { ResolvedTheme } from './types.js';
+import type { NtBrandingConfig, NtThemeDefinition, ResolvedTheme } from './types.js';
+
+/**
+ * Optional data for applying the appearance manager's custom theme and
+ * branding before first paint. Serialized as JSON into the inline script.
+ */
+export interface NtInlineAppearanceExtras {
+  /** Manager record key (persistence.storageKey). */
+  readonly key: string;
+  /** Custom themes by id: base theme and token overrides. */
+  readonly themes: Readonly<Record<string, { readonly base: ResolvedTheme; readonly tokens: Readonly<Record<string, string>> }>>;
+  /** Configured branding (applied first; the stored record overrides it). */
+  readonly branding: NtBrandingConfig;
+}
 
 /**
  * Pre-paint appearance bootstrap.
@@ -19,7 +32,20 @@ export function ntApplyInlineAppearance(
   doc: Document,
   win: Window,
   fallbackResolved: ResolvedTheme = 'dark',
+  extras: NtInlineAppearanceExtras | null = null,
 ): void {
+  const state = applyInlineBase(doc, win, fallbackResolved);
+  if (state && extras) applyInlineExtras(doc, win, extras, state);
+}
+
+/** What the base step resolved; the extras step needs it for precedence. */
+interface NtInlineBaseState {
+  readonly theme: string;
+  readonly highContrast: boolean;
+}
+
+/** Self-contained (serialized): shared preference → root attributes. */
+function applyInlineBase(doc: Document, win: Window, fallbackResolved: ResolvedTheme): NtInlineBaseState | null {
   const themes = ['system', 'light', 'dark'];
   const accents = ['orange', 'blue', 'green', 'purple', 'neutral'];
   const densities = ['compact', 'comfortable', 'spacious'];
@@ -127,18 +153,76 @@ export function ntApplyInlineAppearance(
     || (preference.reduceMotion !== false && systemMotion);
 
   const root = doc.documentElement;
-  if (!root) return;
+  if (!root) return null;
   root.setAttribute('data-nt-theme', resolvedTheme);
   root.setAttribute('data-nt-theme-preference', preference.theme);
   root.setAttribute('data-nt-accent', preference.accent);
   root.setAttribute('data-nt-density', preference.density);
   root.setAttribute('data-nt-contrast', highContrast ? 'high' : 'normal');
   root.setAttribute('data-nt-motion', reducedMotion ? 'reduced' : 'full');
+  return { theme: preference.theme, highContrast };
+}
+
+/**
+ * Self-contained (serialized only when a page configures custom themes or
+ * branding): stored custom theme and brand colors → root. Mirrors
+ * ntAppearancePresentation and the manager's reconciliation rules.
+ */
+function applyInlineExtras(doc: Document, win: Window, extras: NtInlineAppearanceExtras, state: NtInlineBaseState): void {
+  const root = doc.documentElement;
+  if (!root) return;
+  const highContrast = state.highContrast;
+  let record: { customTheme?: unknown; branding?: unknown } = {};
+  try {
+    const raw = win.localStorage ? win.localStorage.getItem(extras.key) : null;
+    const parsed = raw ? (JSON.parse(raw) as { version?: unknown }) : null;
+    if (parsed && typeof parsed === 'object' && parsed.version === 1) record = parsed as typeof record;
+  } catch {
+    record = {};
+  }
+  const style = (root as HTMLElement).style;
+  if (!style || typeof style.setProperty !== 'function') return;
+  const stored = record.branding && typeof record.branding === 'object' ? (record.branding as Record<string, unknown>) : {};
+  const brand: Record<string, unknown> = { ...extras.branding, ...stored };
+  const text = (value: unknown): string | null =>
+    typeof value === 'string' && value.length <= 200 && !/[;{}<>\\]|url\s*\(/i.test(value) ? value : null;
+  const id = typeof record.customTheme === 'string' ? record.customTheme : null;
+  const custom = id && Object.prototype.hasOwnProperty.call(extras.themes, id) ? extras.themes[id] : null;
+  if (custom && !highContrast && custom.base === state.theme) {
+    root.setAttribute('data-nt-theme-custom', id as string);
+    const tokens = custom.tokens;
+    for (const name in tokens) {
+      const value = text(tokens[name]);
+      if (/^--nt-[a-z0-9-]+$/.test(name) && value !== null) style.setProperty(name, value);
+    }
+  }
+  const props: [string, unknown][] = [
+    ['--nt-brand-primary', brand.primaryColor],
+    ['--nt-brand-primary-contrast', brand.primaryContrastColor],
+    ['--nt-brand-accent', brand.accentColor],
+    ['--nt-font-sans', brand.fontFamily],
+    ['--nt-font-heading', brand.headingFontFamily],
+  ];
+  for (let index = 0; index < props.length; index += 1) {
+    const entry = props[index] as [string, unknown];
+    const value = text(entry[1]);
+    if (value !== null) style.setProperty(entry[0], value);
+  }
+  if (text(brand.primaryColor) !== null || text(brand.accentColor) !== null) root.setAttribute('data-nt-brand', '');
+  const radius = brand.borderRadius;
+  if (radius === 'none' || radius === 'small' || radius === 'medium' || radius === 'large') root.setAttribute('data-nt-radius', radius);
+  else if (typeof radius === 'number' && radius >= 0 && radius <= 3) style.setProperty('--nt-radius-scale', String(radius));
 }
 
 export interface NtAppearanceBootstrapScriptOptions {
   /** Theme used when `system` is preferred but the media query is unavailable. Default `dark`. */
   fallbackResolved?: ResolvedTheme;
+  /** Custom themes to restore before first paint (the manager config's themes). */
+  themes?: readonly NtThemeDefinition[];
+  /** Configured branding to apply before first paint. */
+  branding?: NtBrandingConfig;
+  /** Manager record key. Default nt_appearance_selection. */
+  storageKey?: string;
 }
 
 /**
@@ -153,11 +237,24 @@ export function ntAppearanceBootstrapScript(
   const fallback = options.fallbackResolved === 'light' ? 'light' : 'dark';
   // Safe compaction: no string literal spans lines, so trimming each line and
   // dropping whole-line comments cannot change behavior.
-  const source = ntApplyInlineAppearance
-    .toString()
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line !== '' && !line.startsWith('//') && !/^\/\*.*\*\/$/.test(line))
-    .join('\n');
-  return `try{(${source})(document,window,${JSON.stringify(fallback)})}catch(e){}`;
+  const compact = (fn: (...args: never[]) => unknown): string =>
+    fn
+      .toString()
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line !== '' && !line.startsWith('//') && !/^\/\*.*\*\/$/.test(line))
+      .join('\n');
+  const extras: NtInlineAppearanceExtras | null =
+    options.themes || options.branding
+      ? {
+          key: options.storageKey ?? 'nt_appearance_selection',
+          themes: Object.fromEntries((options.themes ?? []).map((theme) => [theme.id, { base: theme.base, tokens: theme.tokens }])),
+          branding: options.branding ?? {},
+        }
+      : null;
+  const base = `(${compact(applyInlineBase)})(document,window,${JSON.stringify(fallback)})`;
+  if (!extras) return `try{${base}}catch(e){}`;
+  // Escape "<" so no serialized value can close the script element.
+  const data = JSON.stringify(extras).replace(/</g, '\\u003c');
+  return `try{var s=${base};if(s)(${compact(applyInlineExtras)})(document,window,${data},s)}catch(e){}`;
 }

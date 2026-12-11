@@ -141,7 +141,9 @@ The package does not hardcode `.neetechs.com`, write authentication data, or dep
 
 On the server, pass a validated backend preference as `serverPreference` or a request cookie string and emit the resolved attributes on `<html>`. On the client, bootstrap before Angular startup or React `createRoot`, then initialize one shared controller. Hydration sees the same server hint/cookie and avoids an avoidable mismatch.
 
-Angular should provide the controller through an application initializer/injection token; React should place one controller in context and subscribe through an external-store hook. The package intentionally ships no framework dependency.
+Angular applications use `provideNeetechsAppearance` from `@neetechs/angular/appearance`, which provides one appearance manager through an application initializer; React should place one controller in context and subscribe through an external-store hook. The package intentionally ships no framework dependency.
+
+For configuration, custom themes, brand colors, storage adapters and ready-made controls, see [appearance-manager.md](appearance-manager.md). The manager is built on this controller and keeps every contract on this page.
 
 ## Compatibility and unsupported patterns
 

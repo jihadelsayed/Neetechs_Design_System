@@ -6,6 +6,7 @@
 @import './document-preview/document-preview.css';
 @import './form-layout/form-layout.css';
 @import './settings-layout/settings-layout.css';
+@import './appearance-panel/appearance-panel.css';
 @import './master-detail/master-detail.css';
 @import './workflow/workflow.css';
 @import './profile-menu/profile-menu.css';

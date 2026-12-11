@@ -1,13 +1,21 @@
-﻿export type NtThemeName = 'dark' | 'light' | 'high-contrast';
+import type {
+  NtAccentPreference,
+  NtDensityPreference,
+  NtResolvedTheme,
+} from '../appearance/types.js';
 
-export type NtAccentName =
-  | 'orange'
-  | 'blue'
-  | 'green'
-  | 'purple'
-  | 'neutral';
+/**
+ * @deprecated Use NtResolvedTheme (light | dark) with the separate contrast
+ * axis (data-nt-contrast). 'high-contrast' is kept for the legacy
+ * [data-nt-theme='high-contrast'] stylesheet alias only.
+ */
+export type NtThemeName = NtResolvedTheme | 'high-contrast';
 
-export type NtDensityName = 'compact' | 'comfortable' | 'spacious';
+/** @deprecated Use NtAccentPreference from @neetechs/ui/appearance. */
+export type NtAccentName = NtAccentPreference;
+
+/** @deprecated Use NtDensityPreference from @neetechs/ui/appearance. */
+export type NtDensityName = NtDensityPreference;
 
 export type NtSizeName = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
