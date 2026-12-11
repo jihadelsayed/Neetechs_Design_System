@@ -10,6 +10,25 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Configurable sidebar
+
+- Added `ntMountSidebar`, `ntRenderSidebar`, `ntCreateSidebarConfig`,
+  `ntSidebarNavigationRegions`, `ntCreateSidebarState`, `NT_SIDEBAR_VARIANTS`,
+  `NT_SIDEBAR_REGIONS` and `NT_SIDEBAR_DEFAULT_LABELS`. These build one
+  configurable sidebar on the existing `nt-sidebar` styles, the
+  `ntCreateSidebar` controller and the navigation engine.
+- Nine variants (standard, compact, icons, collapsible, fixed, floating, drawer,
+  rail, custom). Each can sit at the start or end edge.
+- Six optional regions (brand, top, search, navigation, bottom, footer), with slot outlets.
+- Multi-level groups, sections, dividers, badges, tooltips, and the active item with its parent trail.
+- A remembered collapse preference, temporary expansion, viewport auto-collapse,
+  and a drawer below a configurable bound.
+- Added the `sidebar-frame.css` stylesheet (`nt-sidebar-frame` block), included in `styles.css`.
+- `ntCreateNavKeyboard` accepts a `selectors` option so other markup can reuse
+  its arrow-key behavior. The default `.nt-nav` behavior is unchanged.
+  Visible entries now also skip `inert` and unrendered elements.
+- Added a `close` icon to the navigation icon registry.
+
 ### Configurable header
 
 - Added `ntCreateHeaderConfig`, `ntHeaderNavigationRegion`, `NT_HEADER_VARIANTS` and

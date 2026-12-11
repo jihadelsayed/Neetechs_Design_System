@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-nt-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurable sidebar fixture</title>
+<link rel="stylesheet" href="/src/index.css">
+<style>
+  .fixture-layout { display: flex; min-block-size: 100vh; }
+  .fixture-main { flex: 1 1 auto; min-inline-size: 0; padding: var(--nt-space-6); }
+</style>
+</head>
+<body>
+<div class="fixture-layout">
+  <div id="sidebar-host"></div>
+  <main id="main" class="fixture-main">
+    <button type="button" class="nt-button nt-button--secondary" id="menu-toggle">Open navigation</button>
+    <h1>Configurable sidebar fixture</h1>
+    <p>Demonstration fixture for sidebar tests. Menus are examples, not product data.</p>
+    <p id="routed"></p>
+  </main>
+</div>
+<script type="module">
+import { ntCreateMemoryAppearanceStorage, ntMountSidebar, ntSidebarNavigationRegions } from '/dist/index.js';
+import { ntCreateNavigation } from '/dist/navigation/index.js';
+
+const params = new URLSearchParams(location.search);
+const variant = params.get('variant') ?? 'collapsible';
+const position = params.get('position') ?? 'start';
+const long = params.has('long');
+const label = (text) => (long ? `${text} with a much longer translated label for testing` : text);
+const routed = [];
+const actions = [];
+document.documentElement.dir = params.get('dir') ?? 'ltr';
+
+const options = {
+  id: 'demo-sidebar',
+  variant,
+  position,
+  ...(params.get('width') ? { width: params.get('width') } : {}),
+  branding: { name: long ? 'Neetechs Document Conversion and Publishing Workspace' : 'Demo App', subtitle: 'Fixture' },
+  search: { label: label('Search'), action: 'open-search', shortcut: 'Ctrl K' },
+  autoCollapseBelow: params.get('auto') ?? null,
+  menus: [
+    { id: 'home', label: label('Home'), route: '/', exact: true, icon: 'home' },
+    {
+      id: 'projects', label: label('Projects'), icon: 'folder', badge: { value: 4, label: '4 open projects' }, children: [
+        { id: 'all', label: label('All projects'), route: '/projects', exact: true },
+        { id: 'settings', label: label('Settings'), children: [
+          { id: 'access', label: label('Access'), route: '/projects/settings/access' },
+          { id: 'audit', label: label('Audit log'), route: '/projects/settings/audit' },
+        ] },
+      ],
+    },
+    { kind: 'divider', id: 'd1' },
+    { kind: 'section', id: 'tools', label: label('Tools'), children: [
+      { id: 'export', label: label('Export'), action: 'export', icon: 'download' },
+      { id: 'billing', label: label('Billing'), route: '/billing', disabled: true, tooltip: 'Not available on this plan' },
+    ] },
+  ],
+  topMenus: [{ id: 'workspace', label: label('Example workspace'), action: 'switch-workspace' }],
+  bottomMenus: [{ id: 'docs', label: label('Documentation'), href: 'https://docs.example.test', target: '_blank' }],
+};
+
+const engine = ntCreateNavigation({
+  regions: ntSidebarNavigationRegions(options),
+  currentPath: params.get('path') ?? '/projects/settings/access',
+}, {
+  router: { navigate: (route) => { routed.push(route); engine.setRoute(route); document.getElementById('routed').textContent = route; return true; } },
+  actions: {
+    export: () => actions.push('export'),
+    'switch-workspace': () => actions.push('switch-workspace'),
+  },
+});
+
+const storage = ntCreateMemoryAppearanceStorage(params.has('stored') ? { 'nt-sidebar:demo-sidebar:collapsed': '1' } : {});
+const states = [];
+const sidebar = ntMountSidebar(document.getElementById('sidebar-host'), engine, options, {
+  menuToggle: document.getElementById('menu-toggle'),
+  storage,
+  outlets: params.has('slots') ? { footer: 'append' } : undefined,
+  onAction: (action) => actions.push(action),
+  onNavigate: (href) => { routed.push(href); return true; },
+  onStateChange: (state) => states.push(state),
+  onRender: (frame) => {
+    const footer = frame.querySelector('[data-nt-sidebar-slot="footer"]');
+    if (footer && !footer.hasChildNodes()) {
+      const note = document.createElement('p');
+      note.className = 'fixture-slot';
+      note.textContent = 'Custom footer content';
+      footer.append(note);
+    }
+  },
+});
+
+Object.assign(window, { fixture: { engine, sidebar, options, routed, actions, states, storage } });
+document.documentElement.setAttribute('data-fixture-ready', 'true');
+</script>
+</body>
+</html>

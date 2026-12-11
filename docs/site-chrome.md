@@ -225,6 +225,10 @@ Application workspaces (Billing, Companies, MyAccount) use `.nt-app-shell`
 with `.nt-sidebar`. `ntCreateSidebar` adds the interactions; routing stays
 with the application.
 
+For a sidebar generated from navigation-engine menus, with variants, a
+remembered rail and a mobile drawer, see
+[Configurable sidebar](./sidebar-configuration.md).
+
 For the opt-in glass sidebar, the curved active-item connection, and the
 connected glass shell, see [Glass and motion](./glass-and-motion.md).
 

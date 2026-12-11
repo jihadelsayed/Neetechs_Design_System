@@ -1,5 +1,6 @@
 @import './app-shell/app-shell.css';
 @import './sidebar/sidebar.css';
+@import './sidebar/sidebar-frame.css';
 @import './header/header.css';
 @import './content-frame/content-frame.css';
 @import '../components/drawer/drawer.css';

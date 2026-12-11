@@ -76,7 +76,7 @@ export {
   type NtNavTreeVariant,
   type NtNavDensity,
 } from './render.js';
-export { ntCreateNavKeyboard, type NtNavKeyboardController, type NtNavKeyboardOptions } from './keyboard.js';
+export { ntCreateNavKeyboard, type NtNavKeyboardController, type NtNavKeyboardOptions, type NtNavKeyboardSelectors } from './keyboard.js';
 export {
   ntMountNavContextMenu,
   ntMountNavigation,

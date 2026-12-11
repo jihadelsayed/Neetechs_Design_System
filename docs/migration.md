@@ -1,5 +1,13 @@
 # Migration guide
 
+## Configurable sidebar (Phase 6)
+
+Existing `.nt-sidebar` markup and `ntCreateSidebar` work unchanged.
+
+- The new API is additive; see [sidebar-configuration.md](./sidebar-configuration.md).
+- `ntCreateNavKeyboard` now skips entries inside `[inert]` and entries that are not rendered (`display: none`). Collapsed groups were already hidden, so menus built with `ntRenderNavTree` behave as before.
+- The options type for the configurable sidebar is `NtConfigurableSidebarOptions`. `NtSidebarOptions` still names the `ntCreateSidebar` controller options.
+
 ## Configurable header (Phase 5)
 
 Existing `NtHeaderConfig` objects render unchanged.

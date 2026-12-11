@@ -53,3 +53,11 @@ export { ntCreateHeaderPreference, type NtHeaderPreferenceOptions } from './shel
 export { NT_HEADER_VARIANTS, ntIsHeaderVariant, type NtHeaderVariantPreset } from './shell/header/unified-header.variants.js';
 
 export { NT_HEADER_DEFAULT_LABELS, ntCreateHeaderConfig, ntHeaderNavigationRegion, type NtHeaderBrandingOptions, type NtHeaderContent, type NtHeaderFeatures, type NtHeaderOptions } from './shell/header/unified-header.configure.js';
+
+// Configurable sidebar (Phase 6): built on the nt-sidebar styles, ntCreateSidebar and the navigation engine.
+export type { NtConfigurableSidebarOptions, NtSidebarBrand, NtSidebarBrandingOptions, NtSidebarConfig, NtSidebarFeatures, NtSidebarLabels, NtSidebarPosition, NtSidebarRegion, NtSidebarRegionNames, NtSidebarSearch, NtSidebarStateOptions, NtSidebarStateSnapshot, NtSidebarVariant } from './shell/sidebar/sidebar.types.js';
+export { NT_SIDEBAR_VARIANTS, ntIsSidebarVariant, type NtSidebarVariantPreset } from './shell/sidebar/sidebar.variants.js';
+export { NT_SIDEBAR_DEFAULT_LABELS, NT_SIDEBAR_REGIONS, ntCreateSidebarConfig, ntSidebarLength, ntSidebarNavigationRegions, type NtSidebarContent, type NtSidebarMenuDefaults } from './shell/sidebar/sidebar.configure.js';
+export { ntRenderSidebar, type NtSidebarRenderOptions } from './shell/sidebar/sidebar.render.js';
+export { ntCreateSidebarState, type NtSidebarState } from './shell/sidebar/sidebar.state.js';
+export { ntMountSidebar, type NtSidebarMount, type NtSidebarMountOptions } from './shell/sidebar/sidebar.mount.js';
