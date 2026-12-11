@@ -222,6 +222,10 @@ page outline; the class carries the styling.
 To generate this markup from navigation-engine menus, see
 [Configurable footer](./footer-configuration.md).
 
+To compose the configurable header, sidebar and footer into one page layout,
+with landmarks and a skip link, see
+[Composed application shell](./app-shell-composition.md).
+
 ## Workspace sidebar
 
 Application workspaces (Billing, Companies, MyAccount) use `.nt-app-shell`

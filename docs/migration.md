@@ -1,5 +1,14 @@
 # Migration guide
 
+## Composed application shell (Phase 8)
+
+The composed shell is opt-in and uses the new `nt-app-shell--composed`
+modifier. Existing `.nt-app-shell` layouts are unchanged. See
+[app-shell-composition.md](./app-shell-composition.md).
+
+- `.nt-skip-link` no longer has a box shadow while it is hidden; the shadow
+  appears on focus. Pages that relied on the shadow at rest need no change.
+
 ## Configurable footer (Phase 7)
 
 Hand-written `.nt-footer` markup renders exactly as before. The only rule

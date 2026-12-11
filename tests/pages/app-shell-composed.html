@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-nt-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composed application shell fixture</title>
+<link rel="stylesheet" href="/src/index.css">
+<script>
+  // Listener accounting for the destroy() test: every add and remove on any EventTarget.
+  (() => {
+    const active = new Map();
+    let next = 0;
+    const ids = new WeakMap();
+    const id = (value) => {
+      if (!ids.has(value)) ids.set(value, ++next);
+      return ids.get(value);
+    };
+    const key = (target, type, listener, options) => `${id(target)}:${type}:${id(listener)}:${Boolean(typeof options === 'boolean' ? options : options?.capture)}`;
+    const add = EventTarget.prototype.addEventListener;
+    const remove = EventTarget.prototype.removeEventListener;
+    EventTarget.prototype.addEventListener = function (type, listener, options) {
+      if (listener) active.set(key(this, type, listener, options), type);
+      return add.call(this, type, listener, options);
+    };
+    EventTarget.prototype.removeEventListener = function (type, listener, options) {
+      if (listener) active.delete(key(this, type, listener, options));
+      return remove.call(this, type, listener, options);
+    };
+    window.listenerKeys = () => new Set(active.keys());
+  })();
+</script>
+</head>
+<body>
+<div id="shell-root"></div>
+<div id="standalone" hidden>
+  <div id="standalone-header"></div>
+  <div id="standalone-sidebar"></div>
+  <div id="standalone-footer"></div>
+</div>
+<script type="module">
+import {
+  ntCreateHeaderConfig,
+  ntFooterNavigationRegions,
+  ntMountAppShell,
+  ntMountFooter,
+  ntMountHeader,
+  ntMountSidebar,
+  ntSidebarNavigationRegions,
+} from '/dist/index.js';
+import { ntCreateNavigation } from '/dist/navigation/index.js';
+
+// Demonstration fixture: example menus and page content, not product data.
+const params = new URLSearchParams(location.search);
+document.documentElement.dir = params.get('dir') ?? 'ltr';
+const sidebar = {
+  id: 'demo-sidebar',
+  variant: params.get('variant') ?? 'collapsible',
+  position: params.get('position') ?? 'start',
+  branding: { name: 'Demo App', subtitle: 'Fixture' },
+  menus: [
+    { id: 'home', label: 'Home', route: '/', exact: true, icon: 'home' },
+    { id: 'reports', label: 'Reports', route: '/reports', icon: 'chart' },
+    { id: 'settings', label: 'Settings', icon: 'settings', children: [
+      { id: 'profile', label: 'Profile', route: '/settings/profile' },
+      { id: 'team', label: 'Team', route: '/settings/team' },
+    ] },
+  ],
+  bottomMenus: [{ id: 'help', label: 'Help', href: 'https://help.example.test', target: '_blank' }],
+};
+const footer = {
+  id: 'demo-footer',
+  variant: 'compact',
+  copyright: { holder: 'Example Ltd', year: 2026 },
+  legalMenus: [{ id: 'privacy', label: 'Privacy policy', route: '/privacy' }, { id: 'terms', label: 'Terms of service', route: '/terms' }],
+};
+const header = ntCreateHeaderConfig({ id: 'demo-header', variant: 'minimal', branding: { name: 'Workspace', logo: null }, regions: { navigation: false } });
+const routed = [];
+const engine = ntCreateNavigation({ regions: { ...ntSidebarNavigationRegions(sidebar), ...ntFooterNavigationRegions(footer) }, currentPath: '/reports' }, {
+  router: { navigate: (route) => { routed.push(route); engine.setRoute(route); return true; } },
+});
+
+const options = {
+  id: 'demo-shell',
+  header,
+  sidebar: params.has('no-sidebar') ? { ...sidebar, enabled: false } : sidebar,
+  footer: params.has('no-footer') ? null : footer,
+  slots: { aside: params.has('aside'), banner: params.has('banner') },
+};
+
+const fill = (root) => {
+  const content = root.querySelector('[data-nt-shell-slot="content"]');
+  if (content && !content.hasChildNodes()) {
+    const page = document.createElement('div');
+    page.className = 'nt-page';
+    page.innerHTML = '<h1>Reports</h1><p>Demonstration content inside the main landmark.</p><div class="nt-card"><div class="nt-card__body"><p>Example card</p></div></div>';
+    content.append(page);
+  }
+  const aside = root.querySelector('[data-nt-shell-slot="aside"]');
+  if (aside && !aside.hasChildNodes()) aside.append(Object.assign(document.createElement('p'), { textContent: 'Related details' }));
+  const banner = root.querySelector('[data-nt-shell-slot="banner"]');
+  if (banner && !banner.hasChildNodes()) banner.append(Object.assign(document.createElement('p'), { className: 'fixture-banner', textContent: 'Example announcement' }));
+};
+
+const baseline = window.listenerKeys();
+let shell = null;
+if (params.has('standalone')) {
+  document.getElementById('standalone').hidden = false;
+  ntMountHeader(document.getElementById('standalone-header'), header);
+  ntMountSidebar(document.getElementById('standalone-sidebar'), engine, sidebar);
+  ntMountFooter(document.getElementById('standalone-footer'), engine, footer);
+} else {
+  shell = ntMountAppShell(document.getElementById('shell-root'), engine, options, { onRender: fill, sidebar: { storage: null } });
+}
+
+Object.assign(window, {
+  fixture: {
+    engine, shell, options, routed, baseline,
+    leaked: () => [...window.listenerKeys()].filter((key) => !baseline.has(key)),
+  },
+});
+document.documentElement.setAttribute('data-fixture-ready', 'true');
+</script>
+</body>
+</html>

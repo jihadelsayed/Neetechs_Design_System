@@ -67,3 +67,8 @@ export type { NtFooterBrand, NtFooterBrandingOptions, NtFooterConfig, NtFooterCo
 export { NT_FOOTER_DEFAULT_LABELS, NT_FOOTER_REGIONS, NT_FOOTER_VARIANTS, ntCreateFooterConfig, ntFooterNavigationRegions, ntIsFooterVariant, type NtFooterContent, type NtFooterMenuDefaults } from './shell/footer/footer.configure.js';
 export { ntRenderFooter, type NtFooterRenderOptions } from './shell/footer/footer.render.js';
 export { ntMountFooter, type NtFooterMount, type NtFooterMountOptions } from './shell/footer/footer.mount.js';
+
+// Application shell (Phase 8): composes header, sidebar and footer; each still works alone.
+export type { NtShellConfig, NtShellContentOptions, NtShellLabels, NtShellMount, NtShellMountOptions, NtShellOptions, NtShellSlot } from './shell/app-shell/app-shell.types.js';
+export { NT_SHELL_DEFAULT_LABELS, ntCreateShellConfig, ntRenderAppShell, type NtShellRenderOptions } from './shell/app-shell/app-shell.render.js';
+export { ntMountAppShell } from './shell/app-shell/app-shell.controller.js';

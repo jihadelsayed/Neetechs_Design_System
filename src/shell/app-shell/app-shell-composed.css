@@ -1,0 +1,122 @@
+/* Composed application shell (ntRenderAppShell). The sidebar frame sizes
+ * itself (full, rail or off-canvas), so its grid track is `auto`; a missing
+ * sidebar removes the track. Regions keep their standalone markup inside
+ * display: contents hosts. */
+.nt-app-shell.nt-app-shell--composed {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.nt-app-shell.nt-app-shell--composed.nt-app-shell--sidebar-end {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.nt-app-shell.nt-app-shell--composed.nt-app-shell--no-sidebar {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.nt-app-shell--sidebar-end > .nt-app-shell__region--sidebar > .nt-sidebar-frame {
+  order: 2;
+}
+
+.nt-app-shell__region,
+.nt-app-shell__slot {
+  display: contents;
+}
+
+.nt-app-shell--composed .nt-app-shell__main {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.nt-app-shell--composed .nt-app-shell__header {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  min-block-size: 0;
+  background: var(--nt-header-bg);
+}
+
+.nt-app-shell--composed .nt-app-shell__header > .nt-app-shell__region--header {
+  display: block;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.nt-app-shell__body {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+}
+
+.nt-app-shell__body--aside {
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--nt-sidebar-width));
+}
+
+.nt-app-shell__content:focus-visible {
+  outline: 2px solid var(--nt-focus-ring);
+  outline-offset: -2px;
+}
+
+.nt-app-shell__aside {
+  min-inline-size: 0;
+  padding: var(--nt-space-4);
+  border-inline-start: 1px solid var(--nt-border-subtle);
+}
+
+/* The menu button follows the sidebar's drawer bound. */
+.nt-app-shell--composed .nt-app-shell__menu-toggle {
+  display: none;
+  flex: 0 0 auto;
+  margin-inline-start: var(--nt-space-2);
+}
+
+.nt-app-shell--composed .nt-app-shell__menu-toggle[data-nt-shell-menu='always'] {
+  display: inline-flex;
+}
+
+@media (max-width: 80rem) {
+  .nt-app-shell--composed .nt-app-shell__menu-toggle[data-nt-shell-menu='xl'] {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 64rem) {
+  .nt-app-shell--composed .nt-app-shell__menu-toggle[data-nt-shell-menu='lg'] {
+    display: inline-flex;
+  }
+
+  .nt-app-shell__body--aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nt-app-shell__aside {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--nt-border-subtle);
+  }
+}
+
+@media (max-width: 48rem) {
+  .nt-app-shell--composed .nt-app-shell__menu-toggle[data-nt-shell-menu='md'] {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 40rem) {
+  .nt-app-shell--composed .nt-app-shell__menu-toggle[data-nt-shell-menu='sm'] {
+    display: inline-flex;
+  }
+}
+
+@media (forced-colors: active) {
+  .nt-app-shell__aside {
+    border-color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-app-shell.nt-app-shell--composed {
+    transition: none !important;
+  }
+}

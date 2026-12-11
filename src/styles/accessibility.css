@@ -129,17 +129,18 @@ summary:focus-visible,
   border-radius: var(--nt-radius-pill);
   background: var(--nt-action-primary-bg);
   color: var(--nt-action-primary-fg);
-  box-shadow: var(--nt-elevation-raised);
   font: var(--nt-text-label-md);
   text-decoration: none;
   transform: translateY(calc(-100% - var(--nt-space-6)));
   transition: transform var(--nt-duration-normal) var(--nt-ease-standard);
 }
 
+/* The shadow appears only with the link: hidden, it would show below the viewport edge. */
 .nt-skip-link:focus,
 .nt-skip-link:focus-visible {
   outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
   outline-offset: var(--nt-focus-ring-offset);
+  box-shadow: var(--nt-elevation-raised);
   transform: none;
 }
 

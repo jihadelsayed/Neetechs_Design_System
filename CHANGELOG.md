@@ -10,6 +10,21 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Composed application shell
+
+- Added `ntRenderAppShell`, `ntMountAppShell`, `ntCreateShellConfig` and
+  `NT_SHELL_DEFAULT_LABELS`. The shell composes the configurable header,
+  sidebar and footer. Each keeps its standalone markup and its own controller.
+- Landmarks: banner, navigation, main, an optional complementary landmark, and contentinfo.
+- A skip link that focuses main without changing the URL.
+- A menu button that opens the sidebar drawer at the sidebar's own bound.
+- `banner`, `content` and `aside` slots.
+- A missing region removes its grid column.
+- `update()` updates regions in place, and one `destroy()` releases every listener.
+- Added the `app-shell-composed.css` stylesheet (`nt-app-shell--composed`), included in `styles.css`.
+- Fixed: `.nt-skip-link` now casts its shadow only while it is visible. Before,
+  the hidden link's shadow showed at the top edge of the viewport.
+
 ### Configurable footer
 
 - Added `ntRenderFooter`, `ntMountFooter`, `ntCreateFooterConfig`,
