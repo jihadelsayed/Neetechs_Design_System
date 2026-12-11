@@ -1,6 +1,7 @@
 import { ntEscapeHtml } from '../utils/html.js';
 import type { NtNavIconRegistry } from './icons.js';
 import { ntCreateNavIconRegistry } from './icons.js';
+import { ntCheckNavHref } from './url.js';
 import type { NtNavBadge, NtNavRegionView, NtNavView } from './types.js';
 
 /**
@@ -287,7 +288,11 @@ export function ntRenderNavBreadcrumb(trail: readonly NtNavView[], options: NtNa
   const separator = '<span class="nt-breadcrumb__separator" aria-hidden="true">/</span>';
   const crumbs: string[] = [];
   for (const lead of options.leading ?? []) {
-    crumbs.push(`<a class="nt-breadcrumb__link" href="${escape(lead.href)}">${escape(lead.text)}</a>`);
+    // Leading crumbs come from the caller: only http(s), mailto, tel and relative URLs become links.
+    const safe = ntCheckNavHref(lead.href);
+    crumbs.push(safe
+      ? `<a class="nt-breadcrumb__link" href="${escape(safe.href)}">${escape(lead.text)}</a>`
+      : `<span class="nt-breadcrumb__text">${escape(lead.text)}</span>`);
   }
   trail.forEach((item, index) => {
     const last = index === trail.length - 1;
