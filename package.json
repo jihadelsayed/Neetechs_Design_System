@@ -102,6 +102,10 @@
       "types": "./dist/localization/index.d.ts",
       "import": "./dist/localization/index.js"
     },
+    "./navigation": {
+      "types": "./dist/navigation/index.d.ts",
+      "import": "./dist/navigation/index.js"
+    },
     "./types": {
       "types": "./dist/types/index.d.ts",
       "import": "./dist/types/index.js"

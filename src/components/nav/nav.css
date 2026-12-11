@@ -1,0 +1,285 @@
+/* Navigation tree: the shared presentation of navigation engine regions
+ * (sidebar, mobile drawer, footer columns, icon rail). Markup comes from
+ * ntRenderNavTree or a framework adapter:
+ *
+ * <nav class="nt-nav" aria-label="…">
+ *   <ul class="nt-nav__list" role="list">
+ *     <li class="nt-nav__item"><a class="nt-nav__link" href="…" aria-current="page">…</a></li>
+ *     <li class="nt-nav__item">
+ *       <button class="nt-nav__link nt-nav__toggle" aria-expanded="false" aria-controls="…">…</button>
+ *       <ul class="nt-nav__list nt-nav__list--nested" role="list" hidden>…</ul>
+ *     </li>
+ *     <li class="nt-nav__section"><span class="nt-nav__heading">…</span><ul class="nt-nav__list">…</ul></li>
+ *     <li class="nt-nav__divider" aria-hidden="true"></li>
+ *   </ul>
+ * </nav>
+ */
+
+/* 1. Base block */
+
+.nt-nav {
+  display: block;
+  min-width: 0;
+  color: var(--nt-text-secondary);
+  font: var(--nt-text-label-md);
+}
+
+.nt-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nt-density-navigation-gap);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nt-nav__list--nested {
+  margin-block-start: var(--nt-density-navigation-gap);
+  margin-inline-start: var(--nt-space-4);
+  padding-inline-start: var(--nt-space-2);
+  border-inline-start: 1px solid var(--nt-border-subtle);
+}
+
+.nt-nav__list[hidden] {
+  display: none;
+}
+
+.nt-nav__item,
+.nt-nav__section {
+  min-width: 0;
+}
+
+.nt-nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--nt-space-3);
+  width: 100%;
+  min-height: max(var(--nt-density-navigation-item-height), var(--nt-target-size-default));
+  margin: 0;
+  padding-inline: var(--nt-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--nt-radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--nt-transition-colors);
+}
+
+.nt-nav__link:hover {
+  background: var(--nt-bg-surface-hover);
+  color: var(--nt-text-primary);
+}
+
+.nt-nav__link:active {
+  background: var(--nt-bg-surface-active);
+}
+
+/* 2. Focus */
+
+.nt-nav__link:focus-visible {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+/* 3. States */
+
+/* Current page: selection colors plus an inline-start bar, so the state
+ * never depends on color alone. */
+.nt-nav__link[aria-current='page'],
+.nt-nav__link--active {
+  border-color: var(--nt-selection-border);
+  background: var(--nt-selection-bg);
+  color: var(--nt-selection-fg);
+}
+
+.nt-nav__link[aria-current='page']::before,
+.nt-nav__link--active::before {
+  position: absolute;
+  inset-block: var(--nt-space-2);
+  inset-inline-start: calc(var(--nt-space-px) * -1);
+  width: var(--nt-space-1);
+  border-radius: var(--nt-radius-pill);
+  background: var(--nt-selection-indicator);
+  content: '';
+}
+
+/* Parent of the current page: emphasized text and weight. */
+.nt-nav__link--trail {
+  color: var(--nt-text-primary);
+  font-weight: var(--nt-font-weight-semibold);
+}
+
+.nt-nav__link:disabled,
+.nt-nav__link[aria-disabled='true'] {
+  color: var(--nt-text-disabled);
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.nt-nav__link--danger {
+  color: var(--nt-danger-text);
+}
+
+/* 4. Sizes (density) */
+
+.nt-nav--compact .nt-nav__link {
+  min-height: var(--nt-target-size-compact);
+  gap: var(--nt-space-2);
+  padding-inline: var(--nt-space-2);
+  font: var(--nt-text-label-sm);
+}
+
+.nt-nav--spacious .nt-nav__link {
+  min-height: var(--nt-target-size-primary);
+  padding-inline: var(--nt-space-4);
+}
+
+/* 5. Variants */
+
+/* Icon rail: icons only; the label stays available to assistive technology
+ * and appears as the title tooltip. */
+.nt-nav--icons .nt-nav__link {
+  justify-content: center;
+  padding-inline: var(--nt-space-2);
+}
+
+.nt-nav--icons :is(.nt-nav__label, .nt-nav__heading, .nt-nav__chevron, .nt-nav__external) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.nt-nav--icons .nt-nav__badge {
+  position: absolute;
+  inset-block-start: var(--nt-space-0-5);
+  inset-inline-end: var(--nt-space-0-5);
+}
+
+.nt-nav--icons .nt-nav__list--nested {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+/* Horizontal: inline list that wraps (footers, secondary links). */
+.nt-nav--horizontal > .nt-nav__list {
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: var(--nt-space-4);
+}
+
+.nt-nav--horizontal .nt-nav__link {
+  width: auto;
+  padding-inline: var(--nt-space-2);
+}
+
+.nt-nav--horizontal .nt-nav__divider {
+  width: 1px;
+  height: auto;
+  margin: var(--nt-space-2) 0;
+}
+
+/* 6. Internal elements */
+
+.nt-nav__icon,
+.nt-nav__external,
+.nt-nav__chevron {
+  flex: 0 0 auto;
+  width: var(--nt-icon-size-md);
+  height: var(--nt-icon-size-md);
+  stroke-width: var(--nt-icon-stroke-width);
+}
+
+.nt-nav__external,
+.nt-nav__chevron {
+  width: var(--nt-icon-size-sm);
+  height: var(--nt-icon-size-sm);
+  color: var(--nt-text-muted);
+}
+
+.nt-nav__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nt-nav__badge {
+  flex: 0 0 auto;
+}
+
+/* The chevron points to the inline end while collapsed and down when open. */
+.nt-nav__chevron {
+  margin-inline-start: auto;
+  transition: transform var(--nt-duration-normal) var(--nt-ease-standard);
+}
+
+.nt-nav__toggle:dir(rtl) .nt-nav__chevron {
+  transform: scaleX(-1);
+}
+
+.nt-nav__toggle[aria-expanded='true'] .nt-nav__chevron {
+  transform: rotate(90deg);
+}
+
+.nt-nav__heading {
+  display: block;
+  padding: var(--nt-space-3) var(--nt-space-3) var(--nt-space-1);
+  color: var(--nt-text-subtle);
+  font: var(--nt-text-label-sm);
+  letter-spacing: var(--nt-letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.nt-nav__divider {
+  height: 1px;
+  margin: var(--nt-space-2) var(--nt-space-3);
+  background: var(--nt-border-subtle);
+}
+
+/* Context menus from ntMountNavContextMenu: a fixed layer at the pointer. */
+.nt-nav-context {
+  position: fixed;
+  z-index: var(--nt-z-dropdown);
+  min-width: 12rem;
+  max-width: min(20rem, calc(100vw - var(--nt-space-4)));
+}
+
+.nt-nav-context[hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .nt-nav__link[aria-current='page'],
+  .nt-nav__link--active {
+    border-color: Highlight;
+  }
+
+  .nt-nav__link[aria-current='page']::before,
+  .nt-nav__link--active::before {
+    background: Highlight;
+  }
+
+  .nt-nav__divider {
+    background: CanvasText;
+  }
+}
+
+/* 7. Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-nav__link,
+  .nt-nav__chevron {
+    transition: none !important;
+  }
+}

@@ -10,6 +10,27 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Navigation engine
+
+- Added `@neetechs/ui/navigation`: one typed menu model for header, sidebar,
+  footer, breadcrumbs and context menus. It covers routes, external links,
+  registered actions, nested groups, sections, dividers, badges, translation
+  keys, icons and permission/role/flag visibility.
+- Validation rejects duplicate ids, circular references, excessive depth,
+  conflicting destinations and unsafe URLs, and reports issues without
+  throwing.
+- Regions compose defaults and custom menus with `default`, `append`,
+  `prepend`, `replace` and `none`.
+- `ntCreateNavigation` adds runtime updates (add, remove, labels, icons,
+  badges, disabled, hidden) with per-region change notifications, active
+  route matching with parent highlighting, and per-engine action, condition
+  and icon registries. Remote configurations cannot run code.
+- Renderers (tree, icon rail, horizontal, header bar, menu, breadcrumb),
+  keyboard handling with RTL support, a context menu and DOM mounting, plus
+  the `.nt-nav` component styles.
+- Added `ntToHeaderNavigation` and `ntFromHeaderNavigation` to bridge the
+  existing unified header.
+
 ### Appearance manager
 
 - Added `createAppearanceManager`: configuration (theme, theme locking,

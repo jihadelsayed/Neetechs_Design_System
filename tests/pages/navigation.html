@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-nt-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation engine fixture</title>
+<link rel="stylesheet" href="/src/index.css">
+</head>
+<body>
+<main id="main" class="nt-page">
+  <h1>Navigation engine fixture</h1>
+  <p>Demonstration fixture for navigation tests. The menus are examples, not product data.</p>
+  <div id="bar-host"></div>
+  <div id="crumb-host"></div>
+  <div style="display: grid; grid-template-columns: 16rem 4.5rem 1fr; gap: 1rem; align-items: start;">
+    <div id="tree-host"></div>
+    <div id="rail-host"></div>
+    <div>
+      <button id="context-target" class="nt-button nt-button--secondary" type="button">Project actions</button>
+      <div id="footer-host"></div>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { ntCreateNavigation, ntMountNavigation, ntMountNavContextMenu } from '/dist/navigation/index.js';
+const params = new URLSearchParams(location.search);
+const routed = [];
+const actions = [];
+const projects = {
+  id: 'projects', label: 'Projects', icon: 'folder',
+  children: [
+    { id: 'all-projects', label: 'All Projects', route: '/projects' },
+    { id: 'settings', label: 'Settings', children: [
+      { id: 'general', label: 'General', route: '/projects/settings/general' },
+      { id: 'permissions', label: 'Permissions', route: '/projects/settings/permissions' },
+    ] },
+  ],
+};
+const nav = ntCreateNavigation({
+  regions: {
+    header: { defaults: [{ id: 'home', label: 'Home', route: '/', exact: true, icon: 'home' }, projects], menuMode: 'append', menus: [{ id: 'reports', label: 'Reports', route: '/reports', icon: 'chart' }] },
+    sidebar: { defaults: [
+      { id: 'home', label: 'Home', route: '/', exact: true, icon: 'home' },
+      projects,
+      { kind: 'divider', id: 'd1' },
+      { kind: 'section', id: 'workspace', label: 'Workspace', children: [
+        { id: 'inbox', label: 'Inbox', route: '/inbox', icon: 'notifications', badge: { value: 4, tone: 'primary', label: '4 unread' } },
+        { id: 'archive', label: 'Archive', route: '/archive', icon: 'file', disabled: true },
+      ] },
+      { id: 'signout', label: 'Sign out', action: 'logout', icon: 'logout', danger: true },
+    ] },
+    footer: { defaults: [
+      { id: 'privacy', label: 'Privacy', href: '/privacy' },
+      { id: 'status', label: 'Status', href: 'https://status.example.test', target: '_blank' },
+    ] },
+    context: { defaults: [
+      { id: 'rename', label: 'Rename', action: 'rename' },
+      { id: 'open', label: 'Open settings', route: '/projects/settings/general' },
+      { kind: 'divider', id: 'c1' },
+      { id: 'delete', label: 'Delete', action: 'delete', danger: true },
+    ] },
+  },
+  currentPath: params.get('path') ?? '/projects/settings/general',
+}, {
+  actions: { logout: (a) => actions.push(a.action), rename: (a) => actions.push(a.action), delete: (a) => actions.push(a.action) },
+  router: { navigate: (route) => { routed.push(route); return true; } },
+});
+const mounts = {
+  bar: ntMountNavigation(document.querySelector('#bar-host'), nav, 'header', { label: 'Primary', presentation: 'bar', idPrefix: 'bar' }),
+  crumbs: ntMountNavigation(document.querySelector('#crumb-host'), nav, 'sidebar', { label: 'Breadcrumb', presentation: 'breadcrumb' }),
+  tree: ntMountNavigation(document.querySelector('#tree-host'), nav, 'sidebar', { label: 'Workspace', idPrefix: 'tree' }),
+  rail: ntMountNavigation(document.querySelector('#rail-host'), nav, 'sidebar', { label: 'Workspace (icons)', presentation: 'icons', idPrefix: 'rail' }),
+  footer: ntMountNavigation(document.querySelector('#footer-host'), nav, 'footer', { label: 'Footer', presentation: 'horizontal', idPrefix: 'footer' }),
+};
+const context = ntMountNavContextMenu(document.querySelector('#context-target'), nav, 'context', { label: 'Project actions', idPrefix: 'ctx' });
+window.navFixture = { nav, routed, actions, mounts, context };
+document.documentElement.dataset.fixtureReady = 'true';
+</script>
+</body>
+</html>

@@ -1,5 +1,13 @@
 # Migration guide
 
+## Navigation engine (Phase 4)
+
+Nothing existing changed behavior. The unified header keeps its navigation shape.
+
+- To manage header menus with the shared engine, convert with `ntFromHeaderNavigation` and render back with `ntToHeaderNavigation` (see [navigation.md](./navigation.md)).
+- Hand-written sidebar or footer link lists can move to `ntRenderNavTree` / `ntMountNavigation` and the `.nt-nav` classes.
+- Menu visibility rules (`visibleWhen`) only hide entries; keep authorization on the backend.
+
 ## Appearance manager (Phase 3)
 
 Nothing existing changed behavior. `createAppearanceController` and the cookie, cache and bootstrap contracts are unchanged; the manager is built on them.
