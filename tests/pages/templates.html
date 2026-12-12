@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-nt-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page templates gallery</title>
+<link rel="stylesheet" href="/src/index.css">
+<style>
+  /* Gallery layout only; every template is styled by the design system. */
+  body { margin: 0; }
+  main { padding: 1rem; }
+  .g-template { margin-block-end: 3rem; padding-block-end: 2rem; border-block-end: 1px dashed var(--nt-border-default); }
+  .g-note { color: var(--nt-text-secondary); font: var(--nt-text-caption); margin: 0 0 1rem; }
+</style>
+</head>
+<body>
+<main id="gallery">
+  <h1>Page templates</h1>
+  <p class="g-note">Demonstration fixtures only: example invoices, people and settings, not product data.</p>
+
+  <!-- LIST -->
+  <section class="g-template" id="t-list" aria-labelledby="list-title">
+    <div class="nt-template nt-template--list">
+      <header class="nt-page-header nt-template__header">
+        <div class="nt-page-header__main"><p class="nt-page-header__eyebrow">Billing</p><h2 class="nt-page-header__title" id="list-title">Invoices</h2></div>
+        <div class="nt-page-header__actions"><button class="nt-button nt-button--primary" type="button">New invoice</button></div>
+      </header>
+      <div class="nt-page-toolbar nt-template__toolbar">
+        <div class="nt-page-toolbar__start"><label class="nt-field"><span class="nt-field__label">Search invoices</span><input class="nt-input" type="search"></label></div>
+        <div class="nt-page-toolbar__end"><button class="nt-button nt-button--secondary" type="button">Filter</button></div>
+      </div>
+      <div class="nt-template__main">
+        <div class="nt-table-container nt-region" tabindex="0" role="region" aria-label="Invoice list">
+          <table class="nt-table">
+            <caption>Invoices, most recent first</caption>
+            <thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Status</th><th scope="col">Amount</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">INV-1042</th><td>Example Trading AB</td><td><span class="nt-badge nt-badge--warning">Overdue</span></td><td>12 500 SEK</td></tr>
+              <tr><th scope="row">INV-1043</th><td>Sample Logistics</td><td><span class="nt-badge nt-badge--success">Paid</span></td><td>4 300 SEK</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <footer class="nt-template__footer"><p class="nt-template__summary">Showing 1–2 of 48</p>
+        <nav class="nt-pagination" aria-label="Invoice pages"><button class="nt-pagination__button" type="button" disabled>Previous</button><button class="nt-pagination__button" type="button" aria-current="page">1</button><button class="nt-pagination__button" type="button">Next</button></nav>
+      </footer>
+    </div>
+  </section>
+
+  <!-- DETAIL -->
+  <section class="g-template" id="t-detail" aria-labelledby="detail-title">
+    <div class="nt-template nt-template--detail">
+      <header class="nt-page-header nt-template__header">
+        <div class="nt-page-header__main"><p class="nt-page-header__eyebrow">Invoice</p><h2 class="nt-page-header__title" id="detail-title">INV-1042</h2></div>
+        <div class="nt-page-header__actions"><button class="nt-button nt-button--secondary" type="button">Edit</button><button class="nt-button nt-button--primary" type="button">Record payment</button></div>
+      </header>
+      <div class="nt-template__body nt-template__body--aside">
+        <div class="nt-template__main">
+          <section class="nt-template__panel" aria-labelledby="d-facts"><h3 class="nt-template__panel-title" id="d-facts">Details</h3>
+            <dl class="nt-description-list"><div class="nt-description-list__row"><dt class="nt-description-list__term">Customer</dt><dd class="nt-description-list__value">Example Trading AB</dd></div><div class="nt-description-list__row"><dt class="nt-description-list__term">Amount</dt><dd class="nt-description-list__value">12 500 SEK</dd></div></dl>
+          </section>
+        </div>
+        <aside class="nt-template__aside nt-template__aside--sticky" aria-labelledby="d-side"><section class="nt-template__panel"><h3 class="nt-template__panel-title" id="d-side">Status</h3><span class="nt-badge nt-badge--warning">Overdue</span></section></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATE / EDIT -->
+  <section class="g-template" id="t-form" aria-labelledby="form-title">
+    <form class="nt-template nt-template--form" onsubmit="return false">
+      <header class="nt-page-header nt-template__header"><div class="nt-page-header__main"><h2 class="nt-page-header__title" id="form-title">New customer</h2></div></header>
+      <div class="nt-template__main nt-form">
+        <div class="nt-form__section"><h3 class="nt-form__section-title">Identity</h3>
+          <div class="nt-form__row nt-form__row--2">
+            <label class="nt-field"><span class="nt-field__label">Name</span><input class="nt-input" type="text"></label>
+            <label class="nt-field"><span class="nt-field__label">Email</span><input class="nt-input" type="email"></label>
+          </div>
+        </div>
+      </div>
+      <footer class="nt-template__footer"><div class="nt-form__actions"><button class="nt-button nt-button--ghost" type="button">Cancel</button><button class="nt-button nt-button--primary" type="submit">Save customer</button></div></footer>
+    </form>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="g-template" id="t-settings" aria-labelledby="settings-title">
+    <div class="nt-template nt-template--settings">
+      <header class="nt-page-header nt-template__header"><div class="nt-page-header__main"><h2 class="nt-page-header__title" id="settings-title">Settings</h2></div></header>
+      <div class="nt-settings-layout">
+        <nav class="nt-settings-layout__nav" aria-label="Settings sections"><a class="nt-settings-layout__nav-item nt-settings-layout__nav-item--active" href="#s-general" aria-current="page">General</a><a class="nt-settings-layout__nav-item" href="#s-notify">Notifications</a></nav>
+        <div class="nt-settings-layout__content">
+          <section class="nt-settings-section" id="s-general" aria-labelledby="s-general-title"><header class="nt-settings-section__header"><h3 class="nt-settings-section__title" id="s-general-title">General</h3></header>
+            <label class="nt-field"><span class="nt-field__label">Display name</span><input class="nt-input" type="text"></label></section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="g-template" id="t-dashboard" aria-labelledby="dash-title">
+    <div class="nt-template nt-template--dashboard">
+      <header class="nt-page-header nt-template__header"><div class="nt-page-header__main"><h2 class="nt-page-header__title" id="dash-title">Overview</h2></div></header>
+      <div class="nt-template__grid" aria-label="Key figures" role="group">
+        <div class="nt-stat"><span class="nt-stat__label">Open invoices</span><span class="nt-stat__value">18</span></div>
+        <div class="nt-stat"><span class="nt-stat__label">Overdue</span><span class="nt-stat__value">3</span></div>
+        <div class="nt-stat"><span class="nt-stat__label">Paid this month</span><span class="nt-stat__value">42 100 SEK</span></div>
+      </div>
+      <div class="nt-template__grid">
+        <section class="nt-template__panel nt-template__panel--wide" aria-labelledby="dash-a"><h3 class="nt-template__panel-title" id="dash-a">Recent activity</h3>
+          <ul class="nt-record-list nt-record-list--divided"><li><div class="nt-record"><span class="nt-record__main"><span class="nt-record__title">INV-1042 sent</span><span class="nt-record__meta">Example Trading AB</span></span></div></li></ul></section>
+        <section class="nt-template__panel" aria-labelledby="dash-b"><h3 class="nt-template__panel-title" id="dash-b">Needs attention</h3><p>3 invoices are overdue.</p></section>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH RESULTS -->
+  <section class="g-template" id="t-search" aria-labelledby="search-title">
+    <div class="nt-template nt-template--search">
+      <header class="nt-page-header nt-template__header"><div class="nt-page-header__main"><h2 class="nt-page-header__title" id="search-title">Search results</h2></div></header>
+      <div class="nt-template__toolbar"><label class="nt-field"><span class="nt-field__label">Search</span><input class="nt-input" type="search" value="invoice"></label></div>
+      <div class="nt-template__body nt-template__body--aside-start">
+        <aside class="nt-template__aside" aria-label="Filters"><fieldset class="nt-template__facets"><legend class="nt-field__label">Type</legend>
+          <label><input type="checkbox" checked> Invoices</label><label><input type="checkbox"> Customers</label></fieldset></aside>
+        <div class="nt-template__main">
+          <p class="nt-template__summary" role="status">2 results for “invoice”</p>
+          <ul class="nt-template__results">
+            <li class="nt-template__result"><h3 class="nt-template__result-title"><a class="nt-template__result-link" href="#r1">INV-1042 — Example Trading AB</a></h3><p class="nt-template__result-meta">Invoice · 12 500 SEK</p><p class="nt-template__result-snippet">Overdue since 16 June.</p></li>
+            <li class="nt-template__result"><h3 class="nt-template__result-title"><a class="nt-template__result-link" href="#r2">INV-1043 — Sample Logistics</a></h3><p class="nt-template__result-meta">Invoice · 4 300 SEK</p><p class="nt-template__result-snippet">Paid in full.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIRST RUN -->
+  <section class="g-template" id="t-first-run" aria-labelledby="first-title">
+    <div class="nt-template nt-template--first-run">
+      <div class="nt-empty-state">
+        <div class="nt-empty-state__body"><h2 class="nt-empty-state__title" id="first-title">Create your first invoice</h2><p class="nt-empty-state__description">Invoices you create appear here.</p></div>
+        <div class="nt-empty-state__actions"><button class="nt-button nt-button--primary" type="button">New invoice</button></div>
+      </div>
+      <ol class="nt-template__steps" aria-label="Getting started">
+        <li class="nt-template__step"><h3 class="nt-template__step-title">Add a customer</h3><p class="nt-template__step-text">Invoices are addressed to a customer.</p></li>
+        <li class="nt-template__step"><h3 class="nt-template__step-title">Set payment terms</h3><p class="nt-template__step-text">Choose when invoices fall due.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<script type="module">
+const params = new URLSearchParams(location.search);
+const dir = params.get('dir') ?? 'ltr';
+document.documentElement.dir = dir;
+if (dir === 'rtl') document.documentElement.lang = 'ar';
+document.documentElement.setAttribute('data-fixture-ready', 'true');
+</script>
+</body>
+</html>

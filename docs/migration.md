@@ -1,5 +1,12 @@
 # Migration guide
 
+## Page templates (Phase 12)
+
+- `.nt-table` column headers use `--nt-text-secondary` and `tbody th` row
+  headers use the primary color on the surface background. Override if you
+  styled row headers yourself.
+- `.nt-template` is new and opt-in.
+
 ## Overlays (Phase 11)
 
 - `.nt-tooltip__content` now accepts pointer events (WCAG 1.4.13). If the

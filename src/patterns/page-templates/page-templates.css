@@ -1,0 +1,244 @@
+/*
+ * Page templates: standard compositions of existing parts (page header,
+ * toolbar, cards, data grid, forms, settings layout, empty state). They add
+ * only the layout glue between regions; no business meaning. Every template
+ * is intrinsic: it reflows from its own container width, so it behaves the
+ * same in the shell, a drawer or a narrow column. Recipes: docs/page-templates.md.
+ */
+.nt-template {
+  --nt-template-gap: var(--nt-space-6);
+  --nt-template-aside: 20rem;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nt-template-gap);
+  min-width: 0;
+  color: var(--nt-text-primary);
+}
+
+.nt-template__header,
+.nt-template__toolbar,
+.nt-template__main,
+.nt-template__aside,
+.nt-template__panel,
+.nt-template__footer {
+  min-width: 0;
+}
+
+.nt-template__main,
+.nt-template__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nt-space-5);
+}
+
+/* Body with an optional aside: stacked on narrow containers, two columns from 64rem.
+ * The aside sits at the inline end, so it mirrors in RTL without extra rules. */
+.nt-template__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--nt-template-gap);
+  min-width: 0;
+}
+
+@container (min-width: 64rem) {
+  .nt-template__body--aside {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--nt-template-aside));
+    align-items: start;
+  }
+
+  .nt-template__body--aside-start {
+    grid-template-columns: minmax(0, var(--nt-template-aside)) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* Panels: a surface for one block of content. */
+.nt-template__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nt-space-4);
+  padding: var(--nt-space-5);
+  border: 1px solid var(--nt-border-subtle);
+  border-radius: var(--nt-radius-card);
+  background: var(--nt-bg-surface);
+}
+
+.nt-template__panel-title {
+  margin: 0;
+  font: var(--nt-text-title-sm);
+}
+
+/* List: toolbar, data region, pagination. The footer keeps summary and pager on one line when there is room. */
+.nt-template--list .nt-template__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nt-space-3);
+}
+
+/* Detail: facts in the main column, related items in the aside. */
+.nt-template--detail .nt-template__aside {
+  position: static;
+}
+
+@container (min-width: 64rem) {
+  .nt-template--detail .nt-template__aside--sticky {
+    position: sticky;
+    inset-block-start: var(--nt-space-4);
+  }
+}
+
+/* Create / edit: a readable form column with actions that stay reachable. */
+.nt-template--form {
+  width: 100%;
+  max-width: var(--nt-container-lg);
+  margin-inline: auto;
+}
+
+.nt-template--form .nt-template__footer {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: var(--nt-z-sticky);
+  padding-block: var(--nt-space-3);
+  border-block-start: 1px solid var(--nt-border-subtle);
+  background: var(--nt-bg-surface);
+}
+
+/* Dashboard: stat row plus an auto-fitting grid of panels. */
+.nt-template__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--nt-space-4);
+  min-width: 0;
+}
+
+.nt-template__grid > * {
+  min-width: 0;
+}
+
+@container (min-width: 48rem) {
+  .nt-template__panel--wide {
+    grid-column: span 2;
+  }
+}
+
+/* Search results: summary, results and facets. */
+.nt-template__summary {
+  margin: 0;
+  color: var(--nt-text-secondary);
+  font: var(--nt-text-body-sm);
+}
+
+.nt-template__results {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--nt-border-subtle);
+  border-radius: var(--nt-radius-card);
+  background: var(--nt-bg-surface);
+}
+
+.nt-template__result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nt-space-1);
+  min-width: 0;
+  padding: var(--nt-space-4);
+  border-block-end: 1px solid var(--nt-border-subtle);
+}
+
+.nt-template__result:last-child {
+  border-block-end: 0;
+}
+
+.nt-template__result-title {
+  margin: 0;
+  font: var(--nt-text-label-lg);
+  overflow-wrap: anywhere;
+}
+
+.nt-template__result-link {
+  color: var(--nt-accent-text);
+  text-decoration: none;
+}
+
+.nt-template__result-link:hover {
+  text-decoration: underline;
+}
+
+.nt-template__result-link:focus-visible {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+  border-radius: var(--nt-radius-control);
+}
+
+.nt-template__result-meta {
+  margin: 0;
+  color: var(--nt-text-secondary);
+  font: var(--nt-text-caption);
+}
+
+.nt-template__result-snippet {
+  margin: 0;
+  font: var(--nt-text-body-sm);
+  overflow-wrap: anywhere;
+}
+
+.nt-template__facets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nt-space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* First run: one focused stage with the next steps beneath it. */
+.nt-template--first-run {
+  width: 100%;
+  max-width: var(--nt-container-lg);
+  margin-inline: auto;
+  align-items: stretch;
+}
+
+.nt-template__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--nt-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nt-template__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nt-space-2);
+  padding: var(--nt-space-4);
+  border: 1px solid var(--nt-border-subtle);
+  border-radius: var(--nt-radius-card);
+  background: var(--nt-bg-surface);
+}
+
+.nt-template__step-title {
+  margin: 0;
+  font: var(--nt-text-label-lg);
+}
+
+.nt-template__step-text {
+  margin: 0;
+  color: var(--nt-text-secondary);
+  font: var(--nt-text-body-sm);
+}
+
+@media (forced-colors: active) {
+  .nt-template__panel,
+  .nt-template__results,
+  .nt-template__step {
+    border-color: CanvasText;
+  }
+}

@@ -10,6 +10,14 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Page templates
+
+- Added `.nt-template` compositions: list, detail, create/edit, settings,
+  dashboard, search results and first run. See
+  [page-templates.md](docs/page-templates.md).
+- `.nt-table` column headers meet 4.5:1 in the light theme; row headers use the
+  primary text color.
+
 ### Overlays
 
 - Added `ntCreateSubmenu` (nested menus), `ntCreateCommandPalette` and

@@ -34,9 +34,17 @@
 
 .nt-table th {
   background: var(--nt-bg-surface-muted);
-  color: var(--nt-text-muted);
+  /* Muted text is 4.34:1 on the muted surface in the light theme. */
+  color: var(--nt-text-secondary);
   font: var(--nt-text-label-sm);
   letter-spacing: var(--nt-letter-spacing-label);
+}
+
+/* Row headers are content, not column labels. */
+.nt-table tbody th {
+  background: var(--nt-bg-surface);
+  color: var(--nt-text-primary);
+  font: var(--nt-text-label-md);
 }
 
 .nt-table td {
