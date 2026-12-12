@@ -10,6 +10,15 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Data components
+
+- Added the tree view (`ntCreateTree`, `.nt-tree`) and breadcrumb behaviors
+  (`ntCreateBreadcrumb`, `ntMarkCurrent`). See
+  [data-components.md](docs/data-components.md).
+- Data grid: `.nt-data-grid--adaptive` swaps the table for the record list
+  below 30rem of the grid's own width; added `__error`; column headers now
+  meet 4.5:1 contrast; tables and sort icons honor reduced motion.
+
 ### Form components
 
 - Added the combobox (`ntCreateCombobox`), slider (`ntCreateSlider`), file

@@ -75,10 +75,17 @@
 .nt-data-grid__table th {
   position: relative;
   background: var(--nt-bg-surface-muted);
-  color: var(--nt-text-muted);
+  color: var(--nt-text-secondary);
   font: var(--nt-text-label-sm);
   letter-spacing: var(--nt-letter-spacing-label);
   white-space: nowrap;
+}
+
+/* Row headers are content, not column labels. */
+.nt-data-grid__table tbody th {
+  background: var(--nt-bg-surface);
+  color: var(--nt-text-primary);
+  font: var(--nt-text-label-md);
 }
 
 .nt-data-grid__table td {
@@ -485,6 +492,47 @@
   gap: var(--nt-space-2);
 }
 
+/*
+ * Adaptive mode: .nt-data-grid--adaptive holds both the scroller (table) and a
+ * .nt-data-grid__record-list. Below 30rem of the grid's own width only the
+ * record list is rendered (display: none removes the table from the
+ * accessibility tree), so exactly one representation is ever exposed.
+ */
+.nt-data-grid--adaptive > .nt-data-grid__record-list {
+  display: none;
+}
+
+@container (max-width: 30rem) {
+  .nt-data-grid--adaptive > .nt-data-grid__scroller {
+    display: none;
+  }
+
+  .nt-data-grid--adaptive > .nt-data-grid__record-list {
+    display: flex;
+  }
+}
+
+/* Error state: a failed load keeps the grid's frame and offers a retry. */
+.nt-data-grid__error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nt-space-2);
+  min-height: 14rem;
+  padding: var(--nt-space-6);
+  color: var(--nt-danger-text);
+  text-align: center;
+}
+
+.nt-data-grid[aria-busy='true'] .nt-data-grid__table {
+  opacity: 0.6;
+}
+
+.nt-data-grid__record-list[aria-busy='true'] {
+  opacity: 0.6;
+}
+
 .nt-data-grid--flat {
   box-shadow: none;
 }
@@ -514,7 +562,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nt-data-grid__table tbody tr {
+  .nt-data-grid__table tbody tr,
+  .nt-data-grid__sort,
+  .nt-data-grid__sort-icon {
     transition: none !important;
   }
 }

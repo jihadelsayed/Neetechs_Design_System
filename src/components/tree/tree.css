@@ -1,0 +1,170 @@
+/* Tree view: ul[role=tree] > li[role=treeitem] > .nt-tree__row + ul[role=group]. */
+.nt-tree {
+  --nt-tree-indent: var(--nt-space-5);
+  --nt-tree-row-height: var(--nt-target-size-compact);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--nt-text-primary);
+  font: var(--nt-text-body-sm);
+}
+
+.nt-tree [role='group'] {
+  margin: 0;
+  padding: 0;
+  padding-inline-start: var(--nt-tree-indent);
+  list-style: none;
+}
+
+.nt-tree [role='group'][hidden] {
+  display: none;
+}
+
+.nt-tree__item,
+.nt-tree [role='treeitem'] {
+  list-style: none;
+  outline: var(--nt-focus-ring-width) solid transparent;
+}
+
+.nt-tree__row {
+  display: flex;
+  align-items: center;
+  gap: var(--nt-space-2);
+  min-height: var(--nt-tree-row-height);
+  padding-inline: var(--nt-space-2);
+  border-radius: var(--nt-radius-control);
+  cursor: pointer;
+  transition: var(--nt-transition-colors);
+}
+
+.nt-tree__row:hover {
+  background: var(--nt-bg-surface-hover);
+}
+
+.nt-tree [role='treeitem']:focus-visible > .nt-tree__row {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+.nt-tree [role='treeitem'][aria-selected='true'] > .nt-tree__row {
+  background: var(--nt-selection-bg);
+  box-shadow: inset var(--nt-focus-ring-width) 0 0 var(--nt-selection-indicator);
+  font-weight: var(--nt-font-weight-semibold);
+}
+
+.nt-tree [role='treeitem'][aria-selected='true'] > .nt-tree__row:dir(rtl) {
+  box-shadow: inset calc(var(--nt-focus-ring-width) * -1) 0 0 var(--nt-selection-indicator);
+}
+
+.nt-tree__toggle,
+.nt-tree__spacer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--nt-text-muted);
+}
+
+.nt-tree__toggle::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--nt-duration-fast) var(--nt-ease-standard);
+  content: '';
+}
+
+/* Logical borders put the corner at the inline end, so RTL needs the opposite turns. */
+.nt-tree__row:dir(rtl) .nt-tree__toggle::before {
+  transform: rotate(45deg);
+}
+
+.nt-tree [aria-expanded='true'] > .nt-tree__row .nt-tree__toggle::before {
+  transform: rotate(45deg);
+}
+
+.nt-tree [aria-expanded='true'] > .nt-tree__row:dir(rtl) .nt-tree__toggle::before {
+  transform: rotate(-45deg);
+}
+
+.nt-tree__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--nt-text-muted);
+}
+
+.nt-tree__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nt-tree__meta {
+  margin-inline-start: auto;
+  color: var(--nt-text-muted);
+  font: var(--nt-text-caption);
+}
+
+/* Disabled and loading */
+.nt-tree [role='treeitem'][aria-disabled='true'] > .nt-tree__row {
+  color: var(--nt-text-disabled);
+  cursor: not-allowed;
+}
+
+.nt-tree [role='treeitem'][aria-disabled='true'] > .nt-tree__row:hover {
+  background: transparent;
+}
+
+.nt-tree [role='treeitem'][aria-busy='true'] > .nt-tree__row::after {
+  width: 1rem;
+  height: 1rem;
+  margin-inline-start: auto;
+  border: 2px solid var(--nt-border-default);
+  border-block-start-color: var(--nt-accent);
+  border-radius: var(--nt-radius-pill);
+  animation: nt-spinner 0.8s linear infinite;
+  content: '';
+}
+
+.nt-tree--invalid {
+  outline: 1px solid var(--nt-danger-border);
+  border-radius: var(--nt-radius-control);
+}
+
+/* Sizes */
+.nt-tree--sm {
+  --nt-tree-row-height: var(--nt-space-7);
+  --nt-tree-indent: var(--nt-space-4);
+  font: var(--nt-text-caption);
+}
+
+.nt-tree--lg {
+  --nt-tree-row-height: var(--nt-target-size-primary);
+  --nt-tree-indent: var(--nt-space-6);
+  font: var(--nt-text-body-md);
+}
+
+@media (forced-colors: active) {
+  .nt-tree [role='treeitem'][aria-selected='true'] > .nt-tree__row {
+    outline: var(--nt-focus-ring-width) solid Highlight;
+  }
+
+  .nt-tree__toggle::before {
+    border-color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-tree__row,
+  .nt-tree__toggle::before {
+    transition: none !important;
+  }
+
+  .nt-tree [role='treeitem'][aria-busy='true'] > .nt-tree__row::after {
+    animation: none;
+  }
+}

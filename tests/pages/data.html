@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-nt-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data components gallery</title>
+<link rel="stylesheet" href="/src/index.css">
+<style>
+  /* Gallery layout only; every component is styled by the design system. */
+  body { margin: 0; }
+  main { max-width: 60rem; margin-inline: auto; padding: 1.5rem; }
+  .g-section > * { min-width: 0; }
+  .g-section { grid-template-columns: minmax(0, 1fr); display: grid; gap: 1.25rem; margin-block-end: 2.5rem; }
+  .g-row { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); align-items: start; }
+  .g-note { color: var(--nt-text-muted); font: var(--nt-text-caption); margin: 0; }
+  #grid-narrow { inline-size: 20rem; max-inline-size: 100%; }
+</style>
+</head>
+<body>
+<main id="gallery">
+  <h1>Data components</h1>
+  <p class="g-note">Demonstration fixtures only: example folders, pages and invoices, not product data.</p>
+
+  <section class="g-section" aria-labelledby="h-tree">
+    <h2 id="h-tree">Tree view</h2>
+    <div class="g-row">
+      <div>
+        <h3 id="t-md-label">Medium</h3>
+        <ul class="nt-tree" id="tree-md" aria-labelledby="t-md-label">
+          <li role="treeitem" aria-expanded="true" aria-selected="false" id="tree-docs">
+            <div class="nt-tree__row"><span class="nt-tree__toggle" aria-hidden="true"></span><span class="nt-tree__label">Documents</span><span class="nt-tree__meta">3</span></div>
+            <ul role="group">
+              <li role="treeitem" aria-selected="false" id="tree-reports"><div class="nt-tree__row"><span class="nt-tree__spacer" aria-hidden="true"></span><span class="nt-tree__label">Reports</span></div></li>
+              <li role="treeitem" aria-selected="false" aria-expanded="false" id="tree-archive">
+                <div class="nt-tree__row"><span class="nt-tree__toggle" aria-hidden="true"></span><span class="nt-tree__label">Archive</span></div>
+                <ul role="group"><li role="treeitem" aria-selected="false" id="tree-2024"><div class="nt-tree__row"><span class="nt-tree__spacer" aria-hidden="true"></span><span class="nt-tree__label">2024</span></div></li></ul>
+              </li>
+              <li role="treeitem" aria-selected="false" aria-disabled="true" id="tree-locked"><div class="nt-tree__row"><span class="nt-tree__spacer" aria-hidden="true"></span><span class="nt-tree__label">Locked folder</span></div></li>
+            </ul>
+          </li>
+          <li role="treeitem" aria-selected="false" aria-expanded="false" aria-busy="true" id="tree-remote">
+            <div class="nt-tree__row"><span class="nt-tree__toggle" aria-hidden="true"></span><span class="nt-tree__label">Shared (loading)</span></div>
+            <ul role="group"></ul>
+          </li>
+          <li role="treeitem" aria-selected="true" id="tree-notes"><div class="nt-tree__row"><span class="nt-tree__spacer" aria-hidden="true"></span><span class="nt-tree__label">Notes</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <h3 id="t-sm-label">Small</h3>
+        <ul class="nt-tree nt-tree--sm" id="tree-sm" aria-labelledby="t-sm-label">
+          <li role="treeitem" aria-selected="false" aria-expanded="true"><div class="nt-tree__row"><span class="nt-tree__toggle" aria-hidden="true"></span><span class="nt-tree__label">Projects</span></div><ul role="group"><li role="treeitem" aria-selected="false"><div class="nt-tree__row"><span class="nt-tree__spacer" aria-hidden="true"></span><span class="nt-tree__label">Alpha</span></div></li></ul></li>
+        </ul>
+      </div>
+      <div>
+        <h3 id="t-lg-label">Large</h3>
+        <ul class="nt-tree nt-tree--lg" id="tree-lg" aria-labelledby="t-lg-label">
+          <li role="treeitem" aria-selected="false" aria-expanded="false"><div class="nt-tree__row"><span class="nt-tree__toggle" aria-hidden="true"></span><span class="nt-tree__label">Teams</span></div><ul role="group"><li role="treeitem" aria-selected="false"><div class="nt-tree__row"><span class="nt-tree__spacer" aria-hidden="true"></span><span class="nt-tree__label">Platform</span></div></li></ul></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-bc">
+    <h2 id="h-bc">Breadcrumb</h2>
+    <nav class="nt-breadcrumb" id="bc-long" aria-label="Long trail">
+      <ol class="nt-breadcrumb__list">
+        <li class="nt-breadcrumb__item"><a class="nt-breadcrumb__link" href="/">Home</a><span class="nt-breadcrumb__separator" aria-hidden="true">/</span></li>
+        <li class="nt-breadcrumb__item"><a class="nt-breadcrumb__link" href="/billing">Billing</a><span class="nt-breadcrumb__separator" aria-hidden="true">/</span></li>
+        <li class="nt-breadcrumb__item"><a class="nt-breadcrumb__link" href="/billing/invoices">Invoices</a><span class="nt-breadcrumb__separator" aria-hidden="true">/</span></li>
+        <li class="nt-breadcrumb__item"><a class="nt-breadcrumb__link" href="/billing/invoices/2026">2026</a><span class="nt-breadcrumb__separator" aria-hidden="true">/</span></li>
+        <li class="nt-breadcrumb__item"><a class="nt-breadcrumb__link" href="/billing/invoices/2026/q2">Q2</a><span class="nt-breadcrumb__separator" aria-hidden="true">/</span></li>
+        <li class="nt-breadcrumb__item"><a class="nt-breadcrumb__link" href="/billing/invoices/2026/q2/inv-1042">INV-1042</a></li>
+      </ol>
+    </nav>
+    <nav class="nt-breadcrumb" id="bc-short" aria-label="Short trail">
+      <ol class="nt-breadcrumb__list">
+        <li class="nt-breadcrumb__item"><a class="nt-breadcrumb__link" href="/">Home</a><span class="nt-breadcrumb__separator" aria-hidden="true">/</span></li>
+        <li class="nt-breadcrumb__item"><a class="nt-breadcrumb__link" href="/billing">Billing</a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-grid">
+    <h2 id="h-grid">Data grid: adaptive record mode</h2>
+    <div class="nt-data-grid nt-data-grid--adaptive" id="grid-narrow">
+      <div class="nt-data-grid__scroller" id="grid-scroller">
+        <table class="nt-data-grid__table" aria-label="Invoices">
+          <thead><tr><th scope="col">Invoice</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">INV-1042</th><td dir="ltr">12 500 SEK</td><td>Overdue</td></tr>
+            <tr><th scope="row">INV-1043</th><td dir="ltr">4 300 SEK</td><td>Paid</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="nt-data-grid__record-list" id="grid-records" role="list" aria-label="Invoices">
+        <div class="nt-data-grid__record" role="listitem"><div class="nt-data-grid__record-header"><h3 class="nt-data-grid__record-title">INV-1042</h3><span class="nt-data-grid__record-status nt-badge nt-badge--warning">Overdue</span></div><dl class="nt-data-grid__record-fields"><div class="nt-data-grid__record-field"><dt class="nt-data-grid__record-term">Amount</dt><dd class="nt-data-grid__record-value" dir="ltr">12 500 SEK</dd></div></dl></div>
+        <div class="nt-data-grid__record" role="listitem"><div class="nt-data-grid__record-header"><h3 class="nt-data-grid__record-title">INV-1043</h3><span class="nt-data-grid__record-status nt-badge nt-badge--success">Paid</span></div><dl class="nt-data-grid__record-fields"><div class="nt-data-grid__record-field"><dt class="nt-data-grid__record-term">Amount</dt><dd class="nt-data-grid__record-value" dir="ltr">4 300 SEK</dd></div></dl></div>
+      </div>
+    </div>
+    <div class="nt-data-grid" id="grid-wide"><div class="nt-data-grid__scroller"><table class="nt-data-grid__table" aria-label="Wide invoices"><thead><tr><th scope="col">Invoice</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">INV-1042</th><td dir="ltr">12 500 SEK</td></tr></tbody></table></div></div>
+
+    <h3>States</h3>
+    <div class="g-row">
+      <div class="nt-data-grid" id="grid-loading" aria-busy="true"><div class="nt-data-grid__loading" data-loading-label="Loading invoices"></div></div>
+      <div class="nt-data-grid" id="grid-empty"><div class="nt-data-grid__empty"><h3 class="nt-data-grid__empty-title">No invoices</h3><p class="nt-data-grid__empty-description">Invoices you create appear here.</p></div></div>
+      <div class="nt-data-grid" id="grid-error"><div class="nt-data-grid__error" role="alert"><h3 class="nt-data-grid__empty-title">Invoices could not be loaded</h3><p class="nt-data-grid__empty-description">Check your connection and try again.</p><button class="nt-button nt-button--secondary nt-button--sm" type="button">Try again</button></div></div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { ntCreateBreadcrumb, ntCreateTree, ntMarkCurrent } from '/dist/index.js';
+
+const params = new URLSearchParams(location.search);
+const dir = params.get('dir') ?? 'ltr';
+document.documentElement.dir = dir;
+if (dir === 'rtl') document.documentElement.lang = 'ar';
+
+const selected = [];
+const toggled = [];
+const controllers = {
+  tree: ntCreateTree({
+    root: document.getElementById('tree-md'),
+    onSelect: (item) => selected.push(item.id),
+    onToggle: (item, expanded) => toggled.push([item.id, expanded]),
+  }),
+  treeSm: ntCreateTree({ root: document.getElementById('tree-sm') }),
+  treeLg: ntCreateTree({ root: document.getElementById('tree-lg') }),
+  breadcrumb: ntCreateBreadcrumb({ root: document.getElementById('bc-long'), expandLabel: 'Show hidden pages' }),
+};
+// Pretend the current page is the invoice so the trail marks its last link.
+ntMarkCurrent(document.getElementById('bc-short'), { path: '/billing/' });
+window.fixture = { selected, toggled };
+window.controllers = controllers;
+document.documentElement.setAttribute('data-fixture-ready', 'true');
+</script>
+</body>
+</html>

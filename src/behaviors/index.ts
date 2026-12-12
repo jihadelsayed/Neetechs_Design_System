@@ -21,4 +21,6 @@ export * from './slider.js';
 export * from './dropzone.js';
 export * from './date-picker.js';
 export * from './accordion.js';
+export * from './tree.js';
+export * from './breadcrumb.js';
 export * from './selection-indicator.js';

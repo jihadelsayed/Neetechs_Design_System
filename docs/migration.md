@@ -1,5 +1,12 @@
 # Migration guide
 
+## Data components (Phase 10)
+
+- Data grid column headers use `--nt-text-secondary` instead of the muted text
+  color (contrast fix); row headers (`tbody th`) use the primary text color and
+  the surface background. Override these if you styled row headers yourself.
+- `.nt-data-grid--adaptive` and `.nt-data-grid__error` are new and opt-in.
+
 ## Form components (Phase 9)
 
 - `.nt-field` now lives in `components/field.css`; `components/input.css` still

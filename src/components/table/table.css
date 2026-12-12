@@ -218,3 +218,11 @@
     outline-offset: calc(var(--nt-focus-ring-width) * -1);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-table tbody tr,
+  .nt-table__sort,
+  .nt-table-container {
+    transition: none !important;
+  }
+}
