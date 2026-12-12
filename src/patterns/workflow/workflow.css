@@ -14,76 +14,8 @@
   container-type: inline-size;
 }
 
-.nt-step-indicator {
-  display: flex;
-  gap: var(--nt-space-2);
-  margin: 0;
-  padding: 0;
-  min-width: 0;
-  list-style: none;
-}
-
-.nt-step-indicator__step {
-  display: flex;
-  flex: 1 1 0;
-  align-items: center;
-  gap: var(--nt-space-2);
-  min-width: 0;
-  padding-block: var(--nt-space-2);
-  border-block-start: 2px solid var(--nt-border-subtle);
-  color: var(--nt-text-muted);
-  font: var(--nt-text-label-sm);
-  letter-spacing: var(--nt-letter-spacing-label);
-}
-
-.nt-step-indicator__step--completed {
-  border-block-start-color: var(--nt-selection-indicator);
-  color: var(--nt-text-secondary);
-}
-
-.nt-step-indicator__step--current,
-.nt-step-indicator__step[aria-current='step'] {
-  border-block-start-color: var(--nt-accent);
-  color: var(--nt-text-primary);
-  font-weight: var(--nt-font-weight-semibold);
-}
-
-.nt-step-indicator__marker {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--nt-space-6);
-  height: var(--nt-space-6);
-  flex: 0 0 auto;
-  border: 1px solid var(--nt-border-default);
-  border-radius: var(--nt-radius-pill);
-  font-variant-numeric: tabular-nums;
-}
-
-.nt-step-indicator__step--completed .nt-step-indicator__marker {
-  border-color: var(--nt-selection-border);
-  background: var(--nt-selection-bg);
-  color: var(--nt-selection-fg);
-}
-
-.nt-step-indicator__step--current .nt-step-indicator__marker,
-.nt-step-indicator__step[aria-current='step'] .nt-step-indicator__marker {
-  border-color: var(--nt-border-interactive);
-  background: var(--nt-accent-subtle);
-  color: var(--nt-accent);
-}
-
-.nt-step-indicator__label {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.nt-step-indicator__optional {
-  color: var(--nt-text-subtle);
-  font: var(--nt-text-caption);
-}
+/* The step indicator is the .nt-stepper component (components/stepper.css);
+ * .nt-step-indicator remains a supported alias with identical styles. */
 
 /* Narrow regions: markers stay for orientation; non-current labels hide and
  * the visible "Step X of Y" progress text carries the context. */

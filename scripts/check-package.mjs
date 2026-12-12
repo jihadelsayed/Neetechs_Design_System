@@ -38,8 +38,8 @@ const run = (args, cwd) => execFileSync(npm, args, {
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 
-// Raised from 400 KiB for the navigation engine and configurable header (Phase 4-5); source CSS is shipped twice (src and dist).
-const MAX_PACKED_BYTES = 440 * 1024;
+// Raised from 400 KiB for the navigation engine and configurable header (Phase 4-5), to 440 KiB for the shell (Phases 6-8) and to 480 KiB for the form components (Phase 9: six components with CSS and behavior). Source CSS is shipped twice (src and dist), which is most of the growth.
+const MAX_PACKED_BYTES = 480 * 1024;
 const FORBIDDEN = [
   /(^|\/)\.env/i,
   /\.(tgz|zip|log|pem|key)$/i,

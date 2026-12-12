@@ -17,6 +17,12 @@ Detailed guides: [site-chrome.md](./site-chrome.md) · [component-guidelines.md]
 | Icon button | `.nt-icon-button` | `components/icon-button.css` | — |
 | Button group | `.nt-button-group` | `components/button-group.css` | — (app toggles `aria-pressed`) |
 | Split button | `.nt-split-button` | `components/split-button.css` | `ntCreateMenu` for the menu |
+| Combobox | `.nt-combobox` | `components/combobox.css` | `ntCreateCombobox` |
+| Slider | `.nt-slider` | `components/slider.css` | `ntCreateSlider` |
+| File upload | `.nt-dropzone`, `.nt-file-list` | `components/dropzone.css` | `ntCreateDropzone` |
+| Date picker | `.nt-date-picker` | `components/date-picker.css` | `ntCreateDatePicker` |
+| Stepper | `.nt-stepper` (`.nt-step-indicator` alias) | `components/stepper.css` | none |
+| Accordion | `.nt-accordion` | `components/disclosure.css` | `ntCreateAccordion` |
 | Segmented control | `.nt-segmented-control` | `components/segmented-control.css` | — |
 | Chip | `.nt-chip` | `components/chip.css` | — |
 | Link button | `.nt-button--link` | `components/button.css` | Inline text action ("Add headline", "View all") with button semantics |
@@ -25,7 +31,7 @@ Detailed guides: [site-chrome.md](./site-chrome.md) · [component-guidelines.md]
 
 | Component | Block class | CSS path | Behavior |
 |---|---|---|---|
-| Input / field | `.nt-input`, `.nt-field` | `components/input.css` | `ntConnectField`, `ntCreateFormController`, `ntFocusErrorSummary` |
+| Input / field | `.nt-input`, `.nt-field` | `components/input.css`, `components/field.css` | `ntConnectField`, `ntCreateFormController`, `ntFocusErrorSummary` |
 | Textarea | `.nt-textarea` | `components/textarea.css` | `ntConnectField` |
 | Select | `.nt-select` | `components/select.css` | native `<select>` |
 | Checkbox | `.nt-checkbox` | `components/checkbox.css` | native |

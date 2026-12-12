@@ -1,0 +1,328 @@
+/*
+ * Date picker: a text input plus a calendar popup. Typing a date always
+ * works; the calendar is an enhancement. Behavior: ntCreateDatePicker, which
+ * builds on ntCreateCalendarGrid (arrow keys, Home/End) and adds
+ * PageUp/PageDown month navigation, min/max and locale-aware labels.
+ *
+ * Markup: <div class="nt-date-picker">
+ *           <div class="nt-date-picker__control">
+ *             <input class="nt-date-picker__input" type="text" inputmode="numeric" placeholder="yyyy-mm-dd">
+ *             <button class="nt-date-picker__toggle" type="button" aria-label="Choose date">…</button>
+ *           </div>
+ *           <div class="nt-date-picker__popup" role="dialog" aria-label="Choose date" hidden>…</div>
+ *         </div>
+ * Sizes: --sm --md --lg. States: --invalid, --disabled, --loading.
+ */
+.nt-date-picker {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--nt-text-primary);
+}
+
+.nt-date-picker__control {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: var(--nt-control-height-md);
+  border: 1px solid var(--nt-input-border);
+  border-radius: var(--nt-input-radius);
+  background: var(--nt-input-bg);
+  color: var(--nt-input-fg);
+  transition: var(--nt-transition-colors);
+}
+
+.nt-date-picker__control:hover {
+  background: var(--nt-control-bg-hover);
+  border-color: var(--nt-control-border-hover);
+}
+
+.nt-date-picker__control:focus-within {
+  border-color: var(--nt-control-border-focus);
+  box-shadow: 0 0 0 3px var(--nt-focus-ring-muted);
+}
+
+.nt-date-picker__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding-inline: var(--nt-density-control-padding-inline);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: var(--nt-text-body-sm);
+  font-variant-numeric: tabular-nums;
+  appearance: none;
+  outline: var(--nt-focus-ring-width) solid transparent;
+}
+
+.nt-date-picker__input::placeholder {
+  color: var(--nt-text-subtle);
+}
+
+.nt-date-picker__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-start-end-radius: inherit;
+  border-end-end-radius: inherit;
+  background: transparent;
+  color: var(--nt-icon-secondary);
+  cursor: pointer;
+  transition: var(--nt-transition-colors);
+}
+
+.nt-date-picker__toggle:hover {
+  background: var(--nt-bg-surface-hover);
+  color: var(--nt-icon-primary);
+}
+
+.nt-date-picker__toggle:focus-visible {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: calc(var(--nt-focus-ring-offset) * -1);
+}
+
+.nt-date-picker__toggle svg {
+  width: var(--nt-icon-size-sm);
+  height: var(--nt-icon-size-sm);
+}
+
+.nt-date-picker__popup {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: calc(100% + var(--nt-space-1));
+  z-index: var(--nt-z-popover);
+  box-sizing: border-box;
+  /* Follows the field width between 18 and 22rem, so a narrow screen never overflows. */
+  inline-size: clamp(18rem, 100%, 22rem);
+  padding: var(--nt-space-3);
+  border: 1px solid var(--nt-border-default);
+  border-radius: var(--nt-radius-control);
+  background: var(--nt-bg-surface-overlay);
+  box-shadow: var(--nt-elevation-popover);
+}
+
+.nt-date-picker__popup[hidden] {
+  display: none;
+}
+
+.nt-date-picker__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nt-space-2);
+  margin-block-end: var(--nt-space-2);
+}
+
+.nt-date-picker__title {
+  margin: 0;
+  font: var(--nt-text-label-lg);
+  text-align: center;
+}
+
+.nt-date-picker__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--nt-target-size-primary);
+  min-height: var(--nt-target-size-primary);
+  padding: 0;
+  border: 0;
+  border-radius: var(--nt-radius-control);
+  background: transparent;
+  color: var(--nt-icon-primary);
+  cursor: pointer;
+  transition: var(--nt-transition-colors);
+}
+
+.nt-date-picker__nav:hover {
+  background: var(--nt-bg-surface-hover);
+}
+
+.nt-date-picker__nav:focus-visible {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+.nt-date-picker__nav[aria-disabled='true'] {
+  color: var(--nt-icon-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.nt-date-picker__nav svg {
+  width: var(--nt-icon-size-sm);
+  height: var(--nt-icon-size-sm);
+}
+
+.nt-date-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--nt-space-0-5);
+}
+
+/* Rows exist for assistive technology; the grid lays out the cells. */
+.nt-date-picker__row {
+  display: contents;
+}
+
+.nt-date-picker__weekday {
+  padding-block: var(--nt-space-1);
+  color: var(--nt-text-muted);
+  font: var(--nt-text-label-xs);
+  font-weight: var(--nt-font-weight-semibold);
+  text-align: center;
+}
+
+.nt-date-picker__day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: var(--nt-target-size-compact);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--nt-radius-control);
+  background: transparent;
+  color: var(--nt-text-primary);
+  font: var(--nt-text-body-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: var(--nt-transition-colors);
+}
+
+.nt-date-picker__day:hover {
+  background: var(--nt-bg-surface-hover);
+}
+
+.nt-date-picker__day:focus-visible {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+.nt-date-picker__day--outside {
+  color: var(--nt-text-subtle);
+}
+
+/* Today is marked with a ring, not color alone. */
+.nt-date-picker__day--today {
+  border-color: var(--nt-border-interactive);
+  font-weight: var(--nt-font-weight-semibold);
+}
+
+.nt-date-picker__day[aria-selected='true'] {
+  background: var(--nt-action-primary-bg);
+  border-color: var(--nt-action-primary-border);
+  color: var(--nt-action-primary-fg);
+  font-weight: var(--nt-font-weight-semibold);
+}
+
+.nt-date-picker__day:disabled,
+.nt-date-picker__day[aria-disabled='true'] {
+  color: var(--nt-text-disabled);
+  text-decoration: line-through;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.nt-date-picker__status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Sizes */
+.nt-date-picker--sm .nt-date-picker__control {
+  height: var(--nt-control-height-sm);
+}
+
+.nt-date-picker--sm .nt-date-picker__input {
+  padding-inline: var(--nt-space-2-5);
+  font: var(--nt-text-body-xs);
+}
+
+.nt-date-picker--lg .nt-date-picker__control {
+  height: var(--nt-control-height-lg);
+}
+
+.nt-date-picker--lg .nt-date-picker__input {
+  padding-inline: var(--nt-space-4);
+  font: var(--nt-text-body-md);
+}
+
+/* States */
+.nt-date-picker--invalid .nt-date-picker__control,
+.nt-date-picker__input[aria-invalid='true'] {
+  border-color: var(--nt-danger-border);
+}
+
+.nt-date-picker--invalid .nt-date-picker__control {
+  box-shadow: 0 0 0 3px var(--nt-danger-bg);
+}
+
+.nt-date-picker--disabled .nt-date-picker__control,
+.nt-date-picker__input:disabled {
+  background: var(--nt-bg-surface-disabled);
+  border-color: var(--nt-border-disabled);
+  color: var(--nt-text-disabled);
+  cursor: not-allowed;
+}
+
+.nt-date-picker--disabled .nt-date-picker__toggle {
+  color: var(--nt-icon-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.nt-date-picker--loading .nt-date-picker__control::after,
+.nt-date-picker[data-state='loading'] .nt-date-picker__control::after {
+  content: '';
+  flex: 0 0 auto;
+  inline-size: 1em;
+  block-size: 1em;
+  margin-inline-end: var(--nt-space-2);
+  border: 2px solid var(--nt-text-muted);
+  border-block-start-color: transparent;
+  border-radius: var(--nt-radius-pill);
+  animation: nt-spinner 720ms linear infinite;
+}
+
+@media (forced-colors: active) {
+  .nt-date-picker__control:focus-within {
+    outline: var(--nt-focus-ring-width) solid Highlight;
+    outline-offset: var(--nt-focus-ring-offset);
+  }
+
+  .nt-date-picker__day[aria-selected='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-date-picker__control,
+  .nt-date-picker__toggle,
+  .nt-date-picker__nav,
+  .nt-date-picker__day {
+    transition: none !important;
+  }
+
+  .nt-date-picker--loading .nt-date-picker__control::after,
+  .nt-date-picker[data-state='loading'] .nt-date-picker__control::after {
+    animation: none !important;
+  }
+}

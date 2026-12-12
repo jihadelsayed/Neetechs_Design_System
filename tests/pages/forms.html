@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" data-nt-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form components gallery</title>
+<link rel="stylesheet" href="/src/index.css">
+<style>
+  /* Gallery layout only; every component is styled by the design system. */
+  body { margin: 0; }
+  main { max-width: 60rem; margin-inline: auto; padding: 1.5rem; }
+  .g-section { display: grid; gap: 1.25rem; margin-block-end: 2.5rem; }
+  .g-row { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); align-items: start; }
+  .g-note { color: var(--nt-text-muted); font: var(--nt-text-caption); margin: 0; }
+</style>
+</head>
+<body>
+<main id="gallery">
+  <h1>Form components</h1>
+  <p class="g-note">Demonstration fixtures only: example names, files and dates, not product data.</p>
+
+  <section class="g-section" aria-labelledby="h-field">
+    <h2 id="h-field">Field</h2>
+    <div class="g-row">
+      <div class="nt-field">
+        <label class="nt-field__label" for="f-ok">Display name</label>
+        <input class="nt-input" id="f-ok" aria-describedby="f-ok-help" value="Example name">
+        <p class="nt-field__help" id="f-ok-help">Shown on your profile.</p>
+      </div>
+      <div class="nt-field nt-field--invalid">
+        <label class="nt-field__label" for="f-bad">Email</label>
+        <input class="nt-input" id="f-bad" aria-invalid="true" aria-describedby="f-bad-error" value="not-an-email">
+        <p class="nt-field__error" id="f-bad-error">Enter a valid email address.</p>
+      </div>
+      <div class="nt-field nt-field--disabled">
+        <label class="nt-field__label" for="f-off">Plan</label>
+        <input class="nt-input" id="f-off" disabled value="Locked" aria-describedby="f-off-help">
+        <p class="nt-field__help" id="f-off-help">Managed by your administrator.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-combobox">
+    <h2 id="h-combobox">Combobox</h2>
+    <div class="g-row" id="combobox-row"></div>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-slider">
+    <h2 id="h-slider">Slider</h2>
+    <div class="g-row" id="slider-row"></div>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-dropzone">
+    <h2 id="h-dropzone">File upload</h2>
+    <div class="g-row" id="dropzone-row"></div>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-date">
+    <h2 id="h-date">Date picker</h2>
+    <div class="g-row" id="date-row"></div>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-stepper">
+    <h2 id="h-stepper">Stepper</h2>
+    <div id="stepper-row" class="g-section"></div>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-accordion">
+    <h2 id="h-accordion">Accordion</h2>
+    <div class="g-row" id="accordion-row"></div>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-split">
+    <h2 id="h-split">Split button</h2>
+    <div class="g-row" id="split-row"></div>
+  </section>
+</main>
+
+<script type="module">
+import {
+  ntCreateAccordion,
+  ntCreateCombobox,
+  ntCreateDatePicker,
+  ntCreateDropzone,
+  ntCreateMenu,
+  ntCreateSlider,
+} from '/dist/index.js';
+
+const params = new URLSearchParams(location.search);
+const dir = params.get('dir') ?? 'ltr';
+document.documentElement.dir = dir;
+if (dir === 'rtl') document.documentElement.lang = 'ar';
+
+const CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>';
+const CALENDAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+const $ = (selector, root = document) => root.querySelector(selector);
+const add = (rowId, html) => $(`#${rowId}`).insertAdjacentHTML('beforeend', html);
+
+// ---- fixtures (demonstration data) ----
+const countries = ['Argentina', 'Australia', 'Austria', 'Belgium', 'Brazil', 'Canada', 'Chile', 'Denmark', 'Egypt', 'Finland', 'Germany', 'Sweden']
+  .map((label) => ({ value: label.toLowerCase(), label }));
+countries.push({ value: 'noway', label: 'Norway (unavailable)', disabled: true });
+
+const fixture = { loadMode: 'ok', loadCalls: [], changes: [], dateChanges: [], files: [], accordion: [], menuSelected: [] };
+window.fixture = fixture;
+const controllers = [];
+window.controllers = controllers;
+
+// ---- combobox ----
+function comboboxMarkup(id, label, modifier = '', attributes = '', inputAttributes = '') {
+  return `<div class="nt-field${modifier.includes('invalid') ? ' nt-field--invalid' : ''}">
+    <label class="nt-field__label" for="${id}">${label}</label>
+    <div class="nt-combobox ${modifier}" ${attributes}>
+      <div class="nt-combobox__control">
+        <input class="nt-combobox__input" id="${id}" type="text" placeholder="Search" ${inputAttributes}>
+        <button class="nt-combobox__toggle" type="button" aria-label="Show options for ${label}" ${inputAttributes.includes('disabled') ? 'disabled' : ''}>${CHEVRON}</button>
+      </div>
+      <ul class="nt-combobox__listbox" id="${id}-list" hidden></ul>
+    </div>
+  </div>`;
+}
+add('combobox-row', comboboxMarkup('cb-sm', 'Country, small', 'nt-combobox--sm'));
+add('combobox-row', comboboxMarkup('cb-md', 'Country', 'nt-combobox--md'));
+add('combobox-row', comboboxMarkup('cb-lg', 'Country, large', 'nt-combobox--lg'));
+add('combobox-row', comboboxMarkup('cb-invalid', 'Country, invalid', 'nt-combobox--invalid', '', 'aria-invalid="true" aria-describedby="cb-invalid-error"'));
+add('combobox-row', comboboxMarkup('cb-disabled', 'Country, disabled', 'nt-combobox--disabled', '', 'disabled'));
+add('combobox-row', comboboxMarkup('cb-loading', 'Country, loading', 'nt-combobox--loading'));
+add('combobox-row', comboboxMarkup('cb-async', 'Remote search'));
+$('#cb-invalid').closest('.nt-field').insertAdjacentHTML('beforeend', '<p class="nt-field__error" id="cb-invalid-error">Choose a country.</p>');
+for (const id of ['cb-sm', 'cb-md', 'cb-lg', 'cb-invalid']) {
+  controllers.push(ntCreateCombobox({ input: $(`#${id}`), listbox: $(`#${id}-list`), toggle: $(`#${id}`).nextElementSibling, items: countries, onSelect: (item) => fixture.changes.push([id, item?.value ?? null]) }));
+}
+controllers.push(ntCreateCombobox({
+  input: $('#cb-async'),
+  listbox: $('#cb-async-list'),
+  toggle: $('#cb-async').nextElementSibling,
+  debounce: 20,
+  loadItems: async (query, signal) => {
+    fixture.loadCalls.push(query);
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(resolve, fixture.loadMode === 'slow' ? 400 : 30);
+      signal.addEventListener('abort', () => { clearTimeout(timer); reject(new DOMException('aborted', 'AbortError')); });
+    });
+    if (fixture.loadMode === 'error') throw new Error('network');
+    if (fixture.loadMode === 'empty') return [];
+    return countries.filter((item) => item.label.toLowerCase().includes(query.toLowerCase()));
+  },
+}));
+
+// ---- slider ----
+function sliderMarkup(id, label, modifier, value, attributes = '') {
+  return `<div class="nt-slider-field${attributes.includes('aria-busy') ? '' : ''}" ${attributes.includes('aria-busy') ? 'aria-busy="true"' : ''}>
+    <label class="nt-field__label" for="${id}">${label}</label>
+    <output class="nt-slider-field__value" for="${id}" id="${id}-out"></output>
+    <input class="nt-slider ${modifier}" id="${id}" type="range" min="0" max="100" step="5" value="${value}" ${attributes.replace('aria-busy', '')}>
+  </div>`;
+}
+add('slider-row', sliderMarkup('sl-sm', 'Volume, small', 'nt-slider--sm', 25));
+add('slider-row', sliderMarkup('sl-md', 'Volume', 'nt-slider--md', 40));
+add('slider-row', sliderMarkup('sl-lg', 'Volume, large', 'nt-slider--lg', 70));
+add('slider-row', sliderMarkup('sl-disabled', 'Volume, disabled', '', 50, 'disabled'));
+add('slider-row', sliderMarkup('sl-invalid', 'Volume, invalid', 'nt-slider--invalid', 90, 'aria-invalid="true"'));
+add('slider-row', sliderMarkup('sl-loading', 'Volume, saving', 'nt-slider--loading', 60, 'aria-busy'));
+for (const id of ['sl-sm', 'sl-md', 'sl-lg', 'sl-disabled', 'sl-invalid', 'sl-loading']) {
+  controllers.push(ntCreateSlider({ input: $(`#${id}`), output: $(`#${id}-out`), format: (value) => `${value}%` }));
+}
+
+// ---- dropzone ----
+function dropzoneMarkup(id, label, modifier, inputAttributes) {
+  return `<div class="nt-dropzone ${modifier}" id="${id}">
+    <input class="nt-dropzone__input" id="${id}-input" type="file" ${inputAttributes}>
+    <label class="nt-dropzone__surface" for="${id}-input">
+      <span class="nt-dropzone__title">${label}</span>
+      <span class="nt-dropzone__hint">PDF or image, up to 200 KB</span>
+    </label>
+    <ul class="nt-file-list" aria-label="Selected files for ${label}"></ul>
+  </div>`;
+}
+add('dropzone-row', dropzoneMarkup('dz-md', 'Drop files or browse', 'nt-dropzone--md', 'multiple accept=".pdf,image/*"'));
+add('dropzone-row', dropzoneMarkup('dz-single', 'Single file', 'nt-dropzone--sm', 'accept=".pdf"'));
+add('dropzone-row', dropzoneMarkup('dz-lg', 'Large zone', 'nt-dropzone--lg', 'multiple'));
+add('dropzone-row', dropzoneMarkup('dz-invalid', 'Invalid zone', 'nt-dropzone--invalid', 'multiple'));
+add('dropzone-row', dropzoneMarkup('dz-disabled', 'Disabled zone', 'nt-dropzone--disabled', 'disabled'));
+add('dropzone-row', dropzoneMarkup('dz-loading', 'Uploading', 'nt-dropzone--loading', 'multiple'));
+for (const id of ['dz-md', 'dz-single']) {
+  controllers.push(ntCreateDropzone({ root: $(`#${id}`), input: $(`#${id}-input`), list: $(`#${id} .nt-file-list`), maxSize: 200 * 1024, maxFiles: id === 'dz-md' ? 3 : undefined, onChange: (files) => { fixture.files = files.map((file) => file.name); } }));
+}
+
+// ---- date picker ----
+function dateMarkup(id, label, modifier, inputAttributes = '') {
+  return `<div class="nt-field${modifier.includes('invalid') ? ' nt-field--invalid' : ''}">
+    <label class="nt-field__label" for="${id}">${label}</label>
+    <div class="nt-date-picker ${modifier}">
+      <div class="nt-date-picker__control">
+        <input class="nt-date-picker__input" id="${id}" type="text" inputmode="numeric" placeholder="yyyy-mm-dd" ${inputAttributes}>
+        <button class="nt-date-picker__toggle" type="button" aria-label="Choose date for ${label}" ${inputAttributes.includes('disabled') ? 'disabled' : ''}>${CALENDAR}</button>
+      </div>
+      <div class="nt-date-picker__popup" id="${id}-popup" hidden></div>
+    </div>
+  </div>`;
+}
+add('date-row', dateMarkup('dp-md', 'Start date', 'nt-date-picker--md'));
+add('date-row', dateMarkup('dp-sm', 'Start date, small', 'nt-date-picker--sm'));
+add('date-row', dateMarkup('dp-lg', 'Start date, large', 'nt-date-picker--lg'));
+add('date-row', dateMarkup('dp-invalid', 'Start date, invalid', 'nt-date-picker--invalid', 'aria-invalid="true"'));
+add('date-row', dateMarkup('dp-disabled', 'Start date, disabled', 'nt-date-picker--disabled', 'disabled'));
+add('date-row', dateMarkup('dp-loading', 'Start date, loading', 'nt-date-picker--loading'));
+for (const id of ['dp-md', 'dp-sm', 'dp-lg', 'dp-invalid', 'dp-disabled', 'dp-loading']) {
+  const ranged = id === 'dp-md';
+  controllers.push(ntCreateDatePicker({
+    input: $(`#${id}`),
+    toggle: $(`#${id}`).nextElementSibling,
+    popup: $(`#${id}-popup`),
+    weekStart: 1,
+    ...(ranged ? { value: '2026-03-15', min: '2026-03-05', max: '2026-03-25' } : {}),
+    onChange: (date) => fixture.dateChanges.push([id, date ? `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}` : null]),
+  }));
+}
+
+// ---- stepper ----
+const step = (cls, label, marker, extra = '', current = false, description = '') =>
+  `<li class="nt-stepper__step ${cls}"${current ? ' aria-current="step"' : ''}${cls.includes('disabled') ? ' aria-disabled="true"' : ''}>
+    <span class="nt-stepper__marker" aria-hidden="true">${marker}</span>
+    <span class="nt-stepper__body"><span class="nt-stepper__label">${label}${extra}</span>${description ? `<span class="nt-stepper__description">${description}</span>` : ''}</span>
+  </li>`;
+const stepsHtml = (size = '', vertical = false) => `<ol class="nt-stepper ${size} ${vertical ? 'nt-stepper--vertical' : ''}" aria-label="Setup progress ${size} ${vertical ? 'vertical' : ''}">
+  ${step('nt-stepper__step--completed', 'Account', '✓', '<span class="nt-sr-only"> (completed)</span>', false, vertical ? 'Email confirmed' : '')}
+  ${step('', 'Profile', '2', '', true, vertical ? 'In progress' : '')}
+  ${step('nt-stepper__step--error', 'Billing', '!', '<span class="nt-sr-only"> (needs attention)</span>', false, vertical ? 'Card declined' : '')}
+  ${step('nt-stepper__step--disabled', 'Review', '4', '', false, vertical ? 'Not available yet' : '')}
+</ol>`;
+$('#stepper-row').insertAdjacentHTML('beforeend', [
+  stepsHtml('nt-stepper--md'),
+  stepsHtml('nt-stepper--sm'),
+  stepsHtml('nt-stepper--lg'),
+  stepsHtml('nt-stepper--md', true),
+  `<ol class="nt-stepper" aria-label="Saving"><li class="nt-stepper__step nt-stepper__step--completed"><span class="nt-stepper__marker" aria-hidden="true">✓</span><span class="nt-stepper__label">Details<span class="nt-sr-only"> (completed)</span></span></li><li class="nt-stepper__step nt-stepper__step--loading" aria-current="step"><span class="nt-stepper__marker" aria-hidden="true">2</span><span class="nt-stepper__label">Validating</span></li></ol>`,
+  `<ol class="nt-step-indicator" aria-label="Legacy step indicator"><li class="nt-step-indicator__step nt-step-indicator__step--completed"><span class="nt-step-indicator__marker" aria-hidden="true">✓</span><span class="nt-step-indicator__label">Choose<span class="nt-sr-only"> (completed)</span></span></li><li class="nt-step-indicator__step" aria-current="step"><span class="nt-step-indicator__marker" aria-hidden="true">2</span><span class="nt-step-indicator__label">Confirm</span></li></ol>`,
+].join(''));
+
+// ---- accordion ----
+const details = (id, title, body, extra = '') => `<details class="nt-disclosure" id="${id}" ${extra}><summary class="nt-disclosure__summary"><span class="nt-disclosure__title">${title}</span>${CHEVRON.replace('<svg ', '<svg class="nt-disclosure__chevron" ')}</summary><div class="nt-disclosure__content"><p>${body}</p></div></details>`;
+add('accordion-row', `<div class="nt-accordion" id="acc-single" role="group" aria-label="Single-open accordion">
+  ${details('as-1', 'Shipping', 'Ships in two days.', 'open')}
+  ${details('as-2', 'Returns', 'Free within thirty days.')}
+  ${details('as-3', 'Warranty', 'Not available.', 'aria-disabled="true"')}
+  ${details('as-4', 'Care', 'Wipe clean.')}
+</div>`);
+add('accordion-row', `<div class="nt-accordion nt-accordion--sm" id="acc-multi" role="group" aria-label="Independent accordion">
+  ${details('am-1', 'First', 'Alpha.', 'open')}
+  ${details('am-2', 'Second', 'Beta.', 'open')}
+  ${details('am-3', 'Third loading', 'Gamma.', 'aria-busy="true"')}
+</div>`);
+controllers.push(ntCreateAccordion({ root: $('#acc-single'), mode: 'single', onChange: (item, open) => fixture.accordion.push([item.id, open]) }));
+controllers.push(ntCreateAccordion({ root: $('#acc-multi'), mode: 'multiple' }));
+
+// ---- split button ----
+const splitMenu = (id, modifier, label) => `<div class="nt-split-button ${modifier}" id="${id}">
+  <button class="nt-split-button__main" type="button">${label}</button>
+  <button class="nt-split-button__toggle" type="button" id="${id}-toggle" aria-label="More ${label} options" aria-haspopup="menu" aria-expanded="false">${CHEVRON.replace('<svg ', '<svg class="nt-split-button__chevron" ')}</button>
+  <div class="nt-split-button__menu" role="menu" id="${id}-menu" aria-label="${label} options" hidden>
+    <button class="nt-split-button__item" role="menuitem" type="button">Save as draft</button>
+    <button class="nt-split-button__item" role="menuitem" type="button">Save and close</button>
+    <button class="nt-split-button__item nt-split-button__item--danger" role="menuitem" type="button">Discard</button>
+  </div>
+</div>`;
+add('split-row', splitMenu('sp-default', '', 'Save'));
+add('split-row', splitMenu('sp-primary', 'nt-split-button--primary', 'Publish'));
+add('split-row', splitMenu('sp-sm', 'nt-split-button--sm', 'Small'));
+add('split-row', splitMenu('sp-lg', 'nt-split-button--lg nt-split-button--soft', 'Large'));
+for (const id of ['sp-default', 'sp-primary', 'sp-sm', 'sp-lg']) {
+  controllers.push(ntCreateMenu({ trigger: $(`#${id}-toggle`), content: $(`#${id}-menu`), align: 'end', onSelect: (item) => fixture.menuSelected.push(item.textContent) }));
+}
+
+document.documentElement.setAttribute('data-fixture-ready', 'true');
+</script>
+</body>
+</html>

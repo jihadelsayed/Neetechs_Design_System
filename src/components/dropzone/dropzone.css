@@ -1,0 +1,236 @@
+/*
+ * File upload / dropzone. A native <input type="file"> stays in the DOM (it
+ * is the control screen readers, keyboards and forms use); the zone is its
+ * label, so clicking or pressing Enter/Space opens the picker. Dragging
+ * files over the zone is an enhancement. Behavior: ntCreateDropzone.
+ *
+ * Markup: <div class="nt-dropzone" data-nt-dropzone>
+ *           <input class="nt-dropzone__input" id="f" type="file" multiple>
+ *           <label class="nt-dropzone__surface" for="f">
+ *             <span class="nt-dropzone__title">Drop files here or browse</span>
+ *             <span class="nt-dropzone__hint">PDF or image, up to 5 MB</span>
+ *           </label>
+ *           <ul class="nt-file-list" aria-label="Selected files"></ul>
+ *         </div>
+ * Sizes: --sm --md --lg. States: [data-state="dragover"], --invalid,
+ * --disabled, --loading.
+ */
+.nt-dropzone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nt-space-3);
+  min-width: 0;
+  color: var(--nt-text-primary);
+}
+
+/* The input is visually hidden, not display:none, so it stays focusable. */
+.nt-dropzone__input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nt-dropzone__surface {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nt-space-1);
+  min-height: calc(var(--nt-control-height-lg) * 2);
+  padding: var(--nt-space-5) var(--nt-space-4);
+  border: 2px dashed var(--nt-border-default);
+  border-radius: var(--nt-radius-control);
+  background: var(--nt-bg-surface-sunken);
+  color: var(--nt-text-secondary);
+  font: var(--nt-text-body-sm);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--nt-transition-colors);
+}
+
+.nt-dropzone__surface:hover {
+  border-color: var(--nt-border-interactive);
+  background: var(--nt-bg-surface-hover);
+}
+
+/* The hidden input takes focus, so the surface shows the ring. */
+.nt-dropzone__input:focus-visible + .nt-dropzone__surface {
+  border-color: var(--nt-control-border-focus);
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+.nt-dropzone[data-state='dragover'] .nt-dropzone__surface {
+  border-style: solid;
+  border-color: var(--nt-border-interactive);
+  background: var(--nt-accent-subtle);
+  color: var(--nt-text-primary);
+}
+
+.nt-dropzone__title {
+  color: var(--nt-text-primary);
+  font: var(--nt-text-label-lg);
+}
+
+.nt-dropzone__hint {
+  color: var(--nt-text-secondary);
+  font: var(--nt-text-caption);
+}
+
+.nt-dropzone__icon {
+  width: var(--nt-icon-size-lg);
+  height: var(--nt-icon-size-lg);
+  color: var(--nt-icon-secondary);
+}
+
+/* Sizes */
+.nt-dropzone--sm .nt-dropzone__surface {
+  min-height: var(--nt-control-height-lg);
+  padding: var(--nt-space-3);
+}
+
+.nt-dropzone--lg .nt-dropzone__surface {
+  min-height: calc(var(--nt-control-height-lg) * 3);
+  padding: var(--nt-space-8) var(--nt-space-6);
+}
+
+/* States */
+.nt-dropzone--invalid .nt-dropzone__surface {
+  border-color: var(--nt-danger-border);
+  background: var(--nt-danger-bg);
+}
+
+.nt-dropzone--disabled .nt-dropzone__surface,
+.nt-dropzone__input:disabled + .nt-dropzone__surface {
+  border-color: var(--nt-border-disabled);
+  background: var(--nt-bg-surface-disabled);
+  color: var(--nt-text-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.nt-dropzone--loading .nt-dropzone__surface,
+.nt-dropzone[data-state='loading'] .nt-dropzone__surface {
+  cursor: progress;
+  pointer-events: none;
+}
+
+.nt-dropzone--loading .nt-dropzone__surface::after,
+.nt-dropzone[data-state='loading'] .nt-dropzone__surface::after {
+  content: '';
+  inline-size: 1em;
+  block-size: 1em;
+  border: 2px solid var(--nt-text-muted);
+  border-block-start-color: transparent;
+  border-radius: var(--nt-radius-pill);
+  animation: nt-spinner 720ms linear infinite;
+}
+
+/* Selected files */
+.nt-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nt-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nt-file-list:empty {
+  display: none;
+}
+
+.nt-file-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--nt-space-3);
+  min-width: 0;
+  padding: var(--nt-space-2) var(--nt-space-3);
+  border: 1px solid var(--nt-border-subtle);
+  border-radius: var(--nt-radius-control);
+  background: var(--nt-bg-surface);
+  font: var(--nt-text-body-sm);
+}
+
+.nt-file-list__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nt-file-list__size {
+  flex: 0 0 auto;
+  color: var(--nt-text-muted);
+  font: var(--nt-text-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.nt-file-list__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: var(--nt-target-size-primary);
+  min-height: var(--nt-target-size-primary);
+  margin-block: calc(var(--nt-space-2) * -1);
+  padding: 0 var(--nt-space-2);
+  border: 0;
+  border-radius: var(--nt-radius-control);
+  background: transparent;
+  color: var(--nt-text-secondary);
+  font: var(--nt-text-label-sm);
+  cursor: pointer;
+  transition: var(--nt-transition-colors);
+}
+
+.nt-file-list__remove:hover {
+  background: var(--nt-bg-surface-hover);
+  color: var(--nt-danger-text);
+}
+
+.nt-file-list__remove:focus-visible {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+.nt-file-list__item--invalid {
+  border-color: var(--nt-danger-border);
+  background: var(--nt-danger-bg);
+}
+
+.nt-file-list__error {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--nt-danger-text);
+  font: var(--nt-text-caption);
+}
+
+@media (forced-colors: active) {
+  .nt-dropzone__input:focus-visible + .nt-dropzone__surface {
+    outline-color: Highlight;
+  }
+
+  .nt-dropzone[data-state='dragover'] .nt-dropzone__surface {
+    border-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-dropzone__surface,
+  .nt-file-list__remove {
+    transition: none !important;
+  }
+
+  .nt-dropzone--loading .nt-dropzone__surface::after,
+  .nt-dropzone[data-state='loading'] .nt-dropzone__surface::after {
+    animation: none !important;
+  }
+}

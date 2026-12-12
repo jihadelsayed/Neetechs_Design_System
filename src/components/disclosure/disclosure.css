@@ -145,6 +145,76 @@
   font: var(--nt-text-body-sm);
 }
 
+/*
+ * Accordion: a group of disclosures. Behavior: ntCreateAccordion adds
+ * exclusive (single-open) mode and Arrow/Home/End movement between
+ * summaries; without it the group is a plain stack of independent
+ * disclosures.
+ *
+ * Markup: <div class="nt-accordion" data-nt-accordion>
+ *           <details class="nt-disclosure">…</details>
+ *           <details class="nt-disclosure">…</details>
+ *         </div>
+ * Sizes: --sm --md --lg. States: --disabled, --loading (per panel).
+ */
+.nt-accordion {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--nt-border-subtle);
+  border-radius: var(--nt-radius-card);
+  background: var(--nt-bg-surface);
+  overflow: clip;
+}
+
+.nt-accordion > .nt-disclosure + .nt-disclosure {
+  border-block-start: 1px solid var(--nt-border-subtle);
+}
+
+.nt-accordion > .nt-disclosure > .nt-disclosure__summary {
+  padding-inline: var(--nt-space-4);
+  border-radius: 0;
+}
+
+.nt-accordion > .nt-disclosure > .nt-disclosure__content {
+  padding-inline: var(--nt-space-4);
+}
+
+.nt-accordion > .nt-disclosure > .nt-disclosure__summary:focus-visible {
+  outline-offset: calc(var(--nt-focus-ring-offset) * -1);
+}
+
+.nt-accordion--sm > .nt-disclosure > .nt-disclosure__summary {
+  min-height: var(--nt-control-height-sm);
+  font: var(--nt-text-label-md);
+}
+
+.nt-accordion--lg > .nt-disclosure > .nt-disclosure__summary {
+  min-height: var(--nt-control-height-lg);
+  font: var(--nt-text-title-sm);
+}
+
+.nt-accordion > .nt-disclosure[aria-disabled='true'],
+.nt-accordion > .nt-disclosure--disabled {
+  color: var(--nt-text-disabled);
+}
+
+.nt-accordion > .nt-disclosure[aria-disabled='true'] > .nt-disclosure__summary,
+.nt-accordion > .nt-disclosure--disabled > .nt-disclosure__summary {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Loading panel: its content is being fetched. */
+.nt-accordion > .nt-disclosure[aria-busy='true'] > .nt-disclosure__content {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.nt-accordion--invalid {
+  border-color: var(--nt-danger-border);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nt-disclosure::details-content,
   .nt-disclosure__summary,

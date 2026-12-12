@@ -1,0 +1,86 @@
+/*
+ * Field: label, control, help and error text for any form control.
+ * Extracted from input.css; `components/input.css` still includes it, so
+ * existing imports keep working.
+ *
+ * Markup: <div class="nt-field">
+ *           <label class="nt-field__label" for="x">Name</label>
+ *           <input class="nt-input" id="x">
+ *           <p class="nt-field__help" id="x-help">Help text</p>
+ *           <p class="nt-field__error" id="x-error">Error text</p>
+ *         </div>
+ * Wire the ids with ntConnectField so aria-describedby / aria-invalid stay
+ * in sync. States: .nt-field--invalid, .nt-field--disabled, or the native
+ * attributes on the control.
+ */
+.nt-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nt-density-form-gap);
+  min-width: 0;
+}
+
+.nt-field--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nt-space-2) var(--nt-space-3);
+}
+
+.nt-field__label {
+  color: var(--nt-text-secondary);
+  font: var(--nt-text-label-md);
+  letter-spacing: var(--nt-letter-spacing-label);
+}
+
+.nt-field__label-required {
+  color: var(--nt-danger);
+}
+
+.nt-field__help {
+  margin: 0;
+  color: var(--nt-text-muted);
+  font: var(--nt-text-caption);
+}
+
+.nt-field__error {
+  margin: 0;
+  color: var(--nt-danger-text);
+  font: var(--nt-text-caption);
+}
+
+/* Errors are hidden until the field is invalid, so an untouched field never
+ * announces a problem. Fields that render the error text unconditionally
+ * (server output) keep working: only `hidden` is honored. */
+.nt-field__error[hidden] {
+  display: none;
+}
+
+.nt-field--invalid .nt-field__label {
+  color: var(--nt-danger-text);
+}
+
+/* Help text stays readable on a disabled field: it explains why the control is off. */
+.nt-field--disabled .nt-field__label {
+  color: var(--nt-text-disabled);
+}
+
+.nt-field--disabled {
+  cursor: not-allowed;
+}
+
+.nt-field:has(:focus-visible) > .nt-field__label {
+  color: var(--nt-text-primary);
+}
+
+.nt-field__label:focus-visible {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-field,
+  .nt-field__label {
+    transition: none !important;
+  }
+}

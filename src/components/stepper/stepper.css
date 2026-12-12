@@ -1,0 +1,247 @@
+/*
+ * Stepper: standalone progress through ordered steps. Markup contract: an
+ * <ol> of <li class="nt-stepper__step">; the current step carries
+ * aria-current="step"; completed and error state is also in the step text
+ * (the marker glyph is aria-hidden). Validation, navigation and drafts
+ * belong to the application. .nt-step-indicator is the same component under
+ * its original name (the workflow pattern still uses it).
+ *
+ * Sizes: --sm --md --lg. Orientation: --vertical. States: --completed,
+ * [aria-current="step"], --error, --disabled, --loading.
+ */
+.nt-stepper,
+.nt-step-indicator {
+  display: flex;
+  gap: var(--nt-space-2);
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  list-style: none;
+}
+
+.nt-stepper__step,
+.nt-step-indicator__step {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: var(--nt-space-2);
+  min-width: 0;
+  padding-block: var(--nt-space-2);
+  border-block-start: 2px solid var(--nt-border-subtle);
+  color: var(--nt-text-muted);
+  font: var(--nt-text-label-sm);
+  letter-spacing: var(--nt-letter-spacing-label);
+}
+
+.nt-stepper__step--completed,
+.nt-step-indicator__step--completed {
+  border-block-start-color: var(--nt-selection-indicator);
+  color: var(--nt-text-secondary);
+}
+
+.nt-stepper__step--current,
+.nt-stepper__step[aria-current='step'],
+.nt-step-indicator__step--current,
+.nt-step-indicator__step[aria-current='step'] {
+  border-block-start-color: var(--nt-accent);
+  color: var(--nt-text-primary);
+  font-weight: var(--nt-font-weight-semibold);
+}
+
+.nt-stepper__marker,
+.nt-step-indicator__marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--nt-space-6);
+  height: var(--nt-space-6);
+  flex: 0 0 auto;
+  border: 1px solid var(--nt-border-default);
+  border-radius: var(--nt-radius-pill);
+  font-variant-numeric: tabular-nums;
+}
+
+.nt-stepper__step--completed .nt-stepper__marker,
+.nt-step-indicator__step--completed .nt-step-indicator__marker {
+  border-color: var(--nt-selection-border);
+  background: var(--nt-selection-bg);
+  color: var(--nt-selection-fg);
+}
+
+.nt-stepper__step--current .nt-stepper__marker,
+.nt-stepper__step[aria-current='step'] .nt-stepper__marker,
+.nt-step-indicator__step--current .nt-step-indicator__marker,
+.nt-step-indicator__step[aria-current='step'] .nt-step-indicator__marker {
+  border-color: var(--nt-border-interactive);
+  background: var(--nt-accent-subtle);
+  color: var(--nt-accent);
+}
+
+.nt-stepper__label,
+.nt-step-indicator__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nt-stepper__optional,
+.nt-step-indicator__optional {
+  color: var(--nt-text-subtle);
+  font: var(--nt-text-caption);
+}
+
+/* Description under a label (vertical steppers and wide layouts). */
+.nt-stepper__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nt-stepper__description {
+  color: var(--nt-text-muted);
+  font: var(--nt-text-caption);
+  font-weight: var(--nt-font-weight-regular);
+}
+
+/* Interactive steps: wrap marker and label in a link or button. The step
+ * keeps the semantic list item; only the wrapper is focusable. */
+.nt-stepper__link {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  min-width: 0;
+  min-height: var(--nt-target-size-compact);
+  padding: 0;
+  border: 0;
+  border-radius: var(--nt-radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--nt-transition-colors);
+}
+
+.nt-stepper__link:hover {
+  color: var(--nt-text-primary);
+}
+
+.nt-stepper__link:focus-visible {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+/* Error: the marker carries the danger color and the step needs an error
+ * word or icon in its own text (the color is never the only signal). */
+.nt-stepper__step--error {
+  border-block-start-color: var(--nt-danger-border);
+  color: var(--nt-danger-text);
+}
+
+.nt-stepper__step--error .nt-stepper__marker {
+  border-color: var(--nt-danger-border);
+  background: var(--nt-danger-bg);
+  color: var(--nt-danger-text);
+}
+
+.nt-stepper__step--disabled,
+.nt-stepper__step[aria-disabled='true'] {
+  border-block-start-color: var(--nt-border-disabled);
+  color: var(--nt-text-disabled);
+  cursor: not-allowed;
+}
+
+.nt-stepper__step--disabled .nt-stepper__link,
+.nt-stepper__step[aria-disabled='true'] .nt-stepper__link {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Loading: the current step is being validated or saved; its marker spins. */
+.nt-stepper__step--loading .nt-stepper__marker {
+  border-color: var(--nt-border-interactive);
+  border-block-start-color: transparent;
+  animation: nt-spinner 720ms linear infinite;
+}
+
+/* Sizes */
+.nt-stepper--sm .nt-stepper__marker {
+  width: var(--nt-space-5);
+  height: var(--nt-space-5);
+  font: var(--nt-text-label-xs);
+}
+
+.nt-stepper--md .nt-stepper__marker {
+  width: var(--nt-space-6);
+  height: var(--nt-space-6);
+}
+
+.nt-stepper--lg .nt-stepper__step {
+  font: var(--nt-text-label-md);
+}
+
+.nt-stepper--lg .nt-stepper__marker {
+  width: var(--nt-space-8);
+  height: var(--nt-space-8);
+}
+
+/* Vertical orientation: the rule moves to the inline start edge. */
+.nt-stepper--vertical {
+  flex-direction: column;
+  gap: 0;
+}
+
+.nt-stepper--vertical .nt-stepper__step {
+  flex: 0 0 auto;
+  align-items: flex-start;
+  padding-block: var(--nt-space-3);
+  padding-inline-start: var(--nt-space-3);
+  border-block-start: 0;
+  border-inline-start: 2px solid var(--nt-border-subtle);
+}
+
+.nt-stepper--vertical .nt-stepper__step--completed {
+  border-inline-start-color: var(--nt-selection-indicator);
+}
+
+.nt-stepper--vertical .nt-stepper__step--current,
+.nt-stepper--vertical .nt-stepper__step[aria-current='step'] {
+  border-inline-start-color: var(--nt-accent);
+}
+
+.nt-stepper--vertical .nt-stepper__step--error {
+  border-inline-start-color: var(--nt-danger-border);
+}
+
+.nt-stepper--vertical .nt-stepper__step--disabled,
+.nt-stepper--vertical .nt-stepper__step[aria-disabled='true'] {
+  border-inline-start-color: var(--nt-border-disabled);
+}
+
+.nt-stepper--vertical .nt-stepper__label {
+  overflow: visible;
+  white-space: normal;
+}
+
+@media (forced-colors: active) {
+  .nt-stepper__step[aria-current='step'] {
+    border-color: Highlight;
+  }
+
+  .nt-stepper--vertical .nt-stepper__step[aria-current='step'] {
+    border-inline-start-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-stepper__link {
+    transition: none !important;
+  }
+
+  .nt-stepper__step--loading .nt-stepper__marker {
+    animation: none !important;
+  }
+}

@@ -1,5 +1,18 @@
 # Migration guide
 
+## Form components (Phase 9)
+
+- `.nt-field` now lives in `components/field.css`; `components/input.css` still
+  includes it, so nothing changes for existing imports.
+- `.nt-step-indicator` rules moved into `components/stepper.css` with unchanged
+  styles. Both class families work; prefer `.nt-stepper` in new code.
+- `ntCreateCalendarGrid` arrow keys now move across the whole grid and skip
+  disabled dates. In a grid with no disabled dates, the only difference is
+  that ArrowDown on the last, partial row no longer jumps to the final date.
+- The split button's menu is positioned from the button and respects `hidden`.
+  Markup that worked around the old behavior (a positioned wrapper, a manual
+  `display: none`) keeps working.
+
 ## Composed application shell (Phase 8)
 
 The composed shell is opt-in and uses the new `nt-app-shell--composed`

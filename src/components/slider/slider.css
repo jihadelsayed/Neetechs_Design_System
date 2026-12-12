@@ -1,0 +1,222 @@
+/*
+ * Slider: a styled native <input type="range">. Native semantics give
+ * keyboard support (arrows, Page keys, Home/End) and the slider role.
+ * Behavior (optional): ntCreateSlider keeps --nt-slider-fill and the visible
+ * value in sync; without it the track still works, minus the filled part.
+ *
+ * Markup: <div class="nt-slider-field">
+ *           <label for="v">Volume</label>
+ *           <output class="nt-slider-field__value" for="v">40</output>
+ *           <input class="nt-slider" id="v" type="range" min="0" max="100" value="40">
+ *         </div>
+ * Sizes: --sm --md --lg. States: :disabled, --invalid, --loading.
+ */
+.nt-slider-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--nt-space-1) var(--nt-space-3);
+  min-width: 0;
+  color: var(--nt-text-primary);
+}
+
+.nt-slider-field > .nt-slider {
+  grid-column: 1 / -1;
+}
+
+.nt-slider-field__value {
+  color: var(--nt-text-secondary);
+  font: var(--nt-text-label-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.nt-slider {
+  --nt-slider-fill: 0%;
+  --nt-slider-track-height: var(--nt-space-1-5);
+  --nt-slider-thumb-size: var(--nt-space-5);
+  --nt-slider-fill-direction: to right;
+  --nt-slider-active: var(--nt-accent);
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: max(var(--nt-slider-thumb-size), var(--nt-target-size-compact));
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--nt-accent);
+  cursor: pointer;
+  appearance: none;
+  outline: var(--nt-focus-ring-width) solid transparent;
+}
+
+.nt-slider:dir(rtl) {
+  --nt-slider-fill-direction: to left;
+}
+
+/* Track */
+.nt-slider::-webkit-slider-runnable-track {
+  height: var(--nt-slider-track-height);
+  border-radius: var(--nt-radius-pill);
+  background: linear-gradient(
+    var(--nt-slider-fill-direction),
+    var(--nt-slider-active) var(--nt-slider-fill),
+    var(--nt-border-default) var(--nt-slider-fill)
+  );
+}
+
+.nt-slider::-moz-range-track {
+  height: var(--nt-slider-track-height);
+  border-radius: var(--nt-radius-pill);
+  background: var(--nt-border-default);
+}
+
+.nt-slider::-moz-range-progress {
+  height: var(--nt-slider-track-height);
+  border-radius: var(--nt-radius-pill);
+  background: var(--nt-slider-active);
+}
+
+/* Thumb */
+.nt-slider::-webkit-slider-thumb {
+  width: var(--nt-slider-thumb-size);
+  height: var(--nt-slider-thumb-size);
+  margin-block-start: calc((var(--nt-slider-track-height) - var(--nt-slider-thumb-size)) / 2);
+  border: 2px solid var(--nt-slider-active);
+  border-radius: var(--nt-radius-pill);
+  background: var(--nt-bg-surface);
+  box-shadow: var(--nt-elevation-control);
+  appearance: none;
+  transition: var(--nt-transition-colors);
+}
+
+.nt-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--nt-slider-thumb-size);
+  height: var(--nt-slider-thumb-size);
+  border: 2px solid var(--nt-slider-active);
+  border-radius: var(--nt-radius-pill);
+  background: var(--nt-bg-surface);
+  box-shadow: var(--nt-elevation-control);
+  transition: var(--nt-transition-colors);
+}
+
+.nt-slider:hover::-webkit-slider-thumb {
+  background: var(--nt-accent-subtle);
+}
+
+.nt-slider:hover::-moz-range-thumb {
+  background: var(--nt-accent-subtle);
+}
+
+.nt-slider:active::-webkit-slider-thumb {
+  background: var(--nt-accent-muted);
+}
+
+.nt-slider:active::-moz-range-thumb {
+  background: var(--nt-accent-muted);
+}
+
+.nt-slider:focus-visible::-webkit-slider-thumb {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+.nt-slider:focus-visible::-moz-range-thumb {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+/* Sizes */
+.nt-slider--sm {
+  --nt-slider-track-height: var(--nt-space-1);
+  --nt-slider-thumb-size: var(--nt-space-4);
+}
+
+.nt-slider--md {
+  --nt-slider-track-height: var(--nt-space-1-5);
+  --nt-slider-thumb-size: var(--nt-space-5);
+}
+
+.nt-slider--lg {
+  --nt-slider-track-height: var(--nt-space-2);
+  --nt-slider-thumb-size: var(--nt-space-6);
+}
+
+/* States */
+.nt-slider:disabled,
+.nt-slider[aria-disabled='true'] {
+  color: var(--nt-text-disabled);
+  cursor: not-allowed;
+}
+
+.nt-slider:disabled::-webkit-slider-runnable-track {
+  background: var(--nt-bg-surface-disabled);
+}
+
+.nt-slider:disabled::-moz-range-track,
+.nt-slider:disabled::-moz-range-progress {
+  background: var(--nt-bg-surface-disabled);
+}
+
+.nt-slider:disabled::-webkit-slider-thumb {
+  border-color: var(--nt-border-disabled);
+  box-shadow: none;
+}
+
+.nt-slider:disabled::-moz-range-thumb {
+  border-color: var(--nt-border-disabled);
+  box-shadow: none;
+}
+
+.nt-slider[aria-invalid='true'],
+.nt-slider--invalid {
+  --nt-slider-active: var(--nt-danger-border);
+  color: var(--nt-danger);
+}
+
+/* Loading: the value is being applied; changes are paused and the track
+ * pulses. Pair with aria-busy on the field. */
+.nt-slider--loading {
+  cursor: progress;
+  pointer-events: none;
+  animation: nt-slider-pulse 1.2s var(--nt-ease-standard) infinite alternate;
+}
+
+@keyframes nt-slider-pulse {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.55;
+  }
+}
+
+@media (forced-colors: active) {
+  .nt-slider::-webkit-slider-runnable-track {
+    background: linear-gradient(var(--nt-slider-fill-direction), Highlight var(--nt-slider-fill), CanvasText var(--nt-slider-fill));
+    forced-color-adjust: none;
+  }
+
+  .nt-slider::-webkit-slider-thumb {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  .nt-slider::-moz-range-thumb {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-slider::-webkit-slider-thumb,
+  .nt-slider::-moz-range-thumb {
+    transition: none !important;
+  }
+
+  .nt-slider--loading {
+    animation: none !important;
+  }
+}

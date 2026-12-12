@@ -10,6 +10,23 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Form components
+
+- Added the combobox (`ntCreateCombobox`), slider (`ntCreateSlider`), file
+  upload (`ntCreateDropzone`), date picker (`ntCreateDatePicker`),
+  standalone stepper and accordion (`ntCreateAccordion`). Each has sizes,
+  disabled, invalid and loading states, focus rings, reduced motion and RTL.
+  See [form-components.md](docs/form-components.md).
+- `.nt-field` moved to `components/field.css`; `components/input.css` still
+  includes it.
+- `.nt-step-indicator` is now `.nt-stepper` under its original name, with
+  identical styles.
+- `ntCreateCalendarGrid` keeps rows aligned when dates are disabled and gained an
+  `autoFocus` option.
+- Fixed the split button: its menu now anchors to the button and honors
+  `hidden`, its main half rounds the correct corners in RTL, and the primary
+  variant's divider is visible.
+
 ### Composed application shell
 
 - Added `ntRenderAppShell`, `ntMountAppShell`, `ntCreateShellConfig` and

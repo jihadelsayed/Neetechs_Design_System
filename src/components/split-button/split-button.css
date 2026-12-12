@@ -1,4 +1,5 @@
 ﻿.nt-split-button {
+  position: relative;
   display: inline-flex;
   align-items: stretch;
   width: fit-content;
@@ -33,7 +34,9 @@
 .nt-split-button__main {
   min-width: 0;
   padding: 0 var(--nt-space-4);
-  border-radius: var(--nt-radius-button) 0 0 var(--nt-radius-button);
+  border-radius: 0;
+  border-start-start-radius: var(--nt-radius-button);
+  border-end-start-radius: var(--nt-radius-button);
 }
 
 .nt-split-button__toggle {
@@ -116,8 +119,10 @@
   background: var(--nt-action-primary-hover);
 }
 
-.nt-split-button--primary .nt-split-button__toggle {
-  border-left-color: var(--nt-selection-border);
+/* A visible divider between the two halves; the toggle has no start border of
+ * its own, so the main button's end border carries it. */
+.nt-split-button--primary .nt-split-button__main {
+  border-inline-end-color: var(--nt-selection-border);
 }
 
 .nt-split-button--danger .nt-split-button__main,
@@ -197,6 +202,11 @@
   color: var(--nt-text-primary);
   box-shadow: var(--nt-elevation-popover);
   transform-origin: top right;
+}
+
+/* The menu is display:flex, which would override the [hidden] attribute the menu behavior sets. */
+.nt-split-button__menu[hidden] {
+  display: none;
 }
 
 .nt-split-button__menu[data-state='open'] {
