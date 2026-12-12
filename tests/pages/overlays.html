@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-nt-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overlay components gallery</title>
+<link rel="stylesheet" href="/src/index.css">
+<style>
+  /* Gallery layout only; every component is styled by the design system. */
+  body { margin: 0; }
+  main { max-width: 60rem; margin-inline: auto; padding: 1.5rem; min-height: 150vh; }
+  .g-section { display: grid; gap: 1rem; margin-block-end: 2.5rem; grid-template-columns: minmax(0, 1fr); }
+  .g-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: start; }
+  .g-note { color: var(--nt-text-muted); font: var(--nt-text-caption); margin: 0; }
+</style>
+</head>
+<body>
+<main id="gallery">
+  <h1>Overlays</h1>
+  <p class="g-note">Demonstration fixtures only: example commands and notifications, not product data.</p>
+
+  <section class="g-section" aria-labelledby="h-stack">
+    <h2 id="h-stack">Stacked overlays</h2>
+    <div class="g-row">
+      <button class="nt-button nt-button--primary" id="open-drawer" type="button">Open drawer</button>
+      <button class="nt-button nt-button--secondary" id="after-stack" type="button">Page action</button>
+    </div>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-menu">
+    <h2 id="h-menu">Menu with submenus</h2>
+    <div class="g-row">
+      <div class="nt-dropdown">
+        <button class="nt-button nt-button--secondary" id="menu-trigger" type="button">Actions</button>
+        <div class="nt-dropdown__content nt-menu" id="menu" hidden>
+          <button class="nt-menu__item" type="button" id="m-open">Open</button>
+          <div class="nt-menu__submenu-host" role="none">
+            <button class="nt-menu__item" type="button" id="m-share"><span>Share</span><span class="nt-menu__submenu-indicator" aria-hidden="true"></span></button>
+            <div class="nt-menu nt-menu__submenu" id="submenu" aria-labelledby="m-share" hidden>
+              <button class="nt-menu__item" type="button" id="s-email">Email</button>
+              <div class="nt-menu__submenu-host" role="none">
+                <button class="nt-menu__item" type="button" id="s-link"><span>Copy link</span><span class="nt-menu__submenu-indicator" aria-hidden="true"></span></button>
+                <div class="nt-menu nt-menu__submenu" id="subsubmenu" aria-labelledby="s-link" hidden>
+                  <button class="nt-menu__item" type="button" id="ss-public">Public link</button>
+                  <button class="nt-menu__item" type="button" id="ss-private">Private link</button>
+                </div>
+              </div>
+              <button class="nt-menu__item" type="button" id="s-disabled" aria-disabled="true">Print (unavailable)</button>
+            </div>
+          </div>
+          <button class="nt-menu__item nt-menu__item--danger" type="button" id="m-delete">Delete</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-palette">
+    <h2 id="h-palette">Command palette</h2>
+    <div class="g-row"><button class="nt-button nt-button--secondary" id="palette-trigger" type="button">Search commands (Ctrl+K)</button></div>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-tip">
+    <h2 id="h-tip">Tooltip</h2>
+    <div class="g-row">
+      <div class="nt-tooltip">
+        <button class="nt-button nt-button--secondary" id="tip-trigger" type="button">Archive</button>
+        <div class="nt-tooltip__content" id="tip" data-side="top">Moves the invoice out of the active list</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-notify">
+    <h2 id="h-notify">Notification center</h2>
+    <section class="nt-notification-center" aria-labelledby="nc-title">
+      <header class="nt-notification-center__header">
+        <div class="nt-notification-center__header-main"><h3 class="nt-notification-center__title" id="nc-title">Notifications</h3></div>
+        <div class="nt-notification-center__actions"><button class="nt-notification-center__action" type="button">Mark all as read</button></div>
+      </header>
+      <div class="nt-notification-center__body">
+        <button class="nt-notification-center__item nt-notification-center__item--unread" type="button">
+          <span class="nt-notification-center__icon nt-notification-center__icon--warning" aria-hidden="true">!</span>
+          <span class="nt-notification-center__item-main"><span class="nt-notification-center__item-title">Invoice INV-1042 is overdue</span><span class="nt-notification-center__item-description">Example notification for the gallery.</span></span>
+          <span class="nt-notification-center__time">2 h</span>
+        </button>
+        <button class="nt-notification-center__item" type="button">
+          <span class="nt-notification-center__icon nt-notification-center__icon--success" aria-hidden="true">✓</span>
+          <span class="nt-notification-center__item-main"><span class="nt-notification-center__item-title">Payment received</span><span class="nt-notification-center__item-description">Example notification for the gallery.</span></span>
+          <span class="nt-notification-center__time">Yesterday</span>
+        </button>
+      </div>
+    </section>
+  </section>
+</main>
+
+<div class="nt-drawer-backdrop" id="drawer-bd" hidden></div>
+<aside class="nt-drawer nt-drawer--inline-end" id="drawer" aria-labelledby="drawer-title" hidden>
+  <header class="nt-drawer__header"><h2 class="nt-drawer__title" id="drawer-title">Drawer</h2><button class="nt-drawer__close nt-icon-button" id="drawer-close" type="button" aria-label="Close drawer">×</button></header>
+  <div class="nt-drawer__body"><p>The drawer is the first layer.</p><button class="nt-button nt-button--secondary" id="open-dialog" type="button">Open dialog</button></div>
+</aside>
+
+<div class="nt-dialog-backdrop" id="dialog-bd" hidden>
+  <div class="nt-dialog nt-dialog--sm" id="dialog" aria-labelledby="dialog-title" hidden>
+    <header class="nt-dialog__header"><div class="nt-dialog__header-main"><h2 class="nt-dialog__title" id="dialog-title">Dialog</h2></div><button class="nt-dialog__close nt-icon-button" id="dialog-close" type="button" aria-label="Close dialog">×</button></header>
+    <div class="nt-dialog__body">
+      <p>The dialog is the second layer.</p>
+      <div class="nt-popover">
+        <button class="nt-button nt-button--secondary" id="open-popover" type="button">Open popover</button>
+        <div class="nt-popover__content" id="stack-popover" aria-labelledby="pop-title" hidden>
+          <div class="nt-popover__header"><h3 class="nt-popover__title" id="pop-title">Popover</h3><button class="nt-popover__close" type="button" aria-label="Close popover">×</button></div>
+          <div class="nt-popover__body"><button class="nt-button nt-button--ghost" id="pop-action" type="button">Popover action</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="nt-command-palette-backdrop" id="palette-bd" hidden>
+  <div class="nt-command-palette" id="palette" aria-label="Command palette" hidden>
+    <div class="nt-command-palette__header"><input class="nt-command-palette__input" id="palette-input" type="text" aria-label="Search commands" placeholder="Type a command"></div>
+    <div class="nt-command-palette__body" id="palette-list"></div>
+  </div>
+</div>
+
+<script type="module">
+import {
+  ntCreateCommandPalette, ntCreateDialog, ntCreateDrawer, ntCreateMenu,
+  ntCreatePopover, ntCreateSubmenu, ntCreateTooltip,
+} from '/dist/index.js';
+
+const params = new URLSearchParams(location.search);
+const dir = params.get('dir') ?? 'ltr';
+document.documentElement.dir = dir;
+if (dir === 'rtl') document.documentElement.lang = 'ar';
+const $ = (id) => document.getElementById(id);
+
+const events = [];
+const drawer = ntCreateDrawer({ trigger: $('open-drawer'), drawer: $('drawer'), backdrop: $('drawer-bd'), placement: 'inline-end', modal: true, initialFocus: $('drawer-close') });
+$('drawer-close').addEventListener('click', () => drawer.close());
+const dialog = ntCreateDialog({ trigger: $('open-dialog'), dialog: $('dialog'), backdrop: $('dialog-bd'), modal: true, initialFocus: $('dialog-close') });
+$('dialog-close').addEventListener('click', () => dialog.close());
+$('open-dialog').addEventListener('click', () => dialog.open());
+const popover = ntCreatePopover({ trigger: $('open-popover'), content: $('stack-popover') });
+
+const menu = ntCreateMenu({ trigger: $('menu-trigger'), content: $('menu'), onSelect: (item) => events.push(`select:${item.id}`) });
+const submenu = ntCreateSubmenu({ item: $('m-share'), content: $('submenu'), hoverDelay: 250, menu });
+const subsubmenu = ntCreateSubmenu({ item: $('s-link'), content: $('subsubmenu'), hoverDelay: 250, menu });
+
+const commands = [
+  { id: 'new-invoice', label: 'New invoice', group: 'Create', shortcut: 'N', keywords: ['bill'] },
+  { id: 'new-customer', label: 'New customer', group: 'Create' },
+  { id: 'open-settings', label: 'Open settings', description: 'Preferences and account', group: 'Go to' },
+  { id: 'archive', label: 'Archive invoice', group: 'Go to', disabled: true },
+];
+const palette = ntCreateCommandPalette({
+  dialog: $('palette'), backdrop: $('palette-bd'), input: $('palette-input'), list: $('palette-list'),
+  trigger: $('palette-trigger'), commands, onRun: (command) => events.push(`run:${command.id}`),
+});
+$('palette-trigger').addEventListener('click', () => palette.open());
+
+const tooltip = ntCreateTooltip({ trigger: $('tip-trigger'), content: $('tip'), showDelay: 50 });
+
+window.fixture = { events };
+window.controllers = { drawer, dialog, popover, menu, submenu, subsubmenu, palette, tooltip };
+document.documentElement.setAttribute('data-fixture-ready', 'true');
+</script>
+</body>
+</html>

@@ -121,8 +121,11 @@ export function ntGetEnabledItems(
   root: HTMLElement,
   itemSelector: string,
 ): HTMLElement[] {
+  // Items of a nested menu belong to that menu, not to this one.
+  const nested = root.getAttribute('role') === 'menu';
   return Array.from(root.querySelectorAll<HTMLElement>(itemSelector)).filter(
     (item) =>
+      (!nested || item.closest('[role="menu"]') === root) &&
       !item.hasAttribute('disabled') &&
       item.getAttribute('aria-disabled') !== 'true' &&
       item.dataset.disabled !== 'true',

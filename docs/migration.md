@@ -1,5 +1,14 @@
 # Migration guide
 
+## Overlays (Phase 11)
+
+- `.nt-tooltip__content` now accepts pointer events (WCAG 1.4.13). If the
+  tooltip overlapped a clickable control you relied on, position it with the
+  `data-side` and alignment attributes.
+- A modal that is nested in the DOM order after another open modal's backdrop
+  is no longer inert. No markup change is needed.
+- Menus that contain `.nt-menu__submenu-host` do not scroll.
+
 ## Data components (Phase 10)
 
 - Data grid column headers use `--nt-text-secondary` instead of the muted text

@@ -30,6 +30,8 @@ const overlayStacks = new WeakMap<Document, symbol[]>();
 
 interface NtInertState {
   count: number;
+  /** Overlays that temporarily lift this lock because they live inside it. */
+  suspended: number;
   inert: boolean;
   ariaHidden: string | null;
 }
@@ -63,6 +65,7 @@ function ntLockInert(element: HTMLElement): void {
 
   inertStates.set(element, {
     count: 1,
+    suspended: 0,
     inert: element.inert,
     ariaHidden: element.getAttribute('aria-hidden'),
   });
@@ -81,6 +84,40 @@ function ntUnlockInert(element: HTMLElement): void {
   inertStates.delete(element);
 }
 
+/**
+ * A modal opened from inside an overlay that already isolated the page finds
+ * its own branch inert. Lift those locks while it is open and restore them on
+ * close, so stacked modals (drawer, then dialog) stay interactive.
+ */
+function ntSuspendInertAround(elements: HTMLElement[], body: HTMLElement): NtDisposable {
+  const lifted: HTMLElement[] = [];
+  for (const start of elements) {
+    for (let node: HTMLElement | null = start; node && node !== body; node = node.parentElement) {
+      const state = inertStates.get(node);
+      if (!state || lifted.includes(node)) continue;
+      state.suspended += 1;
+      node.inert = state.inert;
+      if (state.ariaHidden === null) node.removeAttribute('aria-hidden');
+      else node.setAttribute('aria-hidden', state.ariaHidden);
+      lifted.push(node);
+    }
+  }
+  return {
+    destroy() {
+      for (const node of lifted) {
+        const state = inertStates.get(node);
+        if (!state) continue;
+        state.suspended -= 1;
+        if (state.suspended === 0) {
+          node.inert = true;
+          node.setAttribute('aria-hidden', 'true');
+        }
+      }
+      lifted.length = 0;
+    },
+  };
+}
+
 /** Isolates every sibling branch outside a modal, including nested app roots. */
 export function ntInertBackground(
   modal: HTMLElement,
@@ -91,6 +128,7 @@ export function ntInertBackground(
     (element): element is HTMLElement => Boolean(element?.isConnected),
   );
   const locked = new Set<HTMLElement>();
+  const suspension = ntSuspendInertAround(protectedElements, body);
   let branch: HTMLElement | null = modal;
 
   while (branch && branch !== body) {
@@ -112,6 +150,7 @@ export function ntInertBackground(
 
   return {
     destroy() {
+      suspension.destroy();
       for (const element of locked) ntUnlockInert(element);
       locked.clear();
     },

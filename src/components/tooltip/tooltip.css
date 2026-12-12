@@ -1,6 +1,7 @@
 .nt-tooltip {
   --nt-tooltip-x: 0;
   --nt-tooltip-y: 0;
+  --nt-tooltip-shift: 0;
 
   position: relative;
   display: inline-flex;
@@ -26,9 +27,12 @@
   font: var(--nt-text-caption);
   line-height: var(--nt-line-height-label);
   text-align: start;
-  pointer-events: none;
+  /* Hoverable (WCAG 1.4.13): the pointer can move onto the tooltip without it closing. */
+  pointer-events: auto;
   overflow-wrap: break-word;
   transform-origin: center;
+  /* Set by ntCreateTooltip to keep the tooltip inside the viewport. */
+  translate: var(--nt-tooltip-shift, 0) 0;
 }
 
 .nt-tooltip__content[data-position='fixed'] {

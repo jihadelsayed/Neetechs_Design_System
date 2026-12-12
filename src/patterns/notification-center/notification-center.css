@@ -212,6 +212,12 @@
   background: var(--nt-accent-subtle);
 }
 
+/* Muted text is below 4.5:1 on the accent tint in the light theme. */
+:is(.nt-notification-center__item[data-state='unread'], .nt-notification-center__item--unread)
+  :is(.nt-notification-center__item-description, .nt-notification-center__time) {
+  color: var(--nt-text-secondary);
+}
+
 .nt-notification-center__item[data-state='unread']::before,
 .nt-notification-center__item--unread::before {
   position: absolute;

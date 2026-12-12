@@ -221,6 +221,9 @@ export function ntCreateMenuPopover(
 
   const handleContentKeyDown = (event: KeyboardEvent) => {
     if (event.key === NT_KEYS.escape && closeOnEscape) {
+      // Escape inside a nested submenu belongs to that submenu's own layer.
+      const nested = event.target instanceof Element ? event.target.closest('[role="menu"]') : null;
+      if (nested && nested !== content) return;
       event.preventDefault();
       close();
       return;
@@ -243,6 +246,7 @@ export function ntCreateMenuPopover(
       }
       const items = Array.from(content.querySelectorAll<HTMLElement>(itemSelector)).filter(
         (item) =>
+          (pattern !== 'menu' || item.closest('[role="menu"]') === content) &&
           !item.hasAttribute('disabled') &&
           item.getAttribute('aria-disabled') !== 'true' &&
           item.dataset.disabled !== 'true',

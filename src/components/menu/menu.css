@@ -313,3 +313,65 @@
     transition: none !important;
   }
 }
+
+/* Submenu: the nested menu is a descendant of the parent menu (see ntCreateSubmenu). */
+.nt-menu__submenu-host {
+  position: relative;
+}
+
+.nt-menu__submenu {
+  position: absolute;
+  inset-block-start: calc(var(--nt-space-1) * -1);
+  inset-inline-start: 100%;
+  z-index: var(--nt-z-dropdown);
+  min-width: 11rem;
+  border: 1px solid var(--nt-border-subtle);
+  border-radius: var(--nt-radius-card);
+  background: var(--nt-bg-surface-overlay);
+  box-shadow: var(--nt-elevation-popover);
+}
+
+.nt-menu__submenu[hidden] {
+  display: none;
+}
+
+/* Flipped when the submenu would leave the viewport. */
+.nt-menu__submenu[data-flip='true'] {
+  inset-inline-start: auto;
+  inset-inline-end: 100%;
+}
+
+.nt-menu__item[aria-haspopup='menu'][aria-expanded='true'] {
+  background: var(--nt-bg-surface-hover);
+}
+
+.nt-menu__submenu-indicator {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline-start: auto;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  color: var(--nt-text-subtle);
+  transform: rotate(-45deg);
+}
+
+.nt-menu__submenu-indicator:dir(rtl) {
+  transform: rotate(45deg);
+}
+
+@media (forced-colors: active) {
+  .nt-menu__submenu {
+    border-color: CanvasText;
+  }
+}
+
+/*
+ * A scrolling container would clip the absolutely positioned submenu, so a
+ * menu that has submenus does not scroll. Keep such menus short.
+ */
+.nt-dropdown__content:has(.nt-menu__submenu-host),
+.nt-menu:has(> .nt-menu__submenu-host) {
+  overflow: visible;
+}

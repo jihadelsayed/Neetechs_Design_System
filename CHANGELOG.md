@@ -10,6 +10,18 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Overlays
+
+- Added `ntCreateSubmenu` (nested menus), `ntCreateCommandPalette` and
+  `ntCreateTooltip`. See [overlays.md](docs/overlays.md).
+- Fixed stacked modals: a dialog opened from an open drawer was inert because
+  the drawer isolated its backdrop. Nested modals now lift the lower lock on
+  their own branch and restore it on close.
+- Escape inside a submenu no longer closes the whole menu; menu type-ahead and
+  roving focus ignore items of nested menus.
+- Tooltips are hoverable and stay inside the viewport; unread notification
+  text meets 4.5:1 in the light theme.
+
 ### Data components
 
 - Added the tree view (`ntCreateTree`, `.nt-tree`) and breadcrumb behaviors

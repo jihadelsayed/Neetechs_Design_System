@@ -17,6 +17,9 @@ Detailed guides: [site-chrome.md](./site-chrome.md) · [component-guidelines.md]
 | Icon button | `.nt-icon-button` | `components/icon-button.css` | — |
 | Button group | `.nt-button-group` | `components/button-group.css` | — (app toggles `aria-pressed`) |
 | Split button | `.nt-split-button` | `components/split-button.css` | `ntCreateMenu` for the menu |
+| Submenu | `.nt-menu__submenu` | `components/menu.css` | `ntCreateSubmenu` |
+| Command palette | `.nt-command-palette` | `patterns/command-palette.css` | `ntCreateCommandPalette` |
+| Tooltip | `.nt-tooltip` | `components/tooltip.css` | `ntCreateTooltip` |
 | Tree view | `.nt-tree` | `components/tree.css` | `ntCreateTree` |
 | Combobox | `.nt-combobox` | `components/combobox.css` | `ntCreateCombobox` |
 | Slider | `.nt-slider` | `components/slider.css` | `ntCreateSlider` |

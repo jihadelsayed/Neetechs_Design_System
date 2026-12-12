@@ -52,6 +52,13 @@ navbar and account panels are the topmost element at their center point even
 over positioned and hovered cards, that they stay inside the viewport, and the
 computed z-index of header (200), panel (400), and cards (`auto`).
 
+## Stacked overlays
+
+Overlays share one stack (`ntCreateOverlay`): Escape closes only the top layer,
+scroll lock is reference-counted and nested modals lift the lower modal's
+`inert` lock on their own branch. See [overlays.md](overlays.md); covered by
+`tests/browser/overlays.spec.mjs`.
+
 ## Consumer isolation migration
 
 Use `.nt-layer-content` on a page-only region or `.nt-app-shell--layered`
