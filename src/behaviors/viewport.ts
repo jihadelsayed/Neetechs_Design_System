@@ -59,3 +59,39 @@ export function ntWatchViewport(
   query.addEventListener('change', listener);
   return () => query.removeEventListener('change', listener);
 }
+
+/**
+ * Height of the on-screen keyboard (or any other browser UI that covers the
+ * bottom of the layout viewport), in px. Pure so it can be tested without a
+ * browser: the visual viewport shrinks while the layout viewport does not.
+ */
+export function ntComputeKeyboardInset(layoutHeight: number, visualHeight: number, visualOffsetTop: number): number {
+  const covered = layoutHeight - visualHeight - visualOffsetTop;
+  return Number.isFinite(covered) && covered > 0 ? Math.round(covered) : 0;
+}
+
+/**
+ * Publishes `--nt-keyboard-inset` on the document element so bottom sheets
+ * and drawers can stay above the on-screen keyboard (iOS Safari does not
+ * resize the layout viewport for it). Returns a cleanup function; without
+ * `visualViewport` (SSR, old browsers) it does nothing.
+ */
+export function ntTrackKeyboardInset(doc: Document = document): () => void {
+  const view = doc.defaultView;
+  const visual = view?.visualViewport;
+  if (!view || !visual) return () => {};
+  const root = doc.documentElement;
+  const update = () => {
+    const inset = ntComputeKeyboardInset(view.innerHeight, visual.height, visual.offsetTop);
+    if (inset > 0) root.style.setProperty('--nt-keyboard-inset', `${inset}px`);
+    else root.style.removeProperty('--nt-keyboard-inset');
+  };
+  visual.addEventListener('resize', update);
+  visual.addEventListener('scroll', update);
+  update();
+  return () => {
+    visual.removeEventListener('resize', update);
+    visual.removeEventListener('scroll', update);
+    root.style.removeProperty('--nt-keyboard-inset');
+  };
+}

@@ -322,3 +322,17 @@
     flex: 1 1 auto;
   }
 }
+
+/* Keyboard focus for a focusable card and for change rows that are links or buttons. */
+.nt-ai-approval-card:focus-visible,
+.nt-ai-approval-card__change:focus-visible {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+@media (forced-colors: active) {
+  .nt-ai-approval-card:focus-visible,
+  .nt-ai-approval-card__change:focus-visible {
+    outline-color: Highlight;
+  }
+}

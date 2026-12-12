@@ -30,7 +30,8 @@
   /* Text */
   --nt-text-primary: #020617;
   --nt-text-secondary: #334155;
-  --nt-text-muted: #64748b;
+  /* 4.5:1 on the muted surface and on status tints (#64748b was 3.6-4.3:1). */
+  --nt-text-muted: #526077;
   --nt-text-subtle: #64748b;
   --nt-text-disabled: rgba(100, 116, 139, 0.52);
   --nt-text-inverse: #f8fafc;

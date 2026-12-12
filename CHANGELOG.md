@@ -10,6 +10,18 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Responsive, accessibility and RTL hardening
+
+- Added `ntCreateDrillDown` (mobile drill-down navigation) and
+  `ntTrackKeyboardInset`; bottom drawers and the mobile dialog sheet stay above
+  the on-screen keyboard. See
+  [responsive-a11y-rtl-hardening.md](docs/responsive-a11y-rtl-hardening.md).
+- Light `--nt-text-muted` is now `#526077` (4.5:1 on tints). Calendar agenda
+  "today" uses `--nt-accent-text`.
+- `:focus-visible` for `resource-card`, `ai-approval-card`, `ai-proposal-card` and
+  `day-slice`.
+- Axe reports zero violations on every test page in LTR and RTL.
+
 ### Page templates
 
 - Added `.nt-template` compositions: list, detail, create/edit, settings,

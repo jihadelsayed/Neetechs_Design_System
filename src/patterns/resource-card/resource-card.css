@@ -256,3 +256,17 @@
     transition: none !important;
   }
 }
+
+/* Keyboard focus: the card itself (when it is a link or has tabindex) and its title link. */
+.nt-resource-card:focus-visible,
+.nt-resource-card__title a:focus-visible {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+@media (forced-colors: active) {
+  .nt-resource-card:focus-visible,
+  .nt-resource-card__title a:focus-visible {
+    outline-color: Highlight;
+  }
+}

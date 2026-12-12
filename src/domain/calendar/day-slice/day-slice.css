@@ -382,3 +382,23 @@
     justify-self: start;
   }
 }
+
+/* Keyboard focus for the widget and for slots that are links or buttons. */
+.nt-calendar-day-slice:focus-visible,
+.nt-calendar-day-slice__slot:focus-visible {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+@media (forced-colors: active) {
+  .nt-calendar-day-slice:focus-visible,
+  .nt-calendar-day-slice__slot:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-calendar-day-slice__slot {
+    transition: none !important;
+  }
+}

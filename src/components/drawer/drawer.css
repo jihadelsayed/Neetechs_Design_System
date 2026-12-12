@@ -88,8 +88,9 @@
 
 .nt-drawer--bottom {
   inset-inline: 0;
-  bottom: 0;
-  max-height: min(80dvh, 36rem);
+  /* --nt-keyboard-inset is published by ntTrackKeyboardInset(). */
+  bottom: var(--nt-keyboard-inset, 0rem);
+  max-height: min(80dvh, 36rem, calc(100dvh - var(--nt-keyboard-inset, 0rem)));
   border-bottom: 0;
   border-radius: var(--nt-radius-drawer) var(--nt-radius-drawer) 0 0;
 }

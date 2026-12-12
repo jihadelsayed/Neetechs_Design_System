@@ -6,6 +6,11 @@
  * not to the viewport. A region opts in by becoming a query container.
  */
 
+:root {
+  /* Height covered by the on-screen keyboard; ntTrackKeyboardInset() overrides it inline. */
+  --nt-keyboard-inset: 0rem;
+}
+
 /* Query-container primitive. Apply to page content areas, dialog and drawer
  * bodies, dashboard columns, and split panes so nested components can adapt.
  * Establishes inline-size containment: the element must not size itself from

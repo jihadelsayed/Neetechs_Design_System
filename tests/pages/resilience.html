@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-nt-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive, accessibility and RTL fixtures</title>
+<link rel="stylesheet" href="/src/index.css">
+<style>
+  /* Gallery layout only; every component is styled by the design system. */
+  body { margin: 0; }
+  main { max-width: 60rem; margin-inline: auto; padding: 1rem; }
+  .g-section { display: grid; gap: 1rem; margin-block-end: 2rem; grid-template-columns: minmax(0, 1fr); }
+  .g-note { color: var(--nt-text-secondary); font: var(--nt-text-caption); margin: 0; }
+</style>
+</head>
+<body>
+<main id="gallery">
+  <h1>مكوّنات الواجهة: اختبارات الاستجابة وإمكانية الوصول واتجاه الكتابة</h1>
+  <p class="g-note">بيانات توضيحية فقط: أسماء وفواتير مثال وليست بيانات إنتاج. Demonstration fixtures only.</p>
+
+  <section class="g-section" aria-labelledby="h-drill">
+    <h2 id="h-drill">التنقل المتدرج على الجوّال</h2>
+    <nav class="nt-drilldown" id="drill" aria-label="القائمة الرئيسية">
+      <div class="nt-drilldown__header"><button class="nt-drilldown__back" type="button" hidden></button><p class="nt-drilldown__title"></p></div>
+      <div class="nt-drilldown__viewport">
+        <ul class="nt-drilldown__panel">
+          <li><a class="nt-drilldown__link" href="#home" aria-current="page"><span class="nt-drilldown__label">لوحة التحكم</span></a></li>
+          <li><button class="nt-drilldown__link nt-drilldown__branch" id="dd-billing" type="button"><span class="nt-drilldown__label">الفوترة وإدارة المدفوعات والمستحقات الشهرية</span></button>
+            <ul>
+              <li><a class="nt-drilldown__link" href="#invoices"><span class="nt-drilldown__label">الفواتير INV-1042</span></a></li>
+              <li><button class="nt-drilldown__link nt-drilldown__branch" id="dd-reports" type="button"><span class="nt-drilldown__label">التقارير</span></button>
+                <ul><li><a class="nt-drilldown__link" href="#aging"><span class="nt-drilldown__label">أعمار الديون</span></a></li></ul></li>
+            </ul></li>
+          <li><a class="nt-drilldown__link" href="#settings"><span class="nt-drilldown__label">الإعدادات</span></a></li>
+        </ul>
+      </div>
+    </nav>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-nav">
+    <h2 id="h-nav">المسار والتبويبات والترقيم</h2>
+    <nav class="nt-breadcrumb" aria-label="مسار التنقل"><ol class="nt-breadcrumb__list">
+      <li class="nt-breadcrumb__item"><a class="nt-breadcrumb__link" href="#a">الرئيسية</a><span class="nt-breadcrumb__separator" aria-hidden="true">/</span></li>
+      <li class="nt-breadcrumb__item"><a class="nt-breadcrumb__link" href="#b">الفوترة والمدفوعات الشهرية</a><span class="nt-breadcrumb__separator" aria-hidden="true">/</span></li>
+      <li class="nt-breadcrumb__item"><span class="nt-breadcrumb__current" aria-current="page">INV-1042</span></li></ol></nav>
+    <nav class="nt-pagination" aria-label="صفحات الفواتير"><button class="nt-pagination__button" type="button" disabled>السابق</button><button class="nt-pagination__button" type="button" aria-current="page">1</button><button class="nt-pagination__button" type="button">التالي</button></nav>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-form">
+    <h2 id="h-form">النماذج والأزرار</h2>
+    <label class="nt-field"><span class="nt-field__label">البريد الإلكتروني للعميل الرئيسي المسؤول عن الفواتير</span><input class="nt-input" type="email" value="user@example.com"></label>
+    <p class="nt-field__help">أدخل العنوان بالشكل name@example.com</p>
+    <div><button class="nt-button nt-button--primary" type="button">حفظ التغييرات وإرسال الفاتورة إلى العميل</button> <button class="nt-button nt-button--secondary" type="button">إلغاء</button></div>
+    <span class="nt-badge nt-badge--warning">متأخرة منذ 14 يومًا</span>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-table">
+    <h2 id="h-table">الجداول والبطاقات</h2>
+    <div class="nt-table-container nt-region" tabindex="0" role="region" aria-label="قائمة الفواتير">
+      <table class="nt-table"><caption>الفواتير حسب تاريخ الاستحقاق</caption>
+        <thead><tr><th scope="col">الفاتورة</th><th scope="col">العميل</th><th scope="col">المبلغ</th></tr></thead>
+        <tbody><tr><th scope="row">INV-1042</th><td>شركة المثال للتجارة والخدمات اللوجستية</td><td dir="ltr">12 500 SEK</td></tr></tbody></table>
+    </div>
+    <article class="nt-resource-card" id="rc" tabindex="0" aria-labelledby="rc-title"><div class="nt-resource-card__header"><div class="nt-resource-card__main"><div class="nt-resource-card__title-row"><h3 class="nt-resource-card__title" id="rc-title">مزوّد الخدمة الافتراضي</h3></div><p class="nt-resource-card__description">مصدر توضيحي للتجربة فقط.</p></div></div></article>
+    <section class="nt-ai-approval-card" id="aac" tabindex="0" aria-labelledby="aac-title"><header class="nt-ai-approval-card__header"><div class="nt-ai-approval-card__header-main"><h3 class="nt-ai-approval-card__title" id="aac-title">اقتراح تعديل الفاتورة</h3></div></header>
+      <div class="nt-ai-approval-card__body"><div class="nt-ai-approval-card__changes"><button class="nt-ai-approval-card__change" id="aac-change" type="button"><span class="nt-ai-approval-card__change-main"><span class="nt-ai-approval-card__change-title">تغيير المبلغ</span></span></button></div></div></section>
+    <section class="nt-ai-proposal-card" id="apc" tabindex="0" aria-labelledby="apc-title"><header class="nt-ai-proposal-card__header"><div class="nt-ai-proposal-card__header-main"><h3 class="nt-ai-proposal-card__title" id="apc-title">مقترح جدولة</h3></div></header>
+      <div class="nt-ai-proposal-card__body"><div class="nt-ai-proposal-card__items"><button class="nt-ai-proposal-card__item" id="apc-item" type="button"><span class="nt-ai-proposal-card__item-main"><span class="nt-ai-proposal-card__item-title">اجتماع المراجعة</span></span></button></div></div></section>
+    <section class="nt-calendar-day-slice" id="ds" aria-labelledby="ds-title"><header class="nt-calendar-day-slice__header"><div class="nt-calendar-day-slice__header-main"><h3 class="nt-calendar-day-slice__title" id="ds-title">جدول اليوم</h3></div></header>
+      <div class="nt-calendar-day-slice__slots"><button class="nt-calendar-day-slice__slot nt-calendar-day-slice__slot--free" id="ds-slot" type="button"><span class="nt-calendar-day-slice__slot-time">09:00</span><span class="nt-calendar-day-slice__slot-main"><span class="nt-calendar-day-slice__slot-title">وقت متاح</span></span></button></div></section>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-sheet">
+    <h2 id="h-sheet">الأوراق السفلية</h2>
+    <button class="nt-button nt-button--secondary" id="open-sheet" type="button">فتح الورقة السفلية</button>
+  </section>
+</main>
+
+<div class="nt-drawer-backdrop" id="sheet-bd" hidden></div>
+<aside class="nt-drawer nt-drawer--bottom" id="sheet" aria-labelledby="sheet-title" hidden>
+  <header class="nt-drawer__header"><h2 class="nt-drawer__title" id="sheet-title">ملاحظة سريعة</h2><button class="nt-drawer__close nt-icon-button" id="sheet-close" type="button" aria-label="إغلاق">×</button></header>
+  <div class="nt-drawer__body"><label class="nt-field"><span class="nt-field__label">الملاحظة</span><input class="nt-input" id="sheet-input" type="text"></label></div>
+  <footer class="nt-drawer__footer"><button class="nt-button nt-button--primary" id="sheet-save" type="button">حفظ</button></footer>
+</aside>
+
+<script type="module">
+import { ntCreateDrawer, ntCreateDrillDown, ntTrackKeyboardInset } from '/dist/index.js';
+const params = new URLSearchParams(location.search);
+const dir = params.get('dir') ?? 'rtl';
+document.documentElement.dir = dir;
+document.documentElement.lang = dir === 'rtl' ? 'ar' : 'en';
+const $ = (id) => document.getElementById(id);
+const navigated = [];
+const drill = ntCreateDrillDown({ root: $('drill'), labels: { back: dir === 'rtl' ? 'رجوع' : 'Back' }, onNavigate: (title, depth) => navigated.push([title, depth]) });
+const sheet = ntCreateDrawer({ trigger: $('open-sheet'), drawer: $('sheet'), backdrop: $('sheet-bd'), placement: 'bottom', modal: true, initialFocus: $('sheet-input') });
+$('sheet-close').addEventListener('click', () => sheet.close());
+const stop = ntTrackKeyboardInset(document);
+window.fixture = { navigated };
+window.controllers = { drill, sheet, stop };
+document.documentElement.setAttribute('data-fixture-ready', 'true');
+</script>
+</body>
+</html>

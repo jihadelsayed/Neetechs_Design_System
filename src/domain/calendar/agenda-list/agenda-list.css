@@ -85,7 +85,7 @@
 
 /* Today is marked by text and an indicator, never color alone. */
 .nt-calendar-agenda__day--today .nt-calendar-agenda__day-header {
-  color: var(--nt-accent);
+  color: var(--nt-accent-text);
   font-weight: var(--nt-font-weight-semibold);
 }
 
@@ -95,7 +95,7 @@
   padding: 0 var(--nt-space-1-5);
   border: 1px solid var(--nt-border-interactive);
   border-radius: var(--nt-radius-pill);
-  color: var(--nt-accent);
+  color: var(--nt-accent-text);
   font: var(--nt-text-caption);
 }
 

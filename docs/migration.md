@@ -1,5 +1,13 @@
 # Migration guide
 
+## Hardening (Phase 13)
+
+- Light-theme `--nt-text-muted` changed from `#64748b` to `#526077`. Text using it
+  is slightly darker; apps that pin the old value in their own overrides keep
+  failing contrast on tinted surfaces.
+- Bottom drawers read `--nt-keyboard-inset` (default `0rem`); nothing changes
+  unless you call `ntTrackKeyboardInset()`.
+
 ## Page templates (Phase 12)
 
 - `.nt-table` column headers use `--nt-text-secondary` and `tbody th` row

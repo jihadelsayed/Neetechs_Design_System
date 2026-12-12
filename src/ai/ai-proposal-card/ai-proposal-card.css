@@ -357,3 +357,17 @@
     flex: 1 1 auto;
   }
 }
+
+/* Keyboard focus for a focusable card and for item rows that are links or buttons. */
+.nt-ai-proposal-card:focus-visible,
+.nt-ai-proposal-card__item:focus-visible {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+@media (forced-colors: active) {
+  .nt-ai-proposal-card:focus-visible,
+  .nt-ai-proposal-card__item:focus-visible {
+    outline-color: Highlight;
+  }
+}

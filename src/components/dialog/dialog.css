@@ -307,11 +307,13 @@
   :is(.nt-dialog-backdrop, .nt-modal-backdrop) {
     align-items: end;
     padding: var(--nt-space-2);
+    /* Stay above the on-screen keyboard (ntTrackKeyboardInset). */
+    padding-block-end: calc(var(--nt-space-2) + var(--nt-keyboard-inset, 0rem));
   }
 
   :is(.nt-dialog, .nt-modal) {
     width: 100%;
-    max-height: calc(100dvh - var(--nt-space-4));
+    max-height: calc(100dvh - var(--nt-space-4) - var(--nt-keyboard-inset, 0rem));
     border-radius: var(--nt-radius-dialog) var(--nt-radius-dialog) var(--nt-radius-item) var(--nt-radius-item);
   }
 

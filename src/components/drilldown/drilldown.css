@@ -1,0 +1,172 @@
+/* Mobile drill-down navigation: one list at a time, with a back header (ntCreateDrillDown). */
+.nt-drilldown {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--nt-text-primary);
+  font: var(--nt-text-body-md);
+}
+
+.nt-drilldown__header {
+  display: flex;
+  align-items: center;
+  gap: var(--nt-space-2);
+  min-height: var(--nt-target-size-primary);
+  padding-inline: var(--nt-space-2);
+  border-block-end: 1px solid var(--nt-border-subtle);
+}
+
+.nt-drilldown__title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font: var(--nt-text-title-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nt-drilldown__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: var(--nt-target-size-primary);
+  min-height: var(--nt-target-size-primary);
+  padding: 0;
+  border: 0;
+  border-radius: var(--nt-radius-control);
+  background: transparent;
+  color: var(--nt-text-secondary);
+  cursor: pointer;
+  transition: var(--nt-transition-colors);
+}
+
+.nt-drilldown__back[hidden] {
+  display: none;
+}
+
+.nt-drilldown__back:hover {
+  background: var(--nt-bg-surface-hover);
+  color: var(--nt-text-primary);
+}
+
+/* The chevron points toward the inline start (back); logical borders mirror it in RTL. */
+.nt-drilldown__back::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-inline-start: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: rotate(45deg);
+  content: '';
+}
+
+.nt-drilldown__back:dir(rtl)::before {
+  transform: rotate(-45deg);
+}
+
+.nt-drilldown__viewport {
+  min-width: 0;
+}
+
+.nt-drilldown__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nt-space-1);
+  margin: 0;
+  padding: var(--nt-space-2);
+  list-style: none;
+}
+
+.nt-drilldown__panel[hidden] {
+  display: none;
+}
+
+.nt-drilldown__panel > li {
+  display: block;
+  min-width: 0;
+}
+
+.nt-drilldown__link {
+  display: flex;
+  align-items: center;
+  gap: var(--nt-space-3);
+  width: 100%;
+  min-height: var(--nt-target-size-primary);
+  padding: var(--nt-space-2) var(--nt-space-3);
+  border: 0;
+  border-radius: var(--nt-radius-item);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--nt-transition-colors);
+}
+
+.nt-drilldown__link:hover {
+  background: var(--nt-bg-surface-hover);
+}
+
+.nt-drilldown__link:focus-visible,
+.nt-drilldown__back:focus-visible {
+  outline: var(--nt-focus-ring-width) solid var(--nt-focus-ring-color);
+  outline-offset: var(--nt-focus-ring-offset);
+}
+
+.nt-drilldown__link[aria-current='page'] {
+  background: var(--nt-selection-bg);
+  font-weight: var(--nt-font-weight-semibold);
+}
+
+.nt-drilldown__link[aria-disabled='true'],
+.nt-drilldown__link:disabled {
+  color: var(--nt-text-disabled);
+  cursor: not-allowed;
+}
+
+.nt-drilldown__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Branch indicator: points toward the inline end, mirrored in RTL. */
+.nt-drilldown__branch::after {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline-start: auto;
+  border-inline-end: 2px solid var(--nt-text-subtle);
+  border-block-end: 2px solid var(--nt-text-subtle);
+  transform: rotate(-45deg);
+  content: '';
+}
+
+.nt-drilldown__branch:dir(rtl)::after {
+  transform: rotate(45deg);
+}
+
+.nt-drilldown--loading {
+  cursor: progress;
+}
+
+.nt-drilldown[aria-busy='true'] .nt-drilldown__viewport {
+  opacity: 0.6;
+}
+
+@media (forced-colors: active) {
+  .nt-drilldown__link[aria-current='page'] {
+    outline: var(--nt-focus-ring-width) solid Highlight;
+  }
+
+  .nt-drilldown__branch::after,
+  .nt-drilldown__back::before {
+    border-color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-drilldown__link,
+  .nt-drilldown__back {
+    transition: none !important;
+  }
+}
