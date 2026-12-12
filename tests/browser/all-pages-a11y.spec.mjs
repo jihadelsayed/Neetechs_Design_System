@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 const PAGES = [
   'account', 'actions-overlays', 'app-shell-composed', 'appearance', 'data', 'footer-configurable', 'forms',
   'glass', 'header-configurable', 'navigation', 'overlays', 'patterns', 'sidebar-configurable', 'site-chrome',
-  'templates', 'tokens', 'unified-header', 'workspace', 'resilience',
+  'templates', 'tokens', 'unified-header', 'workspace', 'resilience', 'domain-ai',
 ];
 
 for (const name of PAGES) {

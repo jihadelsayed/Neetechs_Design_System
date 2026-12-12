@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-nt-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI, calendar and company module fixtures</title>
+<link rel="stylesheet" href="/src/index.css">
+<style>
+  body { margin: 0; }
+  main { max-width: 60rem; margin-inline: auto; padding: 1rem; }
+  .g-section { display: grid; gap: 1rem; margin-block-end: 2rem; grid-template-columns: minmax(0, 1fr); }
+</style>
+</head>
+<body>
+<main id="gallery">
+  <h1>AI, calendar and company modules</h1>
+  <p>Demonstration fixtures only: example names and times, not product data.</p>
+
+  <section class="g-section" aria-labelledby="h-ai">
+    <h2 id="h-ai">AI</h2>
+    <div class="nt-ai-action-button-group">
+      <button class="nt-ai-action-button" type="button"><span class="nt-ai-action-button__label">Draft reply</span></button>
+      <button class="nt-ai-action-button nt-ai-action-button--secondary" type="button"><span class="nt-ai-action-button__label">Summarize</span></button>
+      <button class="nt-ai-action-button nt-ai-action-button--danger" type="button"><span class="nt-ai-action-button__label">Discard</span></button>
+      <button class="nt-ai-action-button nt-ai-action-button--loading" type="button" aria-busy="true"><span class="nt-ai-action-button__label">Working</span></button>
+      <button class="nt-ai-action-button nt-ai-action-button--disabled" type="button" disabled><span class="nt-ai-action-button__label">Unavailable</span></button>
+    </div>
+    <form class="nt-ai-prompt-input" aria-label="Ask the assistant">
+      <div class="nt-ai-prompt-input__body"><label class="nt-ai-prompt-input__title" for="prompt">Prompt</label>
+        <textarea class="nt-ai-prompt-input__textarea" id="prompt" rows="2">Summarize the open invoices</textarea></div>
+      <div class="nt-ai-prompt-input__footer"><span class="nt-ai-prompt-input__counter">27 / 500</span>
+        <button class="nt-ai-prompt-input__submit" type="submit">Send</button></div>
+    </form>
+    <div class="nt-ai-suggestion-card-grid">
+      <article class="nt-ai-suggestion-card" aria-labelledby="sg1"><div class="nt-ai-suggestion-card__body"><h3 class="nt-ai-suggestion-card__title" id="sg1">Follow up on overdue invoices</h3><p class="nt-ai-suggestion-card__description">Three invoices are past due.</p></div>
+        <div class="nt-ai-suggestion-card__actions"><button class="nt-button nt-button--secondary nt-button--sm" type="button">Use suggestion</button></div></article>
+      <article class="nt-ai-suggestion-card nt-ai-suggestion-card--accent" aria-labelledby="sg2"><div class="nt-ai-suggestion-card__body"><h3 class="nt-ai-suggestion-card__title" id="sg2">Schedule a review</h3></div></article>
+    </div>
+    <div class="nt-ai-tool-call-list">
+      <article class="nt-ai-tool-call nt-ai-tool-call--success" aria-label="Tool call: search invoices"><div class="nt-ai-tool-call__header"><span class="nt-ai-tool-call__name">Search invoices</span><span class="nt-ai-tool-call__status">Completed</span></div></article>
+      <article class="nt-ai-tool-call nt-ai-tool-call--running" aria-label="Tool call: export report"><div class="nt-ai-tool-call__header"><span class="nt-ai-tool-call__name">Export report</span><span class="nt-ai-tool-call__status">Running</span></div></article>
+      <article class="nt-ai-tool-call nt-ai-tool-call--error" aria-label="Tool call: send message"><div class="nt-ai-tool-call__header"><span class="nt-ai-tool-call__name">Send message</span><span class="nt-ai-tool-call__status">Failed</span></div></article>
+    </div>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-cal">
+    <h2 id="h-cal">Calendar</h2>
+    <ul class="nt-calendar-event-card-list" style="list-style:none;padding:0;margin:0">
+      <li><article class="nt-calendar-event-card nt-calendar-event-card--busy" aria-labelledby="ev1"><div class="nt-calendar-event-card__main"><h3 class="nt-calendar-event-card__title" id="ev1">Quarterly review</h3><p class="nt-calendar-event-card__time">09:00 – 10:00</p></div></article></li>
+      <li><article class="nt-calendar-event-card nt-calendar-event-card--tentative" aria-labelledby="ev2"><div class="nt-calendar-event-card__main"><h3 class="nt-calendar-event-card__title" id="ev2">Planning (tentative)</h3><p class="nt-calendar-event-card__time">11:00 – 11:30</p></div></article></li>
+    </ul>
+    <section class="nt-calendar-day-timeline" aria-labelledby="tl-title">
+      <header class="nt-calendar-day-timeline__header"><div class="nt-calendar-day-timeline__header-main"><h3 class="nt-calendar-day-timeline__title" id="tl-title">Day timeline</h3></div></header>
+      <div class="nt-calendar-day-timeline__body"><p class="nt-calendar-day-timeline__empty"><span class="nt-calendar-day-timeline__empty-title">No events today</span></p></div>
+    </section>
+  </section>
+
+  <section class="g-section" aria-labelledby="h-co">
+    <h2 id="h-co">Companies</h2>
+    <div class="nt-company-card-grid">
+      <article class="nt-company-card" aria-labelledby="co1"><div class="nt-company-card__header"><div class="nt-company-card__main"><h3 class="nt-company-card__name" id="co1">Example Trading AB</h3><span class="nt-company-card__status nt-company-card__status--active">Active</span></div></div>
+        <dl class="nt-company-card__stats"><div class="nt-company-card__stat"><dt class="nt-company-card__stat-label">Members</dt><dd class="nt-company-card__stat-value">12</dd></div></dl></article>
+      <article class="nt-company-card nt-company-card--muted" aria-labelledby="co2"><div class="nt-company-card__header"><div class="nt-company-card__main"><h3 class="nt-company-card__name" id="co2">Sample Holdings</h3><span class="nt-company-card__status nt-company-card__status--archived">Archived</span></div></div></article>
+    </div>
+    <ul class="nt-company-member-list" style="list-style:none;padding:0;margin:0">
+      <li class="nt-company-member"><div class="nt-company-member__main"><span class="nt-company-member__name">Sample Person</span><span class="nt-company-member__email">person@example.com</span></div><span class="nt-company-member__role nt-company-member__role--owner">Owner</span></li>
+    </ul>
+  </section>
+</main>
+<script>
+  const dir = new URLSearchParams(location.search).get('dir') ?? 'ltr';
+  document.documentElement.dir = dir;
+  document.documentElement.lang = dir === 'rtl' ? 'ar' : 'en';
+  document.documentElement.setAttribute('data-fixture-ready', 'true');
+</script>
+</body>
+</html>

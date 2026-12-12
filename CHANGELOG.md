@@ -10,6 +10,14 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Verification and adoption
+
+- Added fixtures and specs for the AI, calendar and company modules that had no
+  browser page, and visual baselines for the header, sidebar and footer pages.
+- Component matrix updated with a Phase 15 status section.
+- Added [adoption-guide.md](docs/adoption-guide.md): migration steps, per-app
+  notes and the retirement items that still need owner sign-off.
+
 ### Responsive, accessibility and RTL hardening
 
 - Added `ntCreateDrillDown` (mobile drill-down navigation) and

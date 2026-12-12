@@ -17,6 +17,35 @@ container queries. Line counts are from `src/` at `5981154`. Action is one of
 reuse, improve, consolidate, remove or create; the phase number refers to
 [IMPLEMENTATION_ROADMAP.md](./IMPLEMENTATION_ROADMAP.md).
 
+## Phase 15 status update (2026-12-11)
+
+The tables below are the Phase 1 snapshot taken at `5981154`. This section
+records where they stand after Phases 2–15. "Verified" uses the definition
+above (rendered on a browser test page, gates passed). Verdicts come from the
+page and spec named in the evidence column; none was reviewed by a person
+other than the implementer (see the last paragraph).
+
+| Item | Now | Evidence |
+|---|---|---|
+| combobox, slider, dropzone, date-picker, stepper, accordion, split-button, field | Verified | `forms.html`, `forms.spec.mjs` (axe in 5 combos, snapshots) |
+| tree, breadcrumb, data-grid adaptive | Verified | `data.html`, `data.spec.mjs` |
+| tooltip, submenu, command-palette (with behavior helper), menu | Verified | `overlays.html`, `overlays.spec.mjs` |
+| page templates | Verified | `templates.html`, `templates.spec.mjs` |
+| resource-card, ai-approval-card, ai-proposal-card, day-slice | Verified, `:focus-visible` added (F-20) | `resilience.html`, `resilience.spec.mjs` |
+| drill-down navigation, keyboard-inset handling | Verified (keyboard inset only with a simulated inset, not a device) | `resilience.spec.mjs`, `viewport-insets.test.mjs` |
+| ai-action-button, ai-prompt-input, ai-suggestion-card, ai-tool-call, calendar event-card and day-timeline, companies | Verified (rendered, axe, 320 px, snapshots) | `domain-ai.html`, `domain-ai.spec.mjs` |
+| header, sidebar, footer, composed shell | Verified, with visual baselines (F-19) | `*-configurable.html`, `app-shell-composed.spec.mjs`, `shell-baselines.spec.mjs` |
+| every test page in LTR and RTL | axe: zero violations | `all-pages-a11y.spec.mjs` |
+| Angular shell entries and `provideNeetechsShell` | Verified in the SDK (unit/SSR tests, scratch app builds on Angular 20.1 and 20.3) | SDK `angular-*.test.mjs` |
+| `@neetechs/angular/ui` as one entry | Missing by design: split into `header`, `sidebar`, `footer`, `navigation`, `appearance`, `shell` entries | SDK `packages/angular/package.json` |
+| ng-packagr build | Missing: the package keeps its `ngc` partial build | SDK Phase 14 notes |
+| Primitive tokens, high-contrast selector, accent, motion duplicates, theme type duplicates, compatibility aliases, icon registry (F-01, F-07, F-08, F-13) | Not changed after Phase 1 in this series; status in the tables below still stands | see `FINDINGS.md` |
+| Consumer apps' local chrome | Unchanged; see [adoption-guide.md](../adoption-guide.md) | |
+
+**Independent review is not done.** The roadmap asks for a review by a
+different model or agent than the implementer; every verdict here is the
+implementer's own and should be treated as unreviewed.
+
 ## 1. Foundations
 
 | Item | Path | Status | Notes | Action (phase) |
