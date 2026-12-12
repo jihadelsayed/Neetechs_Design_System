@@ -1,5 +1,9 @@
 # Migration guide
 
+## Packaging (Phase 14)
+
+- `src/` is no longer in the published package. Replace `@neetechs/ui/src/...` file paths with the package exports (for example `@neetechs/ui/styles.css`) or `@neetechs/ui/neetechs-ui.css`. Export names are unchanged.
+
 ## Hardening (Phase 13)
 
 - Light-theme `--nt-text-muted` changed from `#64748b` to `#526077`. Text using it

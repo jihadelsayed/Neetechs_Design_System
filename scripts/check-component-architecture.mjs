@@ -7,9 +7,9 @@ const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const defaultRoot = resolve(scriptDirectory, '..');
 
 const compatibilityExports = {
-  './components/modal.css': './src/components/dialog/dialog.css',
-  './patterns/workspace-switcher.css': './src/patterns/company-switcher/company-switcher.css',
-  './shell/right-drawer.css': './src/components/drawer/drawer.css',
+  './components/modal.css': './dist/components/dialog/dialog.css',
+  './patterns/workspace-switcher.css': './dist/patterns/company-switcher/company-switcher.css',
+  './shell/right-drawer.css': './dist/components/drawer/drawer.css',
 };
 
 const retiredImplementations = [

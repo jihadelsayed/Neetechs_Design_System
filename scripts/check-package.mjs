@@ -38,8 +38,8 @@ const run = (args, cwd) => execFileSync(npm, args, {
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 
-// Raised from 400 KiB for the navigation engine and configurable header (Phase 4-5), to 440 KiB for the shell (Phases 6-8) to 480 KiB for the form components (Phase 9) and to 500 KiB for the data and overlay components (Phases 10-11). Source CSS is shipped twice (src and dist), which is most of the growth.
-const MAX_PACKED_BYTES = 500 * 1024;
+// Raised from 400 KiB for the navigation engine and configurable header (Phase 4-5), to 440 KiB for the shell (Phases 6-8) to 480 KiB for the form components (Phase 9) and to 500 KiB for the data and overlay components (Phases 10-11). Source CSS is shipped twice (src and dist), which is most of the growth. Phase 14: CSS now ships only from dist (src is no longer published) and a flat dist/neetechs-ui.css (about 56 kB packed) was added, so the budget is 560 KiB.
+const MAX_PACKED_BYTES = 560 * 1024;
 const FORBIDDEN = [
   /(^|\/)\.env/i,
   /\.(tgz|zip|log|pem|key)$/i,

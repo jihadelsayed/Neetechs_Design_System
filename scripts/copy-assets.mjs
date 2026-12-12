@@ -6,7 +6,7 @@ const rootDir = fileURLToPath(new URL('..', import.meta.url));
 const srcDir = join(rootDir, 'src');
 const distDir = join(rootDir, 'dist');
 
-const copyExtensions = new Set(['.css', '.md']);
+const copyExtensions = new Set(['.css', '.md', '.png']);
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });

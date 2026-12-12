@@ -786,7 +786,7 @@ Or in `angular.json` styles:
 
 ```json
 [
-  "node_modules/@neetechs/ui/src/index.css",
+  "node_modules/@neetechs/ui/dist/neetechs-ui.css",
   "src/styles.scss"
 ]
 ```
@@ -802,7 +802,7 @@ import '@neetechs/ui/styles.css';
 ### Plain HTML
 
 ```html
-<link rel="stylesheet" href="/node_modules/@neetechs/ui/src/index.css" />
+<link rel="stylesheet" href="/node_modules/@neetechs/ui/dist/neetechs-ui.css" />
 ```
 
 For production, serve the built CSS from your bundler output instead of directly referencing `node_modules`.

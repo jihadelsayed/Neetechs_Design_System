@@ -1,6 +1,6 @@
 # Angular 20 unified header integration
 
-Status: reference adapter source and test fixture; not yet a separately compiled Angular entry point. Do not use with @neetechs/ui 0.2.0 or 0.3.0 from npm unless that release actually exports ntRenderHeader and ntMountHeader. The current implementation is on main and awaits package verification and release.
+Status: superseded. The packaged `neetechs-header` component in `@neetechs/angular/header` (Neetechs_SDK) replaces this reference adapter; keep this file only as a historical example. Do not copy it into new applications.
 
 ## Adoption
 

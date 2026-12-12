@@ -130,7 +130,7 @@ test('new glass and motion files are registered, exported, and honor reduced mot
   assert.ok(components.includes("./fab/fab.css"));
   assert.ok((await read('src/styles/index.css')).includes("./utilities/glass.css"));
   const pkg = JSON.parse(await read('package.json'));
-  assert.equal(pkg.exports['./utilities/glass.css'], './src/styles/utilities/glass.css');
+  assert.equal(pkg.exports['./utilities/glass.css'], './dist/styles/utilities/glass.css');
 
   for (const file of ['src/components/dock/dock.css', 'src/components/fab/fab.css', 'src/styles/utilities/glass.css']) {
     const css = await read(file);
