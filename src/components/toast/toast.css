@@ -11,6 +11,11 @@
   pointer-events: none;
 }
 
+.nt-toast-viewport--top-end {
+  inset-block-start: var(--nt-space-4);
+  inset-block-end: auto;
+}
+
 .nt-toast-viewport--top-right {
   top: var(--nt-space-4);
   right: var(--nt-space-4);

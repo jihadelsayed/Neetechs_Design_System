@@ -54,7 +54,8 @@ test('package checker retains only the exact validated artifact', { timeout: 180
     write('src/logo.png', 'Synthetic asset.');
     const run = (...args) => {
       const result = spawnSync(process.execPath, ['scripts/check-package.mjs', ...args], {
-        cwd: root, encoding: 'utf8', timeout: 20_000,
+        // Pack, install and TypeScript checks run in separate processes on Windows.
+        cwd: root, encoding: 'utf8', timeout: 55_000,
         env: { ...process.env, npm_config_offline: 'true', npm_config_update_notifier: 'false' },
       });
       assert.ifError(result.error);
