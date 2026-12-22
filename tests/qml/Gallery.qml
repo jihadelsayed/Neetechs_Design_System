@@ -96,6 +96,20 @@ Rectangle {
                     Text { anchors.centerIn: parent; textFormat: Text.PlainText; text: qsTr("Glass surface"); color: NeetechsTokens.colorText; font.family: NeetechsTokens.fontFamily; font.pixelSize: NeetechsTokens.fontBody }
                 }
             }
+            NComboBox { width: Math.min(parent.width, 260); model: [qsTr("Dark"), qsTr("Light"), qsTr("System")] }
+            Column {
+                width: Math.min(parent.width, 360)
+                NListRow { width: parent.width; text: qsTr("Documents"); detail: qsTr("12 items"); iconName: "folder-symbolic"; selected: true }
+                NListRow { width: parent.width; text: qsTr("Downloads"); iconName: "folder-symbolic" }
+            }
+            NToast { id: toast; objectName: "toast"; Component.onCompleted: show(qsTr("Saved"), "success") }
+            NButton { text: qsTr("Delete file…"); onClicked: dialog.open() }
+            NDialog {
+                id: dialog; objectName: "dialog"
+                Component.onCompleted: if (typeof galleryDialog !== "undefined" && galleryDialog) open()
+                title: qsTr("Delete this file?"); message: qsTr("This cannot be undone.")
+                footer: [ NButton { text: qsTr("Delete"); danger: true; onClicked: dialog.close() }, NButton { text: qsTr("Cancel"); onClicked: dialog.close() } ]
+            }
             Text {
                 textFormat: Text.PlainText
                 width: parent.width; wrapMode: Text.Wrap

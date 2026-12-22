@@ -15,3 +15,7 @@ NProgressBar 1.0 NProgressBar.qml
 NTabBar 1.0 NTabBar.qml
 NTabButton 1.0 NTabButton.qml
 NGlassSurface 1.0 NGlassSurface.qml
+NComboBox 1.0 NComboBox.qml
+NDialog 1.0 NDialog.qml
+NToast 1.0 NToast.qml
+NListRow 1.0 NListRow.qml

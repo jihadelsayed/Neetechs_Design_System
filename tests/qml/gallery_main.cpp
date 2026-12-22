@@ -64,6 +64,7 @@ int main(int argc, char **argv)
     QQuickView view;
     view.engine()->addImportPath(QStringLiteral(QML_IMPORT_DIR));
     view.engine()->rootContext()->setContextProperty("galleryScheme", QString::fromUtf8(argv[3]));
+    view.engine()->rootContext()->setContextProperty("galleryDialog", argc > 8 && QString(argv[8]) == "dialog");
     view.engine()->rootContext()->setContextProperty("galleryProfile", QString::fromUtf8(argc > 7 ? argv[7] : "balanced"));
     view.setResizeMode(QQuickView::SizeRootObjectToView);
     view.resize(w, h);
