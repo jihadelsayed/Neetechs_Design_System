@@ -45,7 +45,9 @@
     "check:docs": "node scripts/check-docs.mjs",
     "check:api": "node scripts/check-api.mjs",
     "docs:tokens": "node scripts/generate-token-reference.mjs",
-    "check:token-reference": "node scripts/generate-token-reference.mjs --check"
+    "check:token-reference": "node scripts/generate-token-reference.mjs --check",
+    "generate:native-tokens": "node scripts/generate-native-tokens.mjs",
+    "check:native-tokens": "node scripts/generate-native-tokens.mjs --check"
   },
   "exports": {
     ".": {

@@ -1,0 +1,71 @@
+{
+  "$description": "Neetechs canonical native token source (DS-002). DTCG-style: $type/$value, {a.b} aliases, theme objects {dark,light,highContrast}. The web --nt-* CSS stays hand-authored and unchanged; the mapping is in docs/tokens/NATIVE_TOKENS.md. Generated outputs: npm run generate:native-tokens.",
+  "$version": "1.0.0",
+  "$palette": "brand",
+  "color": {
+    "violet":        {"$type": "color", "$value": "#6d3fc0", "$description": "Brand primary"},
+    "violetPress":   {"$type": "color", "$value": "#56309c"},
+    "amber":         {"$type": "color", "$value": "#f59e0b", "$description": "Brand highlight"},
+    "night":         {"$type": "color", "$value": "#1b1030"},
+    "onViolet":      {"$type": "color", "$value": "#ffffff"},
+    "onAmber":       {"$type": "color", "$value": "#1b1030"},
+    "bar":           {"$type": "color", "$value": {"dark": "#14161c", "light": "#e9edf4", "highContrast": "#000000"}},
+    "surface":       {"$type": "color", "$value": {"dark": "#1b1e27", "light": "#f8fafc", "highContrast": "#000000"}},
+    "raised":        {"$type": "color", "$value": {"dark": "#252936", "light": "#ffffff", "highContrast": "#000000"}},
+    "inset":         {"$type": "color", "$value": {"dark": "#101218", "light": "#eef2f7", "highContrast": "#000000"}},
+    "line":          {"$type": "color", "$value": {"dark": "#17ffffff", "light": "#1f1a1733", "highContrast": "#ffffff"}},
+    "lineStrong":    {"$type": "color", "$value": {"dark": "#2effffff", "light": "#3d1a1733", "highContrast": "#ffffff"}},
+    "hover":         {"$type": "color", "$value": {"dark": "#12ffffff", "light": "#121a1733", "highContrast": "#33ffffff"}},
+    "pressed":       {"$type": "color", "$value": {"dark": "#1fffffff", "light": "#211a1733", "highContrast": "#59ffffff"}},
+    "selected":      {"$type": "color", "$value": {"dark": "#3a2766", "light": "#e3d8f6", "highContrast": "#1a0066"}},
+    "text":          {"$type": "color", "$value": {"dark": "#f8fafc", "light": "#1a1626", "highContrast": "#ffffff"}},
+    "textSecond":    {"$type": "color", "$value": {"dark": "#b9c2d0", "light": "#454158", "highContrast": "#ffffff"}},
+    "textMuted":     {"$type": "color", "$value": {"dark": "#8f99ab", "light": "#5d5a70", "highContrast": "#e6e6e6"}},
+    "textDisabled":  {"$type": "color", "$value": {"dark": "#5b6375", "light": "#9a98a8", "highContrast": "#a6a6a6"}},
+    "accentText":    {"$type": "color", "$value": {"dark": "#b9a3ee", "light": "#5b30a8", "highContrast": "#d9ccff"}},
+    "focus":         {"$type": "color", "$value": {"dark": "#f59e0b", "light": "#6d3fc0", "highContrast": "#ffff00"}},
+    "danger":        {"$type": "color", "$value": {"dark": "#f87171", "light": "#b42318", "highContrast": "#ff9a9a"}},
+    "success":       {"$type": "color", "$value": {"dark": "#4ade80", "light": "#15803d", "highContrast": "#7dff9f"}},
+    "accent":        {"$type": "color", "$value": "{color.violet}", "$description": "User-selectable accent; defaults to brand violet"}
+  },
+  "space": {
+    "xs": {"$type": "dimension", "$value": 4}, "sm": {"$type": "dimension", "$value": 8},
+    "md": {"$type": "dimension", "$value": 12}, "lg": {"$type": "dimension", "$value": 16},
+    "xl": {"$type": "dimension", "$value": 24}, "xxl": {"$type": "dimension", "$value": 32}
+  },
+  "radius": {
+    "small": {"$type": "dimension", "$value": 6}, "base": {"$type": "dimension", "$value": 8},
+    "panel": {"$type": "dimension", "$value": 12}
+  },
+  "size": {
+    "control": {"$type": "dimension", "$value": 32}, "touch": {"$type": "dimension", "$value": 40},
+    "touchHit": {"$type": "dimension", "$value": 48}, "icon": {"$type": "dimension", "$value": 20},
+    "iconLarge": {"$type": "dimension", "$value": 24}, "bar": {"$type": "dimension", "$value": 48},
+    "topBar": {"$type": "dimension", "$value": 32}, "panelMargin": {"$type": "dimension", "$value": 8}
+  },
+  "font": {
+    "family":   {"$type": "fontFamily", "$value": "Noto Sans"},
+    "caption":  {"$type": "dimension", "$value": 12}, "body": {"$type": "dimension", "$value": 14},
+    "subtitle": {"$type": "dimension", "$value": 15}, "title": {"$type": "dimension", "$value": 18},
+    "display":  {"$type": "dimension", "$value": 28}
+  },
+  "breakpoint": {
+    "medium":   {"$type": "dimension", "$value": 600, "$description": "compact below, medium from here"},
+    "expanded": {"$type": "dimension", "$value": 1024}
+  },
+  "motion": {
+    "feedback":   {"$type": "duration", "$value": 100}, "launcher": {"$type": "duration", "$value": 200},
+    "open":       {"$type": "duration", "$value": 220}, "close":    {"$type": "duration", "$value": 180},
+    "minimize":   {"$type": "duration", "$value": 280}, "workspace": {"$type": "duration", "$value": 300},
+    "lockReveal": {"$type": "duration", "$value": 350}
+  },
+  "profile": {
+    "performance": {"motionScale": 0.6,  "translucency": false, "blur": false},
+    "balanced":    {"motionScale": 1.0,  "translucency": true,  "blur": false},
+    "premium":     {"motionScale": 1.15, "translucency": true,  "blur": true}
+  },
+  "effect": {
+    "glassAlpha":    {"$type": "number", "$value": 0.72, "$description": "Surface alpha when translucency is allowed"},
+    "glassBlurRadius": {"$type": "dimension", "$value": 24, "$description": "In-scene blur only; never behind external windows"}
+  }
+}
