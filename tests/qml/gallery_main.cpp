@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Renders tests/design/Gallery.qml offscreen at a given size and writes a PNG.
-// usage: design-gallery-test WIDTH HEIGHT dark|light|highContrast ltr|rtl OUT.png [fontScale]
+// usage: design-gallery-test WIDTH HEIGHT dark|light|highContrast ltr|rtl OUT.png [fontScale] [performance|balanced|premium]
 // Fails on any QML warning (binding loops, unresolved names) and on content that
 // overflows horizontally (clipping check on the page's visible items).
 #include <QGuiApplication>
@@ -64,6 +64,7 @@ int main(int argc, char **argv)
     QQuickView view;
     view.engine()->addImportPath(QStringLiteral(QML_IMPORT_DIR));
     view.engine()->rootContext()->setContextProperty("galleryScheme", QString::fromUtf8(argv[3]));
+    view.engine()->rootContext()->setContextProperty("galleryProfile", QString::fromUtf8(argc > 7 ? argv[7] : "balanced"));
     view.setResizeMode(QQuickView::SizeRootObjectToView);
     view.resize(w, h);
     view.setSource(QUrl::fromLocalFile(QDir(QStringLiteral(GALLERY_DIR)).filePath("Gallery.qml")));

@@ -9,3 +9,9 @@ NMenu 1.0 NMenu.qml
 NSwitch 1.0 NSwitch.qml
 NSearchField 1.0 NSearchField.qml
 NNavBar 1.0 NNavBar.qml
+NCheckBox 1.0 NCheckBox.qml
+NRadioButton 1.0 NRadioButton.qml
+NProgressBar 1.0 NProgressBar.qml
+NTabBar 1.0 NTabBar.qml
+NTabButton 1.0 NTabButton.qml
+NGlassSurface 1.0 NGlassSurface.qml

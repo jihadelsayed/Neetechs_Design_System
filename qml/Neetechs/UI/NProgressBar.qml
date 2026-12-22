@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: MIT
+import QtQuick
+import QtQuick.Controls
+
+// Progress bar. indeterminate shows a sliding block; with reduced motion it becomes a static half fill.
+ProgressBar {
+    id: root
+    implicitHeight: 6
+    implicitWidth: 200
+    Accessible.role: Accessible.ProgressBar
+    Accessible.name: qsTr("Progress")
+    background: Rectangle {
+        radius: height / 2
+        color: NeetechsTokens.colorPressed
+    }
+    contentItem: Item {
+        clip: true
+        Rectangle {
+            visible: !root.indeterminate
+            width: root.visualPosition * parent.width
+            height: parent.height
+            radius: height / 2
+            color: root.enabled ? NeetechsTokens.colorViolet : NeetechsTokens.colorTextDisabled
+        }
+        Rectangle {
+            id: block
+            visible: root.indeterminate
+            width: parent.width * 0.35
+            height: parent.height
+            radius: height / 2
+            color: NeetechsTokens.colorViolet
+            x: NeetechsTokens.reduceMotion ? (parent.width - width) / 2 : 0
+            SequentialAnimation on x {
+                running: root.indeterminate && root.visible && !NeetechsTokens.reduceMotion
+                loops: Animation.Infinite
+                NumberAnimation { from: -block.width; to: block.parent.width; duration: 1200; easing.type: Easing.InOutCubic }
+            }
+        }
+    }
+}

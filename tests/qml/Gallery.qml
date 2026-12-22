@@ -6,7 +6,7 @@ import Neetechs.UI
 // Test gallery: every shared component in one adaptive page. Not shipped.
 Rectangle {
     id: page
-    Component.onCompleted: if (typeof galleryScheme !== "undefined") NeetechsTokens.scheme = galleryScheme
+    Component.onCompleted: if (typeof galleryScheme !== "undefined") { NeetechsTokens.scheme = galleryScheme; NeetechsTokens.profile = galleryProfile }
     LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
     LayoutMirroring.childrenInherit: true
     color: NeetechsTokens.colorSurface
@@ -70,6 +70,32 @@ Rectangle {
             NSwitch { text: qsTr("Reduce motion"); checked: true; width: parent.width }
             NSwitch { text: qsTr("Show recent activity in the launcher and search results"); width: parent.width }
             NSlider { width: Math.min(parent.width, 360); value: 60 }
+            Flow {
+                width: parent.width; spacing: NeetechsTokens.spaceLg
+                NCheckBox { text: qsTr("Checked"); checked: true }
+                NCheckBox { text: qsTr("Partly"); tristate: true; checkState: Qt.PartiallyChecked }
+                NCheckBox { text: qsTr("Unavailable"); enabled: false }
+                NRadioButton { text: qsTr("One"); checked: true }
+                NRadioButton { text: qsTr("Two") }
+            }
+            NProgressBar { width: Math.min(parent.width, 360); value: 0.4 }
+            NProgressBar { width: Math.min(parent.width, 360); indeterminate: true }
+            NTabBar {
+                width: Math.min(parent.width, 420)
+                NTabButton { text: qsTr("General") }
+                NTabButton { text: qsTr("Privacy") }
+                NTabButton { text: qsTr("Advanced") }
+            }
+            Item {
+                width: Math.min(parent.width, 360); height: 120
+                Rectangle { id: backdrop; anchors.fill: parent; radius: 12
+                    gradient: Gradient { orientation: Gradient.Horizontal; GradientStop { position: 0; color: NeetechsTokens.colorViolet } GradientStop { position: 1; color: NeetechsTokens.colorAmber } } }
+                NGlassSurface {
+                    anchors { fill: parent; margins: 20 }
+                    blurSource: backdrop
+                    Text { anchors.centerIn: parent; textFormat: Text.PlainText; text: qsTr("Glass surface"); color: NeetechsTokens.colorText; font.family: NeetechsTokens.fontFamily; font.pixelSize: NeetechsTokens.fontBody }
+                }
+            }
             Text {
                 textFormat: Text.PlainText
                 width: parent.width; wrapMode: Text.Wrap
