@@ -102,7 +102,7 @@ cc += '\n} // namespace neetechs::ui\n';
 
 const outputs = {
   'qml/Neetechs/UI/NeetechsTokens.qml': q,
-  'generated/python/neetechs_tokens.py': py,
+  'python/neetechs_ui/tokens.py': py,
   'generated/cpp/neetechs_tokens.h': cc,
 };
 const check = process.argv.includes('--check');

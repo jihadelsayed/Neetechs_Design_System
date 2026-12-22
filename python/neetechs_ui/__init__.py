@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+"""Neetechs UI for Python / PySide6: shared tokens plus Qt Widgets palette and QSS adapters."""
+from . import tokens, theme
+from .theme import apply, build_palette, build_qss, css_color
+
+__all__ = ["tokens", "theme", "apply", "build_palette", "build_qss", "css_color"]
+__version__ = tokens.VERSION
