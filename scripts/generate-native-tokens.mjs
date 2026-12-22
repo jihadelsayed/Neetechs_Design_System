@@ -101,7 +101,7 @@ for (const [p, t] of entries) {
 cc += '\n} // namespace neetechs::ui\n';
 
 const outputs = {
-  'generated/qml/NeetechsTokens.qml': q,
+  'qml/Neetechs/UI/NeetechsTokens.qml': q,
   'generated/python/neetechs_tokens.py': py,
   'generated/cpp/neetechs_tokens.h': cc,
 };

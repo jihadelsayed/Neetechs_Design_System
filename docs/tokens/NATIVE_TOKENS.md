@@ -5,7 +5,7 @@ Generate: `npm run generate:native-tokens`. Drift check: `npm run check:native-t
 
 | Output | Path | Consumer |
 |---|---|---|
-| QML singleton | `generated/qml/NeetechsTokens.qml` | Qt Quick / PySide6 Qt Quick. Injectable `scheme`, `profile`, `reduceMotion`, `touchMode`; no app globals. |
+| QML singleton | `qml/Neetechs/UI/NeetechsTokens.qml` | Qt Quick / PySide6 Qt Quick. Injectable `scheme`, `profile`, `reduceMotion`, `touchMode`; no app globals. |
 | Python | `generated/python/neetechs_tokens.py` | Qt Widgets palette/QSS adapters, `duration_ms`, `size_class` |
 | C++ header | `generated/cpp/neetechs_tokens.h` | `neetechs::ui` constants (ARGB) |
 

@@ -1,0 +1,11 @@
+module Neetechs.UI
+singleton NeetechsTokens 1.0 NeetechsTokens.qml
+NIcon 1.0 NIcon.qml
+NButton 1.0 NButton.qml
+NSlider 1.0 NSlider.qml
+NTile 1.0 NTile.qml
+NPanel 1.0 NPanel.qml
+NMenu 1.0 NMenu.qml
+NSwitch 1.0 NSwitch.qml
+NSearchField 1.0 NSearchField.qml
+NNavBar 1.0 NNavBar.qml
