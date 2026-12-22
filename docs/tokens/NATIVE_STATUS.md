@@ -7,7 +7,7 @@
 | DS-003 generators | done for QML/Python/C++ | `npm run check:native-tokens`, `tests/unit/native-tokens.test.mjs` |
 | DS-004 QML module | 19 components (adds NComboBox, NDialog, NToast, NListRow): ported NButton, NIcon, NMenu, NNavBar, NPanel, NSearchField, NSlider, NSwitch, NTile; new NCheckBox, NRadioButton, NProgressBar, NTabBar/NTabButton, NGlassSurface | CMake `Neetechs::UI`; 23 offscreen gallery tests (incl. open dialog LTR/RTL) pass in WSL Debian (Qt 6.8.2, software backend) |
 | DS-004 remaining | data table/grid, drawer, popover, breadcrumbs, pagination | not started |
-| DS-008 Python package | `python/neetechs_ui` (tokens + `theme.apply(app, scheme)` QPalette/QSS for Qt Widgets); 8 unittest cases incl. WCAG contrast of text/focus tokens in all three schemes and a real QApplication run (PySide6 6.12, offscreen); no consumer migrated yet | `py -3.12 -m unittest discover -s tests/python` |
+| DS-008 Python package | `python/neetechs_ui` (tokens + `theme.apply(app, scheme)` QPalette/QSS for Qt Widgets); 8 unittest cases incl. WCAG contrast of text/focus tokens in all three schemes and a real QApplication run (PySide6 6.12, offscreen); Bridge migrated (colours from tokens, pinned snapshot, 52 Bridge tests pass); Desktop pilot pending | `py -3.12 -m unittest discover -s tests/python` |
 | DS-005 effects | NGlassSurface: alpha by profile, in-scene MultiEffect blur only in premium, opaque in performance/reduced motion/high contrast | gallery-profile-performance/premium render; no frame-pacing measurement, no 4 GB laptop run, compositor blur not part of the library |
 | DS-006 gallery | native gallery only (3 widths, dark/light/high contrast, LTR/RTL, 1.5x text); no web gallery parity, no screenshot diffing, no real-device run | |
 
