@@ -1,5 +1,10 @@
 # @neetechs/ui
 
+## Universal Design System — library-first ownership
+
+The active [Universal Design System roadmap](https://github.com/jihadelsayed/Neetechs_Design_System/blob/main/docs/UNIVERSAL_DESIGN_SYSTEM_PLAN.md) governs reusable UI work across Neetechs. This repository is the canonical owner of web and native shared UI; existing @neetechs/ui contracts remain supported. Begin DS-001–003, then build and qualify the native module.
+
+
 Official framework-agnostic Neetechs UI design system.
 
 ## Responsive and adaptive behavior
