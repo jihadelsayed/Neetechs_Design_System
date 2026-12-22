@@ -39,6 +39,7 @@ QtObject {
     readonly property color colorTextSecond: scheme === "light" ? "#ff454158" : (scheme === "highContrast" ? "#ffffffff" : "#ffb9c2d0")
     readonly property color colorViolet: scheme === "light" ? "#ff6d3fc0" : (scheme === "highContrast" ? "#ff6d3fc0" : "#ff6d3fc0")
     readonly property color colorVioletPress: scheme === "light" ? "#ff56309c" : (scheme === "highContrast" ? "#ff56309c" : "#ff56309c")
+    readonly property color colorWarning: scheme === "light" ? "#ff9a4a00" : (scheme === "highContrast" ? "#ffffb347" : "#fff59e0b")
     readonly property real effectGlassAlpha: 0.72
     readonly property int effectGlassBlurRadius: 24
     readonly property int fontBody: 14

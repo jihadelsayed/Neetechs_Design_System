@@ -31,7 +31,7 @@ class TokenTests(unittest.TestCase):
 
     def test_text_contrast_meets_aa_in_every_scheme(self):
         for scheme in tokens.SCHEMES:
-            for fg, bg in (("text", "surface"), ("textSecond", "surface"), ("textMuted", "surface"), ("onViolet", "violet")):
+            for fg, bg in (("text", "surface"), ("textSecond", "surface"), ("textMuted", "surface"), ("onViolet", "violet"), ("warning", "surface"), ("danger", "surface"), ("success", "surface"), ("accentText", "surface")):
                 self.assertGreaterEqual(contrast(tokens.color(fg, scheme), tokens.color(bg, scheme)), 4.5, f"{fg}/{bg} {scheme}")
 
     def test_focus_ring_visible_against_surface(self):
@@ -50,6 +50,9 @@ class QssTests(unittest.TestCase):
     def test_alpha_colours_use_rgba(self):
         self.assertIn("rgba(", theme.css_color("hover", "dark"))
         self.assertTrue(theme.css_color("text", "dark").startswith("#"))
+
+    def test_css_colors_covers_every_token(self):
+        self.assertEqual(set(theme.css_colors("light")), set(tokens.COLORS))
 
     def test_unknown_scheme_rejected(self):
         with self.assertRaises(ValueError):

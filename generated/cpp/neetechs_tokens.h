@@ -33,6 +33,7 @@ constexpr std::uint32_t colorTextMuted[3] = {0xFF8F99AB, 0xFF5D5A70, 0xFFE6E6E6}
 constexpr std::uint32_t colorTextSecond[3] = {0xFFB9C2D0, 0xFF454158, 0xFFFFFFFF};
 constexpr std::uint32_t colorViolet[3] = {0xFF6D3FC0, 0xFF6D3FC0, 0xFF6D3FC0};
 constexpr std::uint32_t colorVioletPress[3] = {0xFF56309C, 0xFF56309C, 0xFF56309C};
+constexpr std::uint32_t colorWarning[3] = {0xFFF59E0B, 0xFF9A4A00, 0xFFFFB347};
 constexpr double effectGlassAlpha = 0.72;
 constexpr int effectGlassBlurRadius = 24;
 constexpr int fontBody = 14;

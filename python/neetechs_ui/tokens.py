@@ -31,6 +31,7 @@ COLORS = {
     "textSecond": {"dark": "#ffb9c2d0", "light": "#ff454158", "highContrast": "#ffffffff"},
     "violet": {"dark": "#ff6d3fc0", "light": "#ff6d3fc0", "highContrast": "#ff6d3fc0"},
     "violetPress": {"dark": "#ff56309c", "light": "#ff56309c", "highContrast": "#ff56309c"},
+    "warning": {"dark": "#fff59e0b", "light": "#ff9a4a00", "highContrast": "#ffffb347"},
 }
 
 METRICS = {

@@ -78,3 +78,9 @@ def apply(app, scheme: str = "dark", *, font_scale: float = 1.0) -> None:
     """Install the palette and stylesheet on a QApplication."""
     app.setPalette(build_palette(scheme))
     app.setStyleSheet(build_qss(scheme, font_scale=font_scale))
+
+
+def css_colors(scheme: str = "dark") -> dict:
+    """Every colour token as a QSS-safe string, keyed by token name (for application stylesheets)."""
+    s = _scheme(scheme)
+    return {name: css_color(name, s) for name in tokens.COLORS}

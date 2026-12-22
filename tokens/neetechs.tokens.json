@@ -25,6 +25,7 @@
     "accentText":    {"$type": "color", "$value": {"dark": "#b9a3ee", "light": "#5b30a8", "highContrast": "#d9ccff"}},
     "focus":         {"$type": "color", "$value": {"dark": "#f59e0b", "light": "#6d3fc0", "highContrast": "#ffff00"}},
     "danger":        {"$type": "color", "$value": {"dark": "#f87171", "light": "#b42318", "highContrast": "#ff9a9a"}},
+    "warning":       {"$type": "color", "$value": {"dark": "#f59e0b", "light": "#9a4a00", "highContrast": "#ffb347"}, "$description": "Attention text/icon; amber highlight that stays readable on light surfaces"},
     "success":       {"$type": "color", "$value": {"dark": "#4ade80", "light": "#15803d", "highContrast": "#7dff9f"}},
     "accent":        {"$type": "color", "$value": "{color.violet}", "$description": "User-selectable accent; defaults to brand violet"}
   },
