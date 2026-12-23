@@ -1,0 +1,55 @@
+name: Build and qualify Debian UI packages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: neetechs-ui-debian-release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    defaults:
+      run:
+        shell: bash
+    env:
+      QT_QPA_PLATFORM: offscreen
+      QT_QUICK_BACKEND: software
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Install Debian 13 build and test dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git cmake g++ qt6-base-dev qt6-declarative-dev qt6-l10n-tools qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-effects qml6-module-qtquick-layouts qml6-module-qtquick-templates qml6-module-qtquick-window qml6-module-qtqml-workerscript qml6-module-qtqml qml6-module-qtqml-models breeze-icon-theme
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Native gallery tests
+        run: |
+          cmake -S . -B /tmp/neetechs-native -DBUILD_TESTING=ON
+          cmake --build /tmp/neetechs-native --parallel 2
+          ctest --test-dir /tmp/neetechs-native --output-on-failure
+      - name: Build both architectures
+        run: |
+          mkdir -p /tmp/neetechs-debs/amd64 /tmp/neetechs-debs/arm64
+          sh packaging/build-deb.sh /tmp/neetechs-debs/amd64 amd64
+          sh packaging/build-deb.sh /tmp/neetechs-debs/arm64 arm64
+      - name: Install actual AMD64 packages in disposable Debian container
+        run: |
+          apt-get install -y /tmp/neetechs-debs/amd64/*.deb
+          cmake -S tests/consumer -B /tmp/neetechs-consumer
+          cmake --build /tmp/neetechs-consumer --parallel 2
+          /tmp/neetechs-consumer/consumer
+          dpkg-query -W neetechs-ui-qml neetechs-ui-dev
+      - name: Record qualification and checksums
+        run: |
+          cd /tmp/neetechs-debs
+          printf '%s\n' 'amd64: build, apt install, CMake consumer and QML import passed' 'arm64: built only; NOT runtime-qualified' > QUALIFICATION.txt
+          printf 'source: %s\n' "$GITHUB_SHA" >> QUALIFICATION.txt
+          sha256sum amd64/*.deb arm64/*.deb QUALIFICATION.txt > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: debian-ui-candidates
+          path: /tmp/neetechs-debs/
+          if-no-files-found: error
