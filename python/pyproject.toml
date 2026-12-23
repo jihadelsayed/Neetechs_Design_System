@@ -9,6 +9,11 @@ description = "Neetechs design tokens and Qt Widgets theme adapters (generated f
 license = { text = "MIT" }
 readme = "README.md"
 requires-python = ">=3.10"
+[project.urls]
+Homepage = "https://github.com/jihadelsayed/Neetechs_Design_System"
+Repository = "https://github.com/jihadelsayed/Neetechs_Design_System"
+Documentation = "https://sdk.neetechs.com"
+
 [project.optional-dependencies]
 qt = ["PySide6>=6.7,<7"]
 
