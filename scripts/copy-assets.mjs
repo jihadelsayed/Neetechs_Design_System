@@ -49,6 +49,10 @@ async function copyAssets() {
   const assetFiles = files.filter(shouldCopy);
 
   await Promise.all(assetFiles.map(copyFileToDist));
+
+  // Shared token source (web, QML, Python and C++ are generated from it), for tools and native hosts.
+  await mkdir(join(distDir, 'tokens'), { recursive: true });
+  await cp(join(rootDir, 'tokens', 'neetechs.tokens.json'), join(distDir, 'tokens', 'neetechs.tokens.json'));
 }
 
 await copyAssets();

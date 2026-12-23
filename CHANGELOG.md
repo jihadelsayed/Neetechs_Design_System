@@ -10,6 +10,13 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Shared tokens and native libraries
+
+- Added the `@neetechs/ui/tokens.json` export: the token source the native (QML, Python, C++) outputs are generated from.
+  It describes the native brand palette; the web CSS themes are unchanged.
+- Native libraries are versioned separately (`neetechs-ui` for Python, `Neetechs.UI` / `Neetechs::UI` for Qt).
+
+
 ### Packaging
 
 - CSS now ships from one location: every CSS export points at `dist/`, and `src/` is no longer published. Direct `node_modules/@neetechs/ui/src/...` paths stop working; use the package exports or `dist/neetechs-ui.css`.

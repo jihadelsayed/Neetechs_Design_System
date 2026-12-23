@@ -4,4 +4,4 @@ from . import tokens, theme
 from .theme import apply, build_palette, build_qss, css_color, css_colors
 
 __all__ = ["tokens", "theme", "apply", "build_palette", "build_qss", "css_color", "css_colors"]
-__version__ = tokens.VERSION
+__version__ = "0.1.0"  # package version; tokens.VERSION is the token schema version

@@ -63,6 +63,7 @@
     "./neetechs-ui.css": "./dist/neetechs-ui.css",
     "./base.css": "./dist/styles/index.css",
     "./tokens.css": "./dist/styles/tokens/index.css",
+    "./tokens.json": "./dist/tokens/neetechs.tokens.json",
     "./reset.css": "./dist/styles/reset.css",
     "./themes/dark.css": "./dist/styles/themes/dark.css",
     "./themes/light.css": "./dist/styles/themes/light.css",
