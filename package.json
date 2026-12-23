@@ -47,7 +47,8 @@
     "docs:tokens": "node scripts/generate-token-reference.mjs",
     "check:token-reference": "node scripts/generate-token-reference.mjs --check",
     "generate:native-tokens": "node scripts/generate-native-tokens.mjs",
-    "check:native-tokens": "node scripts/generate-native-tokens.mjs --check"
+    "check:native-tokens": "node scripts/generate-native-tokens.mjs --check",
+    "check:native-parity": "node scripts/check-native-web-parity.mjs"
   },
   "exports": {
     ".": {

@@ -20,3 +20,8 @@ test('every colour defines dark, light and high contrast; no pink brand', () => 
     if (typeof v.$value === 'object') assert.deepEqual(Object.keys(v.$value).sort(), ['dark', 'highContrast', 'light'], k);
   }
 });
+
+test('native tokens stay in parity with the web CSS where declared the same', () => {
+  const out = execFileSync(process.execPath, ['scripts/check-native-web-parity.mjs'], { encoding: 'utf8' });
+  assert.match(out, /0 problems/);
+});
