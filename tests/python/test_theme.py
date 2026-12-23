@@ -39,6 +39,25 @@ class TokenTests(unittest.TestCase):
             self.assertGreaterEqual(contrast(tokens.color("focus", scheme), tokens.color("surface", scheme)), 3.0, scheme)
 
 
+class DesktopPaletteTests(unittest.TestCase):
+    def test_roles_complete_and_overrides_documented(self):
+        from neetechs_ui import desktop_palette as dp
+        for accent in ("orange", "blue"):
+            pal = dp.desktop_colors(accent)
+            for role in ("app", "surface", "border-strong", "accent", "text-primary", "text-disabled", "on-accent"):
+                self.assertRegex(pal[role], r"^#[0-9a-f]{6}$")
+        for role in dp.OVERRIDE_REASONS:
+            self.assertIn(role, dp.desktop_colors("orange"))
+
+    def test_text_and_accent_contrast(self):
+        from neetechs_ui import desktop_palette as dp
+        pal = dp.desktop_colors("orange")
+        for fg in ("text-primary", "text-secondary", "text-muted", "text-disabled"):
+            self.assertGreaterEqual(contrast(pal[fg], pal["surface"]), 3.0 if fg == "text-disabled" else 4.5, fg)
+        self.assertGreaterEqual(contrast(pal["on-accent"], pal["accent"]), 4.5)
+        self.assertGreaterEqual(contrast(pal["border-strong"], pal["surface"]), 3.0)
+
+
 class QssTests(unittest.TestCase):
     def test_every_scheme_builds_without_unresolved_tokens(self):
         for scheme in tokens.SCHEMES:

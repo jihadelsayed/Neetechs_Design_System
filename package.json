@@ -48,7 +48,9 @@
     "check:token-reference": "node scripts/generate-token-reference.mjs --check",
     "generate:native-tokens": "node scripts/generate-native-tokens.mjs",
     "check:native-tokens": "node scripts/generate-native-tokens.mjs --check",
-    "check:native-parity": "node scripts/check-native-web-parity.mjs"
+    "check:native-parity": "node scripts/check-native-web-parity.mjs",
+    "generate:desktop-palette": "node scripts/generate-desktop-palette.mjs",
+    "check:desktop-palette": "node scripts/generate-desktop-palette.mjs --check"
   },
   "exports": {
     ".": {

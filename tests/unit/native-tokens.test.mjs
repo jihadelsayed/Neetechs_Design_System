@@ -25,3 +25,8 @@ test('native tokens stay in parity with the web CSS where declared the same', ()
   const out = execFileSync(process.execPath, ['scripts/check-native-web-parity.mjs'], { encoding: 'utf8' });
   assert.match(out, /0 problems/);
 });
+
+test('desktop palette mirror is generated from the web theme and in sync', () => {
+  const out = execFileSync(process.execPath, ['scripts/generate-desktop-palette.mjs', '--check'], { encoding: 'utf8' });
+  assert.match(out, /in sync/);
+});
