@@ -35,9 +35,11 @@ else()
     message(WARNING "lrelease not found: translations are not built")
 endif()
 
+install(FILES generated/cpp/neetechs_tokens.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/neetechs-ui)
+
 set(NEETECHS_UI_CMAKE_DIR ${CMAKE_INSTALL_LIBDIR}/cmake/NeetechsUI)
 configure_package_config_file(cmake/NeetechsUIConfig.cmake.in ${CMAKE_CURRENT_BINARY_DIR}/NeetechsUIConfig.cmake
-    INSTALL_DESTINATION ${NEETECHS_UI_CMAKE_DIR} PATH_VARS CMAKE_INSTALL_LIBDIR CMAKE_INSTALL_DATADIR)
+    INSTALL_DESTINATION ${NEETECHS_UI_CMAKE_DIR} PATH_VARS CMAKE_INSTALL_LIBDIR CMAKE_INSTALL_DATADIR CMAKE_INSTALL_INCLUDEDIR)
 write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/NeetechsUIConfigVersion.cmake
     COMPATIBILITY SameMinorVersion)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/NeetechsUIConfig.cmake ${CMAKE_CURRENT_BINARY_DIR}/NeetechsUIConfigVersion.cmake

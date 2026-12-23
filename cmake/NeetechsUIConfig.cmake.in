@@ -4,11 +4,13 @@
 @PACKAGE_INIT@
 
 set_and_check(NeetechsUI_QML_DIR "@PACKAGE_CMAKE_INSTALL_LIBDIR@/qt6/qml")
+set_and_check(NeetechsUI_INCLUDE_DIR "@PACKAGE_CMAKE_INSTALL_INCLUDEDIR@/neetechs-ui")
 set(NeetechsUI_TRANSLATIONS_DIR "@PACKAGE_CMAKE_INSTALL_DATADIR@/neetechs-ui/translations")
 
 if(NOT TARGET Neetechs::UI)
     add_library(Neetechs::UI INTERFACE IMPORTED)
-    set_target_properties(Neetechs::UI PROPERTIES INTERFACE_COMPILE_DEFINITIONS "NEETECHS_UI_QML_DIR=\"${NeetechsUI_QML_DIR}\"")
+    set_target_properties(Neetechs::UI PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "${NeetechsUI_INCLUDE_DIR}"
+        INTERFACE_COMPILE_DEFINITIONS "NEETECHS_UI_QML_DIR=\"${NeetechsUI_QML_DIR}\"")
 endif()
 
 check_required_components(NeetechsUI)
