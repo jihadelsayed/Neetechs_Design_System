@@ -20,3 +20,23 @@ theme.apply(app, "dark")  # "dark", "light" or "highContrast"
 - `neetechs_ui.desktop_palette`: the web dark theme values, for programs that keep the web identity.
 
 This is not a QML component library; Qt Quick components are the `Neetechs.UI` module.
+
+## Qt Widgets preview
+
+The local 0.1.1.dev0 candidate adds optional PySide6 components. Published 0.1.0 only
+provides tokens, palette and stylesheet adapters. Do not pin applications to this
+preview. Qualify and publish 0.1.1 separately before moving consumers.
+
+```python
+from neetechs_ui.widgets import StatusPanel, action_button, fade_in
+
+panel = StatusPanel()
+connection = panel.add_status("remote", translate("Connection"), translate("Offline"))
+button = action_button(translate("Connect"), connect, variant="accent")
+fade_in(panel, reduced_motion=preferences.reduced_motion)
+```
+
+Create a QApplication first. Supply translated labels and update the returned label
+with setText. Values remain selectable plain text. Use a unique key per row.
+Button variants are default, accent and danger. Motion respects the supplied preference.
+Run `python -m unittest discover -s tests/python` from the repository root with PySide6.
