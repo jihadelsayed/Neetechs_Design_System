@@ -19,3 +19,8 @@ NComboBox 1.0 NComboBox.qml
 NDialog 1.0 NDialog.qml
 NToast 1.0 NToast.qml
 NListRow 1.0 NListRow.qml
+NTextField 1.0 NTextField.qml
+NFormField 1.0 NFormField.qml
+NDrawer 1.0 NDrawer.qml
+NBreadcrumbs 1.0 NBreadcrumbs.qml
+NPagination 1.0 NPagination.qml

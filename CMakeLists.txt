@@ -3,6 +3,7 @@
 cmake_minimum_required(VERSION 3.21)
 project(NeetechsUI VERSION 0.1.0 LANGUAGES CXX)
 include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
 
 set(NEETECHS_UI_QML_DIR ${CMAKE_CURRENT_SOURCE_DIR}/qml)
 file(GLOB NEETECHS_UI_FILES RELATIVE ${NEETECHS_UI_QML_DIR}/Neetechs/UI CONFIGURE_DEPENDS
@@ -15,7 +16,32 @@ add_library(Neetechs::UI ALIAS neetechs-ui)
 set_target_properties(neetechs-ui PROPERTIES NEETECHS_UI_IMPORT_PATH ${NEETECHS_UI_QML_DIR})
 
 install(DIRECTORY ${NEETECHS_UI_QML_DIR}/Neetechs DESTINATION ${CMAKE_INSTALL_LIBDIR}/qt6/qml)
-install(FILES cmake/NeetechsUIConfig.cmake DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/NeetechsUI)
+
+# Translations of the library's own strings (ar, sv; English is the source). Hosts load
+# neetechs_ui_<lang>.qm with a QTranslator.
+find_program(NEETECHS_LRELEASE NAMES lrelease lrelease-qt6 HINTS /usr/lib/qt6/bin)
+set(NEETECHS_QM_FILES)
+if(NEETECHS_LRELEASE)
+    foreach(lang ar sv)
+        set(qm ${CMAKE_CURRENT_BINARY_DIR}/neetechs_ui_${lang}.qm)
+        add_custom_command(OUTPUT ${qm}
+            COMMAND ${NEETECHS_LRELEASE} ${CMAKE_CURRENT_SOURCE_DIR}/translations/neetechs_ui_${lang}.ts -qm ${qm}
+            DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/translations/neetechs_ui_${lang}.ts VERBATIM)
+        list(APPEND NEETECHS_QM_FILES ${qm})
+    endforeach()
+    add_custom_target(neetechs-ui-translations ALL DEPENDS ${NEETECHS_QM_FILES})
+    install(FILES ${NEETECHS_QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/neetechs-ui/translations)
+else()
+    message(WARNING "lrelease not found: translations are not built")
+endif()
+
+set(NEETECHS_UI_CMAKE_DIR ${CMAKE_INSTALL_LIBDIR}/cmake/NeetechsUI)
+configure_package_config_file(cmake/NeetechsUIConfig.cmake.in ${CMAKE_CURRENT_BINARY_DIR}/NeetechsUIConfig.cmake
+    INSTALL_DESTINATION ${NEETECHS_UI_CMAKE_DIR} PATH_VARS CMAKE_INSTALL_LIBDIR CMAKE_INSTALL_DATADIR)
+write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/NeetechsUIConfigVersion.cmake
+    COMPATIBILITY SameMinorVersion)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/NeetechsUIConfig.cmake ${CMAKE_CURRENT_BINARY_DIR}/NeetechsUIConfigVersion.cmake
+    DESTINATION ${NEETECHS_UI_CMAKE_DIR})
 
 include(CTest)
 if(BUILD_TESTING)
@@ -43,5 +69,17 @@ if(BUILD_TESTING)
     foreach(dir ltr rtl)
         add_test(NAME gallery-dialog-${dir} COMMAND design-gallery-test 360 640 dark ${dir} ${CMAKE_BINARY_DIR}/gallery-dialog-${dir}.png 1.0 balanced dialog)
     endforeach()
+    foreach(dir ltr rtl)
+        add_test(NAME gallery-drawer-${dir} COMMAND design-gallery-test 360 640 dark ${dir} ${CMAKE_BINARY_DIR}/gallery-drawer-${dir}.png 1.0 balanced drawer)
+    endforeach()
+    if(NEETECHS_LRELEASE)
+        foreach(pair "ar;rtl" "sv;ltr")
+            list(GET pair 0 lang)
+            list(GET pair 1 dir)
+            add_test(NAME gallery-translated-${lang} COMMAND design-gallery-test 360 1900 dark ${dir} ${CMAKE_BINARY_DIR}/gallery-translated-${lang}.png)
+            set_tests_properties(gallery-translated-${lang} PROPERTIES TIMEOUT 30
+                ENVIRONMENT NEETECHS_GALLERY_QM=${CMAKE_CURRENT_BINARY_DIR}/neetechs_ui_${lang}.qm)
+        endforeach()
+    endif()
     add_test(NAME gallery-large-text COMMAND design-gallery-test 360 640 dark ltr ${CMAKE_BINARY_DIR}/gallery-large-text.png 1.5)
 endif()

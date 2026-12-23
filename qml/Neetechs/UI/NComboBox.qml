@@ -11,8 +11,8 @@ ComboBox {
     focusPolicy: Qt.StrongFocus
     font.family: NeetechsTokens.fontFamily
     font.pixelSize: NeetechsTokens.fontBody
-    leftPadding: NeetechsTokens.spaceMd
-    rightPadding: NeetechsTokens.spaceMd + 20
+    leftPadding: NeetechsTokens.spaceMd + (mirrored ? 20 : 0)
+    rightPadding: NeetechsTokens.spaceMd + (mirrored ? 0 : 20)
 
     contentItem: Text {
         textFormat: Text.PlainText

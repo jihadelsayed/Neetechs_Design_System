@@ -96,6 +96,23 @@ Rectangle {
                     Text { anchors.centerIn: parent; textFormat: Text.PlainText; text: qsTr("Glass surface"); color: NeetechsTokens.colorText; font.family: NeetechsTokens.fontFamily; font.pixelSize: NeetechsTokens.fontBody }
                 }
             }
+            NFormField {
+                width: Math.min(parent.width, 360); label: qsTr("Display name"); help: qsTr("Shown to other people.")
+                NTextField { width: parent.width; placeholderText: qsTr("Your name") }
+            }
+            NFormField {
+                width: Math.min(parent.width, 360); label: qsTr("Email"); error: qsTr("Enter an address with an @ sign.")
+                NTextField { width: parent.width; text: "person"; invalid: true }
+            }
+            NBreadcrumbs { width: parent.width; items: [ {id: "home", label: qsTr("Home")}, {id: "docs", label: qsTr("Documents")}, {id: "r", label: qsTr("Reports from the last quarter")} ] }
+            NPagination { width: parent.width; currentPage: 2; pageCount: 9; onPageRequested: (page) => currentPage = page }
+            NButton { text: qsTr("Show details"); onClicked: drawer.open() }
+            NDrawer {
+                id: drawer; objectName: "drawer"
+                Component.onCompleted: if (typeof galleryDrawer !== "undefined" && galleryDrawer) open()
+                title: qsTr("Details")
+                NListRow { width: parent.width; text: qsTr("Documents"); detail: qsTr("12 items"); iconName: "folder-symbolic" }
+            }
             NComboBox { width: Math.min(parent.width, 260); model: [qsTr("Dark"), qsTr("Light"), qsTr("System")] }
             Column {
                 width: Math.min(parent.width, 360)

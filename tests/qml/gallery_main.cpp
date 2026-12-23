@@ -4,6 +4,7 @@
 // Fails on any QML warning (binding loops, unresolved names) and on content that
 // overflows horizontally (clipping check on the page's visible items).
 #include <QGuiApplication>
+#include <QTranslator>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickWindow>
@@ -61,10 +62,17 @@ int main(int argc, char **argv)
     const qreal fontScale = argc > 6 ? QString(argv[6]).toDouble() : 1.0;
     QFont f = app.font(); f.setPointSizeF(f.pointSizeF() * fontScale); app.setFont(f);
     if (rtl) app.setLayoutDirection(Qt::RightToLeft);
+    QTranslator translator;
+    const QString qm = qEnvironmentVariable("NEETECHS_GALLERY_QM");
+    if (!qm.isEmpty()) {
+        if (!translator.load(qm) || translator.translate("NPagination", "Next").isEmpty()) { std::fprintf(stderr, "translation failed\n"); return 7; }
+        app.installTranslator(&translator);
+    }
     QQuickView view;
     view.engine()->addImportPath(QStringLiteral(QML_IMPORT_DIR));
     view.engine()->rootContext()->setContextProperty("galleryScheme", QString::fromUtf8(argv[3]));
     view.engine()->rootContext()->setContextProperty("galleryDialog", argc > 8 && QString(argv[8]) == "dialog");
+    view.engine()->rootContext()->setContextProperty("galleryDrawer", argc > 8 && QString(argv[8]) == "drawer");
     view.engine()->rootContext()->setContextProperty("galleryProfile", QString::fromUtf8(argc > 7 ? argv[7] : "balanced"));
     view.setResizeMode(QQuickView::SizeRootObjectToView);
     view.resize(w, h);

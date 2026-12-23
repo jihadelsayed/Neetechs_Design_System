@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# find_package(NeetechsUI 0.1) -> Neetechs::UI. Add NeetechsUI_QML_DIR to the QML engine's import path when the
+# prefix is not a system Qt prefix, then "import Neetechs.UI".
+@PACKAGE_INIT@
+
+set_and_check(NeetechsUI_QML_DIR "@PACKAGE_CMAKE_INSTALL_LIBDIR@/qt6/qml")
+set(NeetechsUI_TRANSLATIONS_DIR "@PACKAGE_CMAKE_INSTALL_DATADIR@/neetechs-ui/translations")
+
+if(NOT TARGET Neetechs::UI)
+    add_library(Neetechs::UI INTERFACE IMPORTED)
+    set_target_properties(Neetechs::UI PROPERTIES INTERFACE_COMPILE_DEFINITIONS "NEETECHS_UI_QML_DIR=\"${NeetechsUI_QML_DIR}\"")
+endif()
+
+check_required_components(NeetechsUI)
