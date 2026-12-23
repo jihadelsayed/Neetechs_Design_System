@@ -1,68 +1,63 @@
-name: Publish Neetechs UI to npm
-
-# Pushes to main run the full verification gate only.
-# Publishing to npm requires an explicit manual run with `publish: true`
-# (Actions → "Publish Neetechs UI to npm" → Run workflow) by the package owner.
+name: Validate and release Neetechs UI to npm
 on:
-  push:
-    branches:
-      - main
-
   workflow_dispatch:
     inputs:
       publish:
-        description: "Publish the release to npm (owner approval required)"
+        description: Publish the reviewed package version to npm
         type: boolean
         default: false
-
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
-  id-token: write
-
+  contents: read
 concurrency:
   group: neetechs-ui-npm-release
   cancel-in-progress: false
-
 jobs:
-  release:
-    name: Verify and (optionally) publish
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
         with:
-          fetch-depth: 0
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v6
+          persist-credentials: false
+      - uses: actions/setup-node@v6
         with:
-          node-version: "24"
-          registry-url: "https://registry.npmjs.org/"
-          package-manager-cache: false
-
-      - name: Update npm
-        run: npm install --global npm@latest
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run static contracts, build, and unit tests
-        run: npm test
-
-      - name: Install accessibility browser
-        run: npx playwright install --with-deps chromium
-
-      - name: Run browser accessibility, responsive, and visual tests
-        run: npx playwright test
-
-      - name: Verify package contents and consumer install
-        run: npm run check:package
-
-      - name: Publish release
-        if: github.event_name == 'workflow_dispatch' && inputs.publish == true
-        run: npm run release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - run: npm run check:native-tokens
+      - run: npm run check:native-parity
+      - run: npm run check:desktop-palette
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - run: npm run check:package
+      - name: Pack exact manifest version
+        run: |
+          mkdir -p "$RUNNER_TEMP/npm-dist"
+          npm pack --pack-destination "$RUNNER_TEMP/npm-dist"
+          cd "$RUNNER_TEMP/npm-dist"
+          sha256sum *.tgz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-dist
+          path: ${{ runner.temp }}/npm-dist/
+          if-no-files-found: error
+  publish:
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org/
+      - run: npm install --global npm@11
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-dist
+          path: dist
+      - run: |
+          cd dist
+          sha256sum -c SHA256SUMS
+          npm publish ./*.tgz --access public --tag latest
