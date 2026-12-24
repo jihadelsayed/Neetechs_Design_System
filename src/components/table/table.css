@@ -51,7 +51,7 @@
   background: var(--nt-bg-surface);
 }
 
-.nt-table tbody tr:last-child td {
+.nt-table tbody tr:last-child :is(td, th) {
   border-block-end: 0;
 }
 

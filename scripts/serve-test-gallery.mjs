@@ -15,7 +15,10 @@ const mime = {
 
 createServer(async (request, response) => {
   const pathname = decodeURIComponent(new URL(request.url ?? '/', `http://localhost:${port}`).pathname);
-  const requested = pathname === '/' ? '/tests/accessibility/gallery.html' : pathname;
+  // NT_FLAT_CSS=1 serves the built single-file stylesheet (the published one)
+  // in place of the source @import graph: same rules, one request per page.
+  const flat = process.env.NT_FLAT_CSS === '1' && pathname === '/src/index.css';
+  const requested = pathname === '/' ? '/tests/accessibility/gallery.html' : flat ? '/dist/neetechs-ui.css' : pathname;
   const file = normalize(join(root, requested));
 
   if (relative(root, file).startsWith('..')) {

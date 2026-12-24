@@ -17,12 +17,17 @@ const ALL: Readonly<Record<NtFooterRegion, boolean>> = { brand: true, social: tr
 /**
  * Variants are presets over one renderer: default regions and a modifier
  * class (nt-footer--<variant>). compact keeps only the bottom bar; minimal
- * drops the columns and social links but keeps the brand.
+ * drops the columns and social links but keeps the brand. marketing is the
+ * full public-site footer; workspace is one quiet line for signed-in
+ * applications; hidden renders nothing.
  */
 export const NT_FOOTER_VARIANTS: Readonly<Record<NtFooterVariant, Readonly<Record<NtFooterRegion, boolean>>>> = Object.freeze({
   standard: ALL,
   raised: ALL,
   compact: { brand: false, social: false, navigation: false, copyright: true, legal: true },
+  marketing: ALL,
+  workspace: { brand: false, social: false, navigation: false, copyright: true, legal: true },
+  hidden: { brand: false, social: false, navigation: false, copyright: false, legal: false },
   minimal: { brand: true, social: false, navigation: false, copyright: true, legal: true },
   custom: ALL,
 });
@@ -63,7 +68,7 @@ export interface NtFooterContent {
 
 /** Resolves options and runtime content into renderer input; null when disabled. */
 export function ntCreateFooterConfig(options: NtFooterOptions = {}, content: NtFooterContent = {}): NtFooterConfig | null {
-  if (options.enabled === false) return null;
+  if (options.enabled === false || options.variant === 'hidden') return null;
   const variant = ntIsFooterVariant(options.variant) ? options.variant : 'standard';
   const features = options.features ?? {};
   const regions: Record<NtFooterRegion, boolean> = { ...NT_FOOTER_VARIANTS[variant], ...options.regions };

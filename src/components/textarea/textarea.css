@@ -49,7 +49,7 @@
 
 .nt-textarea[aria-invalid='true'],
 .nt-textarea--error {
-  border-color: var(--nt-danger-border);
+  border-color: var(--nt-danger);
   box-shadow: 0 0 0 3px var(--nt-danger-bg);
 }
 

@@ -31,6 +31,7 @@ export const NT_HEADER_DEFAULT_LABELS: NtHeaderLabels = Object.freeze({
   help: 'Help',
   settings: 'Settings',
   newTab: 'opens in a new tab',
+  more: 'More',
 });
 
 export interface NtHeaderBrandingOptions {

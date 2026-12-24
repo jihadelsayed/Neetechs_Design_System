@@ -25,9 +25,10 @@ function palette(accent) {
     const ref = v.match(/^var\((--nt-[a-z0-9-]+)\)$/); return ref ? val(ref[1], d + 1) : v.toLowerCase();
   };
   const MAP = {
-    app: '--nt-bg-app', sidebar: '--nt-bg-sidebar', surface: '--nt-bg-surface', 'surface-muted': '--nt-bg-surface-muted',
-    'surface-raised': '--nt-bg-surface-raised', 'surface-hover': '--nt-bg-surface-hover', 'border-subtle': '--nt-border-subtle',
-    border: '--nt-border-default', accent: '--nt-accent', 'accent-hover': '--nt-accent-hover', 'accent-pressed': '--nt-accent-active',
+    // Pinned to the frozen obsidian ramp: web surface changes must not restyle native programs.
+    app: '--nt-color-obsidian-950', sidebar: '--nt-color-obsidian-900', surface: '--nt-color-obsidian-850', 'surface-muted': '--nt-color-obsidian-900',
+    'surface-raised': '--nt-color-obsidian-800', 'surface-hover': '--nt-color-obsidian-800', 'border-subtle': '--nt-color-obsidian-750',
+    border: '--nt-color-obsidian-700', accent: '--nt-accent', 'accent-hover': '--nt-accent-hover', 'accent-pressed': '--nt-accent-active',
     'text-primary': '--nt-text-primary', 'text-secondary': '--nt-text-secondary', 'text-muted': '--nt-text-muted',
     'text-link': '--nt-text-link', 'on-accent': '--nt-accent-contrast',
   };

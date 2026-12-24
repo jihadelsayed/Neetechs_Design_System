@@ -20,5 +20,5 @@
    * fallback for browsers without backdrop-filter. */
   --nt-header-material-bg: var(--nt-glass-bg-strong);
   --nt-header-material-solid-bg: var(--nt-bg-surface);
-  --nt-header-material-border: var(--nt-glass-border);
+  --nt-header-material-border: var(--nt-border-subtle);
 }

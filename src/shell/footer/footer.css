@@ -43,6 +43,24 @@
   border-block-start: 0;
 }
 
+/* Public site: more room above the fold line of the page end. */
+.nt-footer--marketing {
+  --nt-footer-padding-block: var(--nt-space-12);
+}
+
+/* Signed-in workspace: one line on the canvas, aligned with page content. */
+.nt-footer--workspace {
+  border-block-start-color: var(--nt-border-subtle);
+  background: transparent;
+}
+
+.nt-footer--workspace .nt-footer__bottom {
+  max-width: none;
+  padding: var(--nt-space-3) var(--nt-page-padding-md);
+  padding-block-end: max(var(--nt-space-3), env(safe-area-inset-bottom, 0rem));
+  border-block-start: 0;
+}
+
 .nt-footer--raised {
   background: var(--nt-bg-surface);
 }

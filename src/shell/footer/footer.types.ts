@@ -1,7 +1,7 @@
 import type { NtNavItemInput, NtNavRegionMode, NtNavView } from '../../navigation/types.js';
 
 /** Every variant uses one renderer and the existing nt-footer styles. */
-export type NtFooterVariant = 'standard' | 'compact' | 'raised' | 'minimal' | 'custom';
+export type NtFooterVariant = 'standard' | 'compact' | 'raised' | 'minimal' | 'marketing' | 'workspace' | 'hidden' | 'custom';
 
 /**
  * Independently configurable footer regions: brand (logo, name, tagline),

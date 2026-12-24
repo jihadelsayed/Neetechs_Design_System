@@ -14,7 +14,8 @@ export default defineConfig({
   webServer: {
     command: 'node scripts/serve-test-gallery.mjs',
     url: 'http://127.0.0.1:4173/tests/accessibility/gallery.html',
-    reuseExistingServer: false,
+    // NT_REUSE_SERVER=1 lets several shards share one running gallery server.
+    reuseExistingServer: process.env.NT_REUSE_SERVER === '1',
     timeout: 30_000,
   },
 });

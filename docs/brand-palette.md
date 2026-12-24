@@ -1,47 +1,41 @@
-# Neetechs brand palette — obsidian
+# Neetechs brand palette
 
-This document defines the default visual language in `@neetechs/ui`. It is a color-token refresh, not a replacement for the shared appearance controller. Applications consume the library’s semantic `--nt-*` tokens instead of copying these hexadecimal values.
+The default colors of `@neetechs/ui`. Applications use the semantic `--nt-*` tokens and never copy
+these values. Exact values for every token are in [token-reference.md](./token-reference.md).
 
-## Default dark theme
+## Direction
 
-| Role | Token | Value |
-| --- | --- | --- |
-| Page canvas | `--nt-bg-app` | `#0b0e14` |
-| Sidebar | `--nt-bg-sidebar` | `#111622` |
-| Card surface | `--nt-bg-surface` | `#161c2a` |
-| Raised panel / overlay | `--nt-bg-surface-raised` | `#1e2638` |
-| Blue product action | `--nt-accent` | `#528ef5` |
-| AI decorative lavender | `--nt-color-ai-lavender` | `#a78bfa` |
-| Readable AI text | `--nt-ai-fg` | `#ddd6fe` |
-| Primary text | `--nt-text-primary` | `#f8fafc` |
-| Secondary text | `--nt-text-secondary` | `#b6c2d2` |
+Purple is the primary brand accent and orange the second. Pink is not a brand color. Surfaces are
+neutral graphite in the dark theme and white on light gray in the light theme, so the accent is the
+only color that asks for attention.
 
-`--nt-color-brand-blue` and `--nt-color-ai-lavender` are primitive palette identifiers. Components should consume their semantic roles instead. Light mode retains its existing airy neutral backgrounds, with an accessible blue primary action.
+| Role | Token | Dark | Light |
+| --- | --- | --- | --- |
+| Page canvas | `--nt-bg-app` | `#101218` | gray 50 |
+| Header and sidebar | `--nt-bg-header`, `--nt-bg-sidebar` | `#14161c` | white |
+| Card | `--nt-bg-surface` | `#1b1e27` | white |
+| Raised | `--nt-bg-surface-raised` | `#252936` | white |
+| Accent | `--nt-accent` | purple 400 `#a588e6` | purple 600 `#6d3fc0` |
+| Filled action | `--nt-action-primary-bg` | `#7a4fd0`, white text | purple 600, white text |
 
 ## Meaning
 
-- Blue: primary buttons, selected navigation, links, focus, and application progress. Never use blue alone to mean an action succeeded.
-- Lavender/purple: explicitly AI-related origin, suggestion, or processing states. Use readable `--nt-ai-fg` for text on raised surfaces, rather than the decorative lavender swatch.
-- Green: success and completed tasks.
-- Yellow/amber: warning, paused, or attention needed.
-- Red: errors, destructive actions, and blocked operations.
-- Neutral text and surfaces: most content. Avoid decorative glows and a rainbow of per-feature accents.
+- Accent: primary buttons, the selected destination, links, focus and progress. It never means
+  "succeeded".
+- Green, amber, red, light blue: success, warning, error and information, always with text or an icon.
+- AI roles (`--nt-ai-*`): only for content an AI produced or suggested. They stay independent of the
+  chosen accent.
 
-## Preferences and rollout
+## Preferences
 
-The default appearance preference is `{ theme: 'system', accent: 'blue', density: 'comfortable', reduceMotion: 'system', highContrast: 'system' }`. The resolved dark theme uses the obsidian surfaces; `system` still honors OS light/dark, and the light theme remains available. High contrast and reduced motion stay independent.
+The default preference is `{ theme: 'system', accent: 'purple', density: 'comfortable',
+reduceMotion: 'system', highContrast: 'system' }`. Orange, blue, green and neutral stay available.
+**A saved theme or accent always outranks the default and is never reset.**
 
-The existing `orange`, `green`, `purple`, and `neutral` accent options remain supported. **Saved backend or cookie preferences outrank new defaults** and are not silently reset. Consumers must update their `@neetechs/ui` dependency to use this palette; apps with hard-coded colors or separate CSS themes will not automatically adopt it.
+An application that sets `data-nt-accent="blue"` in its `index.html` keeps blue until it removes the
+attribute: that is a choice made in the application, not a saved preference.
 
-Use semantic tokens and the shared appearance controller. Validate readability on the raised surface as well as the canvas; the brand blue uses a dark foreground for action-button text.
+## History
 
-## Obsidian palette refresh (next release)
-
-The dark theme now uses canvas #0B0E14, chrome #111622, card #161C2A,
-raised #1E2638 and border #262E40. The existing orange preference maps to
-amber #F59E0B with dark foreground; the default blue and persisted accent
-preferences remain intact. Metadata uses #94A3B8 rather than #64748B for
-readability. Light and high-contrast themes are unchanged. The compact
-`.nt-brand-mark` is the default for named products using ntCreateHeaderBrand;
-the main website and explicit custom logo URLs retain their existing imagery.
-Consumers must remove hard-coded navy surface bridges to inherit the palette.
+- 0.5.0: purple default accent and graphite dark surfaces (before: blue accent, obsidian navy).
+- The obsidian ramp still exists. The product mark and the native desktop palette use it.

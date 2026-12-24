@@ -56,6 +56,15 @@ Every field of `NtConfigurableSidebarOptions` is optional.
 | `offcanvasBelow` | `'lg'` (64rem) | Below this bound the sidebar becomes a drawer. `null` never makes it a drawer. |
 | `autoCollapseBelow` | none | Below this bound a collapsible sidebar shows the rail without storing a preference. The collapse control then expands it temporarily. |
 | `closeOnNavigate` | `true` | Close the drawer after a navigation. |
+| `iconMode` | `'auto'` | `'auto'` shows the icons entries have and keeps labels aligned; a list without icons is text only. `'all'` gives entries without an icon a letter tile. `'none'` is a text-only sidebar. The rail always shows an icon or a letter. |
+| `density` | `'comfortable'` | `'compact'`, `'comfortable'` or `'spacious'` entry height. |
+| `railGroups` | `'flyout'` | In the rail, a group opens a submenu beside it. `'inline'` lists every nested icon in the rail instead. |
+| `accordion` | `false` | Opening a group closes its siblings. |
+| `filter` | none | `{ label, emptyLabel }` adds a field that narrows the menu as you type. |
+| `footnote` | none | One quiet line at the bottom, such as the version. |
+| `resizable`, `minWidth`, `maxWidth` | `false`, 200, 400 | Drag or arrow keys change the width; stored with the collapse preference. |
+
+An entry's `badge` can be a count or, with `dot: true`, a status dot. A dot always needs a `label`, which is read aloud.
 
 `ntMountSidebar(host, engine, options, mount)` also takes mount options:
 

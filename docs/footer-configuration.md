@@ -36,7 +36,7 @@ Every field of `NtFooterOptions` is optional.
 | --- | --- | --- |
 | `id` | `'nt-footer'` | Element id and prefix for heading ids. |
 | `enabled` | `true` | `false` renders nothing. |
-| `variant` | `'standard'` | `standard`, `raised`, `compact` (bottom bar only), `minimal` (brand and bottom bar), `custom`. |
+| `variant` | `'standard'` | `standard`, `raised`, `compact` (bottom bar only), `minimal` (brand and bottom bar), `marketing` (link columns for public sites), `workspace` (one quiet line for signed-in applications), `hidden` (renders nothing), `custom`. |
 | `menuMode` | `'append'` when `menus` is set | Engine composition mode for the columns: `default`, `append`, `prepend`, `replace`, `none`. |
 | `menus` | none | Columns. Each top-level group or section becomes a column with a heading. Loose top-level links share one column. Deeper groups become labelled sub-lists. |
 | `legalMenus` | none | Links in the bottom bar. |

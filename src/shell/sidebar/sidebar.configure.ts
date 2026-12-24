@@ -16,6 +16,7 @@ export const NT_SIDEBAR_DEFAULT_LABELS: NtSidebarLabels = Object.freeze({
   expand: 'Expand sidebar',
   close: 'Close navigation',
   newTab: 'opens in a new tab',
+  resize: 'Resize sidebar',
 });
 
 /** Default engine region names. Give each sidebar instance its own names to keep menus independent. */
@@ -76,9 +77,28 @@ function brandFrom(options: NtConfigurableSidebarOptions): NtSidebarBrand | unde
   };
 }
 
+/**
+ * Regions match the route separately, so "/automation" above and
+ * "/automation/settings" below can both claim it. The sidebar has one current
+ * item: the most specific match, the first one on a tie.
+ */
+type Areas = readonly [top: readonly NtNavView[], main: readonly NtNavView[], bottom: readonly NtNavView[]];
+function oneActive(areas: Areas): Areas {
+  const strength = (nodes: readonly NtNavView[]): number =>
+    nodes.reduce((best, node) => Math.max(best, node.active ? node.matchLength ?? 0 : -1, strength(node.children)), -1);
+  const strengths = areas.map(strength);
+  if (strengths.filter((value) => value >= 0).length < 2) return areas;
+  const winner = strengths.indexOf(Math.max(...strengths));
+  const clear = (nodes: readonly NtNavView[]): NtNavView[] =>
+    nodes.map((node) => ({ ...node, active: false, inActiveTrail: false, children: clear(node.children) }) as NtNavView);
+  const keep = (index: 0 | 1 | 2): readonly NtNavView[] => (index === winner ? areas[index] : clear(areas[index]));
+  return [keep(0), keep(1), keep(2)];
+}
+
 /** Resolves options and runtime content into renderer input; null when disabled. */
 export function ntCreateSidebarConfig(options: NtConfigurableSidebarOptions = {}, content: NtSidebarContent = {}): NtSidebarConfig | null {
   if (options.enabled === false) return null;
+  const [topItems, items, bottomItems] = oneActive([content.topItems ?? [], content.items ?? [], content.bottomItems ?? []]);
   const variant = ntIsSidebarVariant(options.variant) ? options.variant : 'standard';
   const preset = NT_SIDEBAR_VARIANTS[variant];
   const features = options.features ?? {};
@@ -97,10 +117,16 @@ export function ntCreateSidebarConfig(options: NtConfigurableSidebarOptions = {}
     position: options.position === 'end' ? 'end' : 'start',
     labels: { ...NT_SIDEBAR_DEFAULT_LABELS, ...options.labels },
     ...(brand ? { brand } : {}),
-    items: content.items ?? [],
-    topItems: content.topItems ?? [],
-    bottomItems: content.bottomItems ?? [],
+    items,
+    topItems,
+    bottomItems,
     ...(options.search && features.search !== false ? { search: options.search } : {}),
+    ...(options.filter && features.search !== false ? { filter: options.filter } : {}),
+    iconMode: options.iconMode === 'all' || options.iconMode === 'none' ? options.iconMode : 'auto',
+    ...(options.density === 'compact' || options.density === 'comfortable' || options.density === 'spacious' ? { density: options.density } : {}),
+    railGroups: options.railGroups === 'inline' ? 'inline' : 'flyout',
+    ...(options.resizable === true ? { resizable: true } : {}),
+    ...(options.footnote?.trim() ? { footnote: options.footnote.trim() } : {}),
     // Without a collapse control the variant decides: icons and rail stay a rail, others stay expanded.
     collapsed: collapsible ? collapsed : preset.collapsed,
     collapsible,

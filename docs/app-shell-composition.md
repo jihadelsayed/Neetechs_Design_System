@@ -90,7 +90,10 @@ The shell renders this structure:
 | `header` | none | A resolved header (`ntCreateHeaderConfig`). |
 | `sidebar` | none | Sidebar options. `null` or `enabled: false` removes the sidebar and its grid column. |
 | `footer` | none | Footer options. `null` or `enabled: false` removes the footer. |
-| `slots` | content only | `banner`, `content`, `aside`. |
+| `slots` | content only | `banner`, `toolbar`, `secondary`, `content`, `aside`, `status`. |
+| `layout` | `'workspace'` | `workspace`, `dashboard`, `public`, `documentation`, `settings`, `split`, `centered`, `fullscreen`, `embedded`, `auth`. Presets in `NT_SHELL_LAYOUTS`. |
+| `contentWidth` | per layout | `full`, `wide`, `readable` or `centered`. |
+| `scroll` | per layout | `page` scrolls the document. `regions` fills the window and scrolls content, aside and secondary region separately. |
 | `labels` | English | `skipLink`, `aside`, `openNavigation`. |
 | `direction` | inherited | `'ltr'` or `'rtl'`. |
 

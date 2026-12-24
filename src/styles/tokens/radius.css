@@ -25,15 +25,15 @@
   --nt-radius-control: calc(var(--nt-radius-md) * var(--nt-radius-scale));
   --nt-radius-button: calc(var(--nt-radius-md) * var(--nt-radius-scale));
   --nt-radius-input: calc(var(--nt-radius-md) * var(--nt-radius-scale));
-  --nt-radius-card: calc(var(--nt-radius-xl) * var(--nt-radius-scale));
-  --nt-radius-panel: calc(var(--nt-radius-xl) * var(--nt-radius-scale));
-  --nt-radius-dialog: calc(var(--nt-radius-2xl) * var(--nt-radius-scale));
-  --nt-radius-drawer: calc(var(--nt-radius-2xl) * var(--nt-radius-scale));
+  --nt-radius-card: calc(var(--nt-radius-lg) * var(--nt-radius-scale));
+  --nt-radius-panel: calc(var(--nt-radius-lg) * var(--nt-radius-scale));
+  --nt-radius-dialog: calc(var(--nt-radius-xl) * var(--nt-radius-scale));
+  --nt-radius-drawer: calc(var(--nt-radius-xl) * var(--nt-radius-scale));
   --nt-radius-badge: var(--nt-radius-full);
   --nt-radius-avatar: var(--nt-radius-full);
   --nt-radius-indicator: calc(var(--nt-radius-sm) * var(--nt-radius-scale));
-  --nt-radius-item: calc(var(--nt-radius-lg) * var(--nt-radius-scale));
-  --nt-radius-popover: calc(var(--nt-radius-xl) * var(--nt-radius-scale));
-  --nt-radius-toast: calc(var(--nt-radius-xl) * var(--nt-radius-scale));
+  --nt-radius-item: calc(var(--nt-radius-md) * var(--nt-radius-scale));
+  --nt-radius-popover: calc(var(--nt-radius-lg) * var(--nt-radius-scale));
+  --nt-radius-toast: calc(var(--nt-radius-lg) * var(--nt-radius-scale));
   --nt-radius-pill: var(--nt-radius-full);
 }

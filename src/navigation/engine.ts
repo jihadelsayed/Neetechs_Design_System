@@ -317,7 +317,7 @@ export function ntCreateNavigation(config: NtNavigationConfig = {}, options: NtN
         }
         const children = node.kind === 'group' || node.kind === 'section' ? build(node.children, depth + 1) : [];
         const open = node.kind === 'group' ? state.expanded.get(node.id) ?? (node.expanded || inActiveTrail) : false;
-        const view = { ...node, text: textOf(node.label, node.labelKey), depth, active, inActiveTrail, open, children } as NtNavView;
+        const view = { ...node, text: textOf(node.label, node.labelKey), depth, active, ...(active && match ? { matchLength: match.length } : {}), inActiveTrail, open, children } as NtNavView;
         return view;
       });
     const items = build(visible, 1);

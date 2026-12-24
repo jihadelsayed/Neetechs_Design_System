@@ -244,7 +244,7 @@ export function ntValidateAppearanceConfig(input: NtAppearanceConfig | unknown =
     theme = availableThemes[0]!;
   }
 
-  const accent = raw.accent === undefined ? 'blue' : normalizeAccentPreference(raw.accent);
+  const accent = raw.accent === undefined ? 'purple' : normalizeAccentPreference(raw.accent);
   if (accent === null) issues.push(issue('invalid-accent', 'accent', 'Use orange, blue, green, purple or neutral; using blue.'));
   const density = raw.density === undefined ? 'comfortable' : normalizeDensityPreference(raw.density);
   if (density === null) issues.push(issue('invalid-density', 'density', 'Use compact, comfortable or spacious; using comfortable.'));
@@ -269,7 +269,7 @@ export function ntValidateAppearanceConfig(input: NtAppearanceConfig | unknown =
       allowThemeSwitching: raw.allowThemeSwitching !== false,
       availableThemes,
       themes,
-      accent: accent ?? 'blue',
+      accent: accent ?? 'purple',
       density: density ?? 'comfortable',
       branding: branding.value,
       persistence: {

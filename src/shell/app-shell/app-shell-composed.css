@@ -54,6 +54,99 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, var(--nt-sidebar-width));
 }
 
+.nt-app-shell__body--secondary {
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+}
+
+.nt-app-shell__body--secondary.nt-app-shell__body--aside {
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, var(--nt-sidebar-width));
+}
+
+.nt-app-shell__secondary {
+  min-inline-size: 0;
+  padding: var(--nt-space-4);
+  border-inline-end: 1px solid var(--nt-border-subtle);
+}
+
+.nt-app-shell__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nt-space-3);
+  min-inline-size: 0;
+  padding: var(--nt-space-3) var(--nt-page-padding-md);
+  border-block-end: 1px solid var(--nt-border-subtle);
+}
+
+.nt-app-shell__status {
+  display: flex;
+  align-items: center;
+  gap: var(--nt-space-4);
+  min-inline-size: 0;
+  min-block-size: var(--nt-space-8);
+  padding-inline: var(--nt-page-padding-md);
+  border-block-start: 1px solid var(--nt-border-subtle);
+  background: var(--nt-bg-sidebar);
+  color: var(--nt-text-muted);
+  font: var(--nt-text-caption);
+}
+
+/* Content width: a centered column inside main, so main keeps its landmark size. */
+.nt-app-shell--content-wide .nt-app-shell__content,
+.nt-app-shell--content-readable .nt-app-shell__content,
+.nt-app-shell--content-centered .nt-app-shell__content {
+  inline-size: 100%;
+  margin-inline: auto;
+}
+
+.nt-app-shell--content-wide .nt-app-shell__content {
+  max-inline-size: var(--nt-container-2xl);
+}
+
+.nt-app-shell--content-readable .nt-app-shell__content {
+  max-inline-size: var(--nt-container-lg);
+}
+
+.nt-app-shell--content-centered .nt-app-shell__body {
+  align-items: center;
+}
+
+.nt-app-shell--content-centered .nt-app-shell__content {
+  max-inline-size: var(--nt-container-sm);
+}
+
+/* Independent scrolling: the shell fills the viewport and its regions scroll. */
+@media not all and (max-width: 64rem) {
+  .nt-app-shell--scroll-regions {
+    block-size: 100vh;
+    block-size: 100dvh;
+    overflow: hidden;
+  }
+
+  .nt-app-shell--scroll-regions .nt-app-shell__main {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .nt-app-shell--scroll-regions .nt-app-shell__body {
+    flex: 1 1 0;
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: 0;
+  }
+
+  .nt-app-shell--scroll-regions :is(.nt-app-shell__content, .nt-app-shell__aside, .nt-app-shell__secondary) {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Embedded in another page or frame: as tall as its content. */
+.nt-app-shell.nt-app-shell--layout-embedded,
+.nt-app-shell--layout-embedded .nt-app-shell__main {
+  min-block-size: 0;
+}
+
 .nt-app-shell__content:focus-visible {
   outline: 2px solid var(--nt-focus-ring);
   outline-offset: -2px;
@@ -72,6 +165,37 @@
   margin-inline-start: var(--nt-space-2);
 }
 
+.nt-app-shell__menu-toggle > svg {
+  width: var(--nt-icon-size-md);
+  height: var(--nt-icon-size-md);
+}
+
+/* With a sidebar drawer the shell owns the menu button. The header's own
+ * button then holds the remaining controls, so it shows dots and moves last. */
+.nt-app-shell__menu-toggle ~ .nt-app-shell__region .nt-header__mobile-trigger {
+  order: 9;
+  margin-inline-start: auto;
+}
+
+@media (max-width: 64rem) {
+  .nt-app-shell__menu-toggle ~ .nt-app-shell__region .nt-header__left {
+    flex: 1 1 auto;
+  }
+}
+
+.nt-app-shell__menu-toggle ~ .nt-app-shell__region .nt-header__mobile-trigger > svg {
+  display: none;
+}
+
+.nt-app-shell__menu-toggle ~ .nt-app-shell__region .nt-header__mobile-trigger::before {
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: var(--nt-radius-pill);
+  background: currentColor;
+  box-shadow: 0 -0.4rem currentColor, 0 0.4rem currentColor;
+  content: '';
+}
+
 .nt-app-shell--composed .nt-app-shell__menu-toggle[data-nt-shell-menu='always'] {
   display: inline-flex;
 }
@@ -87,8 +211,15 @@
     display: inline-flex;
   }
 
-  .nt-app-shell__body--aside {
+  .nt-app-shell__body--aside,
+  .nt-app-shell__body--secondary,
+  .nt-app-shell__body--secondary.nt-app-shell__body--aside {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nt-app-shell__secondary {
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--nt-border-subtle);
   }
 
   .nt-app-shell__aside {
@@ -106,6 +237,14 @@
 @media (max-width: 40rem) {
   .nt-app-shell--composed .nt-app-shell__menu-toggle[data-nt-shell-menu='sm'] {
     display: inline-flex;
+  }
+}
+
+/* The brand shows once: while the sidebar is on screen with its brand, the
+ * header leaves its own out. Below the drawer bound the header shows it. */
+@media not all and (max-width: 64rem) {
+  .nt-app-shell--composed:has(.nt-sidebar-frame--offcanvas-lg .nt-sidebar__brand) .nt-header[data-nt-header] .nt-header__brand {
+    display: none;
   }
 }
 

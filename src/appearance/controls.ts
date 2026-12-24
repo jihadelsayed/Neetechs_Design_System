@@ -102,7 +102,7 @@ const prefixOf = (options: NtAppearanceControlOptions): string =>
   /^[A-Za-z][\w-]{0,40}$/.test(options.idPrefix ?? '') ? (options.idPrefix as string) : 'nt-appearance';
 
 const DENSITIES: readonly NtDensityPreference[] = ['compact', 'comfortable', 'spacious'];
-const ACCENTS: readonly NtAccentPreference[] = ['blue', 'orange', 'green', 'purple', 'neutral'];
+const ACCENTS: readonly NtAccentPreference[] = ['purple', 'orange', 'blue', 'green', 'neutral'];
 
 function radioItem(name: string, control: string, value: string, checked: boolean, content: string, label: string): string {
   return (

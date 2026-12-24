@@ -17,6 +17,18 @@
   --nt-shadow-xl:
     0 24px 64px rgba(0, 0, 0, 0.32);
 
+  /* Soft steps for light surfaces, where the default alphas read as smudges. */
+  --nt-shadow-soft-sm:
+    0 1px 2px rgba(20, 22, 28, 0.06);
+
+  --nt-shadow-soft-md:
+    0 1px 2px rgba(20, 22, 28, 0.05),
+    0 6px 16px rgba(20, 22, 28, 0.08);
+
+  --nt-shadow-soft-lg:
+    0 2px 6px rgba(20, 22, 28, 0.06),
+    0 16px 40px rgba(20, 22, 28, 0.14);
+
   --nt-shadow-overlay:
     0 28px 80px rgba(0, 0, 0, 0.42);
 

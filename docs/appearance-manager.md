@@ -25,7 +25,7 @@ const appearance = createAppearanceManager({
   themes: [
     { id: 'ocean', label: 'Ocean', base: 'dark', tokens: { '--nt-bg-app': '#06121f' } },
   ],
-  accent: 'blue',
+  accent: 'purple',
   density: 'comfortable',
   branding: {
     primaryColor: '#0f766e',
@@ -74,7 +74,7 @@ rejected and why; every rejected value falls back to the documented default.
 | Theme tokens | `--nt-*` names only, at most 200; brand input tokens (`--nt-brand-*`) are rejected; primitive tokens produce a warning |
 | Token and font values | At most 200 characters; none of `;` `{` `}` `<` `>` `\` `"` `&` `@` or `javascript:`; the only CSS functions allowed are color functions (`rgb`, `hsl`, `oklch`, `color-mix` and similar), `var` and math functions (`calc`, `min`, `max`, `clamp`). Anything that can load a resource (`url`, `image-set`, `cross-fade`) is rejected. Quote font names with single quotes |
 | Colors | Parsed as hex, `rgb()` or `hsl()`; unparseable colors are rejected |
-| Theme, accent, density | Unknown values fall back to `system`, `blue`, `comfortable` |
+| Theme, accent, density | Unknown values fall back to `system`, `purple`, `comfortable` |
 
 Tokens are applied through CSSOM (`style.setProperty`), never by writing
 markup, so values cannot escape their declaration. `ntCheckBrandContrast`

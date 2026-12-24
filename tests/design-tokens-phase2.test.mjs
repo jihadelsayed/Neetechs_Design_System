@@ -112,9 +112,9 @@ test('color-bearing component tokens re-resolve inside nested appearance scopes'
   }
 });
 
-test('dark theme surfaces use the obsidian primitives instead of literals', async () => {
+test('dark theme surfaces use the graphite primitives instead of literals', async () => {
   const dark = await read('src/styles/themes/dark.css');
-  for (const literal of ['#0b0e14', '#111622', '#161c2a', '#1e2638', '#262e40', '#374257', '#58657a']) {
+  for (const literal of ['#101218', '#14161c', '#1b1e27', '#252936', '#2d3140', '#3b4052', '#5b6375']) {
     assert.ok(!dark.toLowerCase().includes(literal), `${literal} should be a primitive`);
   }
 });

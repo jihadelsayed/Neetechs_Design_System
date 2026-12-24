@@ -7,9 +7,9 @@ start from. Exact values are in [token-reference.md](./token-reference.md).
 
 ## Character
 
-Calm, precise and dense enough for work. The dark theme is the default: an
-obsidian blue-black frame with slightly lifted surfaces, cool neutral text and
-a single blue action color. Warm amber is the Neetechs signature: it appears in
+Calm, precise and dense enough for work. The dark theme is the default: a
+neutral graphite frame with slightly lifted surfaces, cool neutral text and
+a single purple action color. Warm amber is the Neetechs signature: it appears in
 the product mark, the orange accent preset and the highlight role, never as a
 status color.
 
@@ -17,11 +17,11 @@ status color.
 
 | Role | Token | Dark | Light |
 | --- | --- | --- | --- |
-| Page canvas | `--nt-bg-app` | obsidian 950 | gray 50 |
-| Sidebar and header | `--nt-bg-sidebar`, `--nt-bg-header` | obsidian 900 | white |
-| Surface (cards) | `--nt-bg-surface` | obsidian 850 | white |
-| Raised and hover | `--nt-bg-surface-raised` | obsidian 800 | white |
-| Primary action | `--nt-action-primary-bg` | brand blue | accessible blue |
+| Page canvas | `--nt-bg-app` | graphite 950 | gray 50 |
+| Sidebar and header | `--nt-bg-sidebar`, `--nt-bg-header` | graphite 900 | white |
+| Surface (cards) | `--nt-bg-surface` | graphite 850 | white |
+| Raised and hover | `--nt-bg-surface-raised` | graphite 800 | white |
+| Primary action | `--nt-action-primary-bg` | violet | purple 600 |
 | Highlight | `--nt-highlight` | amber 400 | amber 700 |
 | AI | `--nt-ai-fg` | lavender | purple 600 |
 

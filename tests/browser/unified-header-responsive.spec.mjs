@@ -188,8 +188,7 @@ for (const width of [1025, 1280, 1440]) {
         const notification = page.locator('#fixture-header-notifications-trigger');
         await expect(notification).toHaveAccessibleName('Long notification label (99)');
         await expect(notification.locator('.nt-header__notification-count')).toBeVisible();
-        if (width <= 1280) await expect(notification.locator('.nt-header__control-label')).toBeHidden();
-        else await expect(notification.locator('.nt-header__control-label')).toBeVisible();
+        await expect(notification.locator('.nt-header__control-label')).toBeHidden();
         await notification.click();
         await expect(page.locator('#fixture-header-notifications-panel')).toBeVisible();
         await page.keyboard.press('Escape');

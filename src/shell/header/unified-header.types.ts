@@ -124,6 +124,8 @@ export interface NtHeaderLabels {
   readonly settings?: string;
   /** Spoken suffix for links that open a new tab, e.g. "opens in a new tab". */
   readonly newTab?: string;
+  /** Trigger of the menu holding navigation entries that do not fit. Default "More". */
+  readonly more?: string;
 }
 
 export interface NtHeaderChoice {
@@ -132,12 +134,27 @@ export interface NtHeaderChoice {
   /** Action identifier handled by the host (theme or language, for example). */
   readonly action: string;
   readonly disabled?: boolean;
+  /** Short code shown beside the label, for example a language code ("sv"). */
+  readonly code?: string;
+  /** Second line, for example the language name in the current language. */
+  readonly description?: string;
+  /** BCP 47 tag of the label's own language, so it is spoken and shaped correctly. */
+  readonly lang?: string;
+  /**
+   * Render the choice as a link to this URL (a localized route). Without an
+   * onAction handler the browser follows it; it also works before hydration.
+   */
+  readonly href?: string;
 }
 
 export interface NtHeaderChoiceMenu {
   readonly label: string;
   readonly selectedId: string;
   readonly choices: readonly NtHeaderChoice[];
+  /** Show the selected choice (label and code) on the control instead of the menu label. */
+  readonly showSelected?: boolean;
+  /** Render a filter field above the choices, for long lists. */
+  readonly filter?: { readonly label: string; readonly emptyLabel: string };
 }
 
 /** Optional host-owned notification summary. No fetching or read-state mutation in UI. */
@@ -214,7 +231,8 @@ export interface NtHeaderNavigation {
 /** Trusted host integration; kept separate from serializable SSR config. */
 export interface NtHeaderMountOptions {
   /** Handle action identifiers (logout, theme, etc.) in the host. */
-  readonly onAction?: (activation: NtHeaderActivation) => void;
+  /** Return true to stop the browser following a choice's href. */
+  readonly onAction?: (activation: NtHeaderActivation) => void | boolean;
   /** Return true only when an unmodified internal navigation was handled. */
   readonly onNavigate?: (navigation: NtHeaderNavigation) => boolean;
 }

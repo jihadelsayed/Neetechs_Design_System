@@ -4,8 +4,25 @@ import type { NtFooterConfig, NtFooterOptions, NtFooterRegionNames, NtFooterSlot
 import type { NtSidebarMount, NtSidebarMountOptions } from '../sidebar/sidebar.mount.js';
 import type { NtFooterMount, NtFooterMountOptions } from '../footer/footer.mount.js';
 
-/** Slots the shell itself provides: above the header, inside main, and a complementary column. */
-export type NtShellSlot = 'banner' | 'content' | 'aside';
+/**
+ * Slots the shell itself provides: banner (above the header), toolbar
+ * (breadcrumbs and page actions under it), secondary (section navigation
+ * before the content), content (main), aside (complementary column) and
+ * status (status bar at the end).
+ */
+export type NtShellSlot = 'banner' | 'toolbar' | 'secondary' | 'content' | 'aside' | 'status';
+
+/**
+ * Page layouts. Each is a preset of width, scrolling and default regions;
+ * every setting can be overridden.
+ */
+export type NtShellLayout = 'workspace' | 'dashboard' | 'public' | 'documentation' | 'settings' | 'split' | 'centered' | 'fullscreen' | 'embedded' | 'auth';
+
+/** full: edge to edge. wide and readable: centered columns. centered: a small column in the middle of the page. */
+export type NtShellContentWidth = 'full' | 'wide' | 'readable' | 'centered';
+
+/** page: the document scrolls. regions: the shell fills the viewport and main, secondary and aside scroll on their own. */
+export type NtShellScroll = 'page' | 'regions';
 
 export interface NtShellLabels {
   readonly skipLink: string;
@@ -13,6 +30,8 @@ export interface NtShellLabels {
   readonly aside: string;
   /** The menu button that opens the sidebar drawer. */
   readonly openNavigation: string;
+  /** Accessible name of the secondary slot. Default "Section". */
+  readonly secondary?: string;
 }
 
 /** Fully resolved shell renderer input. Build it with ntCreateShellConfig. */
@@ -23,7 +42,10 @@ export interface NtShellConfig {
   readonly header: NtHeaderConfig | null;
   readonly sidebar: NtSidebarConfig | null;
   readonly footer: NtFooterConfig | null;
-  readonly slots: Readonly<Record<NtShellSlot, boolean>>;
+  readonly slots: Readonly<Partial<Record<NtShellSlot, boolean>>>;
+  readonly layout?: NtShellLayout;
+  readonly contentWidth?: NtShellContentWidth;
+  readonly scroll?: NtShellScroll;
   readonly direction?: 'ltr' | 'rtl';
 }
 
@@ -37,7 +59,11 @@ export interface NtShellOptions {
   readonly sidebar?: NtConfigurableSidebarOptions | null;
   /** Footer options (ntMountFooter); null or enabled: false for none. */
   readonly footer?: NtFooterOptions | null;
-  /** Shell slots to render. content is on by default; banner and aside are off. */
+  /** Default 'workspace'. */
+  readonly layout?: NtShellLayout;
+  readonly contentWidth?: NtShellContentWidth;
+  readonly scroll?: NtShellScroll;
+  /** Shell slots to render. content is on by default; the others are off. */
   readonly slots?: Partial<Record<NtShellSlot, boolean>>;
   readonly direction?: 'ltr' | 'rtl';
 }

@@ -120,6 +120,7 @@
 .nt-header__account-chevron {
   display: inline-block;
   flex: 0 0 auto;
+  margin-inline: var(--nt-space-1);
   width: 0.4em;
   height: 0.4em;
   margin-block-start: -0.2em;
@@ -132,6 +133,15 @@
 .nt-header__account[aria-expanded='true'] .nt-header__account-chevron {
   margin-block-start: 0.2em;
   transform: rotate(225deg);
+}
+
+/* The arrow is drawn from logical borders, which mirror: turn it back down. */
+.nt-header__account-chevron:dir(rtl) {
+  transform: rotate(-45deg);
+}
+
+.nt-header__account[aria-expanded='true'] .nt-header__account-chevron:dir(rtl) {
+  transform: rotate(-225deg);
 }
 
 .nt-header__left,
@@ -363,6 +373,26 @@
   flex: 0 1 auto;
 }
 
+/* Fitted navigation (set by ntMountHeader): entries keep their full label
+ * and the ones that do not fit move to the "More" menu. */
+.nt-header[data-nt-header] .nt-header__nav[data-nt-nav-fit] {
+  flex: 1 1 0;
+}
+
+.nt-header[data-nt-header] .nt-header__nav[data-nt-nav-fit] .nt-navbar__item {
+  flex: 0 0 auto;
+}
+
+.nt-header[data-nt-header] .nt-navbar__item[hidden],
+.nt-navbar__more-entry[hidden],
+.nt-header__choice-filter ~ [hidden] {
+  display: none;
+}
+
+.nt-navbar__more-entry + .nt-navbar__more-entry .nt-header__panel-heading {
+  margin-block-start: var(--nt-space-1);
+}
+
 .nt-header[data-nt-header] :is(.nt-navbar__link, .nt-navbar__trigger, .nt-header__extras > .nt-button) {
   min-width: 0;
   max-width: 100%;
@@ -552,11 +582,19 @@
   flex: 0 0 auto;
 }
 
+/* Secondary controls are icons: aria-label names them and the menu they open
+ * repeats the name. A control that shows its selection keeps the full text. */
 .nt-header[data-nt-header] .nt-header__control-label {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  display: none;
   white-space: nowrap;
+}
+
+.nt-header[data-nt-header] .nt-header__control-label:has(+ .nt-header__control-code) {
+  display: inline;
+}
+
+.nt-header[data-nt-header] .nt-header__extras > .nt-dropdown {
+  flex: 0 0 auto;
 }
 
 .nt-header[data-nt-header] .nt-avatar__image {
@@ -600,7 +638,6 @@
 .nt-header[data-nt-header] .nt-profile-menu__item[aria-pressed='true'] {
   background: var(--nt-selection-bg);
   color: var(--nt-selection-fg);
-  border-color: var(--nt-selection-border);
 }
 
 :is(.nt-header[data-nt-header], .nt-mobile-nav[data-nt-header-mobile]) :is(button, a)[aria-disabled='true'] {
@@ -630,6 +667,87 @@
 @media (forced-colors: active) {
   .nt-header[data-nt-header] .nt-profile-menu__item[aria-pressed='true'],
   .nt-mobile-nav[data-nt-header-mobile] .nt-mobile-nav__item[aria-pressed='true'] {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+/* Choices with a code, native name or description (language selector). */
+.nt-header__choice {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nt-header__choice-description {
+  color: var(--nt-text-muted);
+  font: var(--nt-text-caption);
+}
+
+.nt-header__choice-code,
+.nt-header__control-code {
+  flex: 0 0 auto;
+  color: var(--nt-text-secondary);
+  font: var(--nt-text-label-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+[aria-expanded='true'] > .nt-header__control-code,
+[aria-pressed='true'] > .nt-header__choice-code,
+[aria-current='true'] > .nt-header__choice-code {
+  color: inherit;
+}
+
+.nt-header__choice-filter {
+  padding-block-end: var(--nt-space-2);
+}
+
+.nt-header__choice-empty {
+  margin: 0;
+  padding: var(--nt-space-2) var(--nt-space-3);
+  color: var(--nt-text-muted);
+  font: var(--nt-text-body-sm);
+}
+
+.nt-profile-menu__item[aria-current='true'] {
+  background: var(--nt-selection-bg);
+  color: var(--nt-selection-fg);
+}
+
+.nt-profile-menu__item[aria-current='true'] .nt-header__choice-label,
+.nt-profile-menu__item[aria-pressed='true'] .nt-header__choice-label {
+  font-weight: var(--nt-font-weight-semibold);
+}
+
+.nt-profile-menu__item:is([aria-current='true'], [aria-pressed='true']) :is(.nt-header__choice-code, .nt-header__choice-description) {
+  color: inherit;
+}
+
+/* Standalone language selector: the header control outside a header. */
+.nt-language-selector {
+  display: inline-flex;
+}
+
+.nt-language-selector .nt-header__icon {
+  display: block;
+  flex: 0 0 auto;
+  inline-size: var(--nt-icon-size-md);
+  block-size: var(--nt-icon-size-md);
+}
+
+.nt-language-selector .nt-header__account {
+  padding-inline-start: var(--nt-space-2);
+}
+
+.nt-language-selector .nt-dropdown__content {
+  min-inline-size: min(14rem, calc(100vw - var(--nt-space-4)));
+  max-block-size: min(24rem, 60dvh);
+  overflow: auto;
+}
+
+@media (forced-colors: active) {
+  .nt-profile-menu__item[aria-current='true'] {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
   }
@@ -716,7 +834,33 @@
 }
 
 .nt-header__search-region {
+  flex: 0 1 18rem;
   gap: var(--nt-space-2);
+}
+
+/* Narrow desktop: a search action keeps its icon and name; its label and
+ * shortcut give their space to the navigation. */
+@media (max-width: 80rem) {
+  .nt-header[data-nt-header] .nt-header__nav + .nt-header__search-region:has(> button.nt-header__search:only-child) {
+    flex: 0 0 auto;
+  }
+
+  .nt-header[data-nt-header] .nt-header__nav + .nt-header__search-region > button.nt-header__search:only-child {
+    inline-size: var(--nt-control-height-md);
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .nt-header[data-nt-header] .nt-header__nav + .nt-header__search-region > button.nt-header__search:only-child .nt-header__search-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
+  }
+
+  .nt-header[data-nt-header] .nt-header__nav + .nt-header__search-region > button.nt-header__search:only-child .nt-header__search-kbd {
+    display: none;
+  }
 }
 
 button.nt-header__search {

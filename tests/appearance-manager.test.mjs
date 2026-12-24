@@ -252,7 +252,7 @@ test('config validation reports and replaces invalid values with safe defaults',
     branding: { primaryColor: 'blue', borderRadius: 9 }, persistence: { storageKey: 'bad key!' },
   });
   assert.equal(value.theme, 'system');
-  assert.equal(value.accent, 'blue');
+  assert.equal(value.accent, 'purple');
   assert.equal(value.density, 'comfortable');
   assert.deepEqual(value.availableThemes, ['dark']);
   assert.deepEqual(value.branding, {});

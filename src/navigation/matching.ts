@@ -6,6 +6,8 @@ export interface NtNavMatch {
   readonly id: string;
   /** Ids from the root to the match, the match included. */
   readonly trail: readonly string[];
+  /** Length of the matching path: the more specific match has the longer one. */
+  readonly length: number;
 }
 
 /**
@@ -39,7 +41,7 @@ export function ntMatchNavigation(items: readonly NtNavNode[], path: string | nu
           if (!ntNavRouteMatches(candidate, path, node.exact && candidate === node.route)) continue;
           const length = ntNormalizeNavPath(candidate).length;
           if (length > bestLength) {
-            best = { id: node.id, trail: here };
+            best = { id: node.id, trail: here, length };
             bestLength = length;
           }
         }

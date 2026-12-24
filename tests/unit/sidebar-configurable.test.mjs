@@ -103,11 +103,11 @@ test('menus render multi-level groups, sections, dividers, badges and states', (
   assert.match(html, /\(opens in a new tab\)/);
 });
 
-test('closed groups are inert except in the rail, where every item shows', () => {
+test('closed groups are inert except in an inline rail, where every item shows', () => {
   const closed = sidebar({}, '/billing');
   const html = ntRenderSidebar(closed.config);
   assert.match(html, /id="nt-sidebar-main-projects-items" inert>/);
-  const rail = ntRenderSidebar({ ...closed.config, collapsed: true });
+  const rail = ntRenderSidebar({ ...closed.config, collapsed: true, railGroups: 'inline' });
   assert.doesNotMatch(rail, / inert>/);
   assert.match(rail, /class="nt-sidebar nt-sidebar--collapsed"/);
 });

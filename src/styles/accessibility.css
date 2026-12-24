@@ -40,7 +40,12 @@ summary:focus-visible,
 }
 
 /* Primary actions and icon-only controls expose a real hit area. */
-:where(.nt-button--primary:not(.nt-button--sm), .nt-ai-action-button:not(.nt-ai-action-button--sm)) {
+/* Buttons beside a primary button match its height, so a row never steps. */
+:where(
+  .nt-button--primary:not(.nt-button--sm),
+  :has(> .nt-button--primary:not(.nt-button--sm)) > .nt-button:not(.nt-button--sm, .nt-button--link),
+  .nt-ai-action-button:not(.nt-ai-action-button--sm)
+) {
   min-block-size: var(--nt-target-size-primary);
 }
 

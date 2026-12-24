@@ -115,7 +115,7 @@ test('inline bootstrap survives hostile environments', () => {
   win.matchMedia = () => { throw new Error('no media'); };
   ntApplyInlineAppearance(doc, win);
   assert.equal(doc.snapshot()['data-nt-theme'], 'dark');
-  assert.equal(doc.snapshot()['data-nt-accent'], 'blue');
+  assert.equal(doc.snapshot()['data-nt-accent'], 'purple');
 
   const lightFallback = fakeDocument();
   ntApplyInlineAppearance(lightFallback, {}, 'light');

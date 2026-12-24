@@ -11,8 +11,8 @@
   --nt-bg-surface: #ffffff;
   --nt-bg-surface-muted: #f1f5f9;
   --nt-bg-surface-raised: #ffffff;
-  --nt-bg-surface-hover: #f8fafc;
-  --nt-bg-surface-active: #f1f5f9;
+  --nt-bg-surface-hover: #f3f4f8;
+  --nt-bg-surface-active: #e9ebf2;
   --nt-bg-backdrop: rgba(15, 23, 42, 0.42);
   --nt-bg-inverse: #020617;
   --nt-bg-surface-subtle: var(--nt-bg-surface-hover);
@@ -23,7 +23,7 @@
   --nt-border-subtle: rgba(15, 23, 42, 0.08);
   --nt-border-muted: rgba(15, 23, 42, 0.12);
   --nt-border-strong: rgba(15, 23, 42, 0.2);
-  --nt-border-interactive: rgba(37, 99, 235, 0.48);
+  --nt-border-interactive: rgba(109, 63, 192, 0.48);
   --nt-border-default: var(--nt-border-muted);
   --nt-border-selected: var(--nt-border-interactive);
 
@@ -35,8 +35,8 @@
   --nt-text-subtle: #64748b;
   --nt-text-disabled: rgba(100, 116, 139, 0.52);
   --nt-text-inverse: #f8fafc;
-  --nt-text-link: var(--nt-color-blue-700);
-  --nt-text-link-hover: var(--nt-color-blue-800);
+  --nt-text-link: var(--nt-color-purple-600);
+  --nt-text-link-hover: var(--nt-color-purple-800);
   --nt-text-on-accent: var(--nt-accent-contrast);
   --nt-text-on-danger: var(--nt-bg-app);
 
@@ -47,24 +47,24 @@
   --nt-icon-disabled: rgba(100, 116, 139, 0.5);
 
   /* Accent */
-  --nt-accent: var(--nt-color-blue-600);
-  --nt-accent-hover: var(--nt-color-blue-500);
-  --nt-accent-active: var(--nt-color-blue-700);
-  --nt-accent-muted: rgba(37, 99, 235, 0.12);
-  --nt-accent-subtle: rgba(37, 99, 235, 0.06);
-  --nt-accent-text: #1e3a8a;
+  --nt-accent: var(--nt-color-purple-600);
+  --nt-accent-hover: var(--nt-color-purple-500);
+  --nt-accent-active: var(--nt-color-purple-700);
+  --nt-accent-muted: rgba(109, 63, 192, 0.12);
+  --nt-accent-subtle: rgba(109, 63, 192, 0.06);
+  --nt-accent-text: var(--nt-color-purple-800);
   --nt-accent-contrast: #ffffff;
 
   /* Focus */
-  --nt-focus-ring: var(--nt-color-blue-700);
-  --nt-focus-ring-muted: rgba(37, 99, 235, 0.24);
+  --nt-focus-ring: var(--nt-color-purple-600);
+  --nt-focus-ring-muted: rgba(109, 63, 192, 0.24);
   --nt-focus-ring-color: var(--nt-focus-ring);
   --nt-focus-ring-danger: var(--nt-color-red-700);
   --nt-focus-ring-inverse: var(--nt-color-white);
 
   /* Selection */
-  --nt-selection-bg: rgba(37, 99, 235, 0.2);
-  --nt-selection-fg: #1e3a8a;
+  --nt-selection-bg: rgba(109, 63, 192, 0.14);
+  --nt-selection-fg: var(--nt-color-purple-800);
   --nt-selection-bg-hover: var(--nt-accent-muted);
   --nt-selection-border: var(--nt-border-interactive);
   --nt-selection-indicator: var(--nt-accent);
@@ -143,11 +143,11 @@
   --nt-interactive-neutral-pressed: var(--nt-bg-surface-active);
   --nt-interactive-neutral-selected: var(--nt-selection-bg);
 
-  --nt-action-primary-bg: var(--nt-color-blue-700);
-  --nt-action-primary-hover: var(--nt-color-blue-800);
-  --nt-action-primary-pressed: var(--nt-color-blue-900);
+  --nt-action-primary-bg: var(--nt-color-purple-600);
+  --nt-action-primary-hover: var(--nt-color-purple-700);
+  --nt-action-primary-pressed: var(--nt-color-purple-800);
   --nt-action-primary-subtle: var(--nt-accent-subtle);
-  --nt-action-primary-border: var(--nt-color-blue-700);
+  --nt-action-primary-border: var(--nt-color-purple-600);
   --nt-action-primary-fg: var(--nt-color-white);
 
   --nt-action-secondary-bg: var(--nt-control-bg);
@@ -183,12 +183,12 @@
   /* AI */
   --nt-ai-fg: var(--nt-color-purple-600);
   --nt-ai-action-hover: var(--nt-color-purple-500);
-  --nt-ai-bg: rgba(147, 51, 234, 0.08);
-  --nt-ai-generated-surface: rgba(147, 51, 234, 0.12);
-  --nt-ai-border: rgba(147, 51, 234, 0.22);
-  --nt-ai-processing: rgba(147, 51, 234, 0.18);
-  --nt-ai-user-bubble: rgba(37, 99, 235, 0.1);
-  --nt-ai-assistant-bubble: rgba(147, 51, 234, 0.09);
+  --nt-ai-bg: rgba(109, 63, 192, 0.08);
+  --nt-ai-generated-surface: rgba(109, 63, 192, 0.12);
+  --nt-ai-border: rgba(109, 63, 192, 0.22);
+  --nt-ai-processing: rgba(109, 63, 192, 0.18);
+  --nt-ai-user-bubble: rgba(100, 116, 139, 0.1);
+  --nt-ai-assistant-bubble: rgba(109, 63, 192, 0.09);
   --nt-ai-bg-subtle: var(--nt-ai-bg);
   --nt-ai-action: var(--nt-ai-fg);
   --nt-ai-action-fg: var(--nt-color-white);
@@ -200,15 +200,15 @@
 
   /* Semantic elevation */
   --nt-elevation-none: var(--nt-shadow-none);
-  --nt-elevation-inline: var(--nt-shadow-xs);
-  --nt-elevation-control: var(--nt-shadow-sm);
-  --nt-elevation-card: var(--nt-shadow-sm);
-  --nt-elevation-card-hover: var(--nt-shadow-md);
-  --nt-elevation-raised: var(--nt-shadow-lg);
-  --nt-elevation-popover: var(--nt-shadow-xl);
+  --nt-elevation-inline: var(--nt-shadow-soft-sm);
+  --nt-elevation-control: var(--nt-shadow-soft-sm);
+  --nt-elevation-card: 0 0 0 0 transparent; /* flat, but valid inside a shadow list; "none" is not */
+  --nt-elevation-card-hover: var(--nt-shadow-soft-md);
+  --nt-elevation-raised: var(--nt-shadow-soft-md);
+  --nt-elevation-popover: var(--nt-shadow-soft-lg);
   --nt-elevation-dialog: var(--nt-shadow-overlay);
   --nt-elevation-drawer: var(--nt-shadow-overlay);
-  --nt-elevation-toast: var(--nt-shadow-xl);
+  --nt-elevation-toast: var(--nt-shadow-soft-lg);
   --nt-elevation-overlay: var(--nt-shadow-overlay);
 
   /* Component color hook */

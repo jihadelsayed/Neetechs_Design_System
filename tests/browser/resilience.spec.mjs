@@ -149,9 +149,16 @@ test.describe('keyboard-only shell walkthrough', () => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(`/tests/pages/app-shell-composed.html?dir=${dir}`);
       await expect(page.locator('html')).toHaveAttribute('data-fixture-ready', 'true');
+      // The sidebar shows the brand here, which was this header's only control.
+      await page.evaluate(() => {
+        const button = Object.assign(document.createElement('button'), { type: 'button', className: 'nt-button', textContent: 'Create' });
+        document.querySelector('.nt-app-shell__header .nt-header__right').append(button);
+      });
       const stops = [];
       for (let step = 0; step < 10; step += 1) {
         await page.keyboard.press('Tab');
+        // Past the last control the focus leaves the page.
+        if (await page.evaluate(() => document.activeElement === document.body)) break;
         stops.push(await page.evaluate(() => {
           const element = document.activeElement;
           const computed = getComputedStyle(element);

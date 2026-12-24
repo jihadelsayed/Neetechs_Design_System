@@ -54,7 +54,9 @@ test('collapse to the rail: width, titles, persisted preference, focus kept', as
   await expect(control).toBeFocused();
   expect(Math.round(await width(frame(page)))).toBeLessThan(100);
   await expect(page.locator('[data-nt-nav-id="home"]')).toHaveAttribute('title', 'Home');
-  await expect(page.locator('[data-nt-nav-id="access"]')).toBeVisible();
+  // Nested entries wait in the group's submenu; the group shows where the user is.
+  await expect(page.locator('[data-nt-nav-id="access"]')).toBeHidden();
+  await expect(page.locator('.nt-sidebar__flyout-trigger.nt-sidebar__item--trail').first()).toBeVisible();
   expect(await page.evaluate(() => window.fixture.storage.getItem('nt-sidebar:demo-sidebar:collapsed'))).toBe('1');
   // The accessible name survives the visually hidden label.
   await expect(page.getByRole('link', { name: 'Home' })).toBeVisible();

@@ -2,6 +2,9 @@
 
 ## Universal Design System — library-first ownership
 
+Which applications have moved, and what is left, is tracked in
+[docs/WEB_ECOSYSTEM_MIGRATION.md](docs/WEB_ECOSYSTEM_MIGRATION.md).
+
 The active [Universal Design System roadmap](https://github.com/jihadelsayed/Neetechs_Design_System/blob/main/docs/UNIVERSAL_DESIGN_SYSTEM_PLAN.md) governs reusable UI work across Neetechs. This repository is the canonical owner of web and native shared UI; existing @neetechs/ui contracts remain supported. Begin DS-001–003, then build and qualify the native module.
 
 
@@ -114,7 +117,7 @@ Specific CSS entry points:
 
 ## Default brand colors
 
-Neetechs now defaults to a softer navy dark theme with a blue product accent.
+Neetechs defaults to a neutral graphite dark theme with a purple product accent.
 The canonical palette, accessible foreground rules, and rollout notes are in
 [docs/brand-palette.md](./docs/brand-palette.md). Existing saved accent preferences
 continue to work (including orange); applications must resolve appearance from
@@ -154,7 +157,7 @@ The controller applies the public contract to the root `html` element.
 
 ```html
 <html data-nt-theme="dark" data-nt-theme-preference="system"
-      data-nt-accent="blue" data-nt-density="comfortable"
+      data-nt-accent="purple" data-nt-density="comfortable"
       data-nt-contrast="normal" data-nt-motion="full">
   ...
 </html>

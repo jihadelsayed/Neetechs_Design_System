@@ -3,28 +3,28 @@
   color-scheme: dark;
 
   /* App backgrounds */
-  --nt-bg-app: var(--nt-color-obsidian-950);
-  --nt-bg-shell: var(--nt-color-obsidian-950);
-  --nt-bg-sidebar: var(--nt-color-obsidian-900);
-  --nt-bg-header: var(--nt-color-obsidian-900);
+  --nt-bg-app: var(--nt-color-graphite-950);
+  --nt-bg-shell: var(--nt-color-graphite-950);
+  --nt-bg-sidebar: var(--nt-color-graphite-900);
+  --nt-bg-header: var(--nt-color-graphite-900);
 
   /* Surfaces */
-  --nt-bg-surface: var(--nt-color-obsidian-850);
-  --nt-bg-surface-muted: var(--nt-color-obsidian-900);
-  --nt-bg-surface-raised: var(--nt-color-obsidian-800);
-  --nt-bg-surface-hover: var(--nt-color-obsidian-800);
-  --nt-bg-surface-active: var(--nt-color-obsidian-750);
-  --nt-bg-backdrop: rgba(9, 16, 29, 0.68);
+  --nt-bg-surface: var(--nt-color-graphite-850);
+  --nt-bg-surface-muted: var(--nt-color-graphite-900);
+  --nt-bg-surface-raised: var(--nt-color-graphite-800);
+  --nt-bg-surface-hover: var(--nt-color-graphite-800);
+  --nt-bg-surface-active: var(--nt-color-graphite-750);
+  --nt-bg-backdrop: rgba(8, 9, 13, 0.68);
   --nt-bg-inverse: var(--nt-color-gray-50);
   --nt-bg-surface-subtle: var(--nt-bg-surface-hover);
   --nt-bg-surface-overlay: var(--nt-bg-surface-raised);
   --nt-bg-surface-sunken: var(--nt-bg-shell);
 
   /* Borders */
-  --nt-border-subtle: var(--nt-color-obsidian-750);
-  --nt-border-muted: var(--nt-color-obsidian-700);
-  --nt-border-strong: var(--nt-color-obsidian-600);
-  --nt-border-interactive: rgba(82, 142, 245, 0.6);
+  --nt-border-subtle: var(--nt-color-graphite-750);
+  --nt-border-muted: var(--nt-color-graphite-700);
+  --nt-border-strong: var(--nt-color-graphite-600);
+  --nt-border-interactive: rgba(165, 136, 230, 0.6);
   --nt-border-default: var(--nt-border-muted);
   --nt-border-selected: var(--nt-border-interactive);
 
@@ -35,8 +35,8 @@
   --nt-text-subtle: #94a3b8;
   --nt-text-disabled: rgba(216, 227, 240, 0.52);
   --nt-text-inverse: #020617;
-  --nt-text-link: #38bdf8;
-  --nt-text-link-hover: #7dd3fc;
+  --nt-text-link: var(--nt-color-purple-300);
+  --nt-text-link-hover: var(--nt-color-purple-200);
   --nt-text-on-accent: var(--nt-accent-contrast);
   --nt-text-on-danger: var(--nt-bg-app);
 
@@ -47,24 +47,24 @@
   --nt-icon-disabled: rgba(216, 227, 240, 0.48);
 
   /* Accent */
-  --nt-accent: var(--nt-color-brand-blue);
-  --nt-accent-hover: var(--nt-color-brand-blue-hover);
-  --nt-accent-active: var(--nt-color-brand-blue-active);
-  --nt-accent-muted: rgba(82, 142, 245, 0.17);
-  --nt-accent-subtle: rgba(82, 142, 245, 0.09);
-  --nt-accent-text: #dbeafe;
-  --nt-accent-contrast: #101c31;
+  --nt-accent: var(--nt-color-purple-400);
+  --nt-accent-hover: var(--nt-color-purple-300);
+  --nt-accent-active: var(--nt-color-purple-500);
+  --nt-accent-muted: rgba(165, 136, 230, 0.18);
+  --nt-accent-subtle: rgba(165, 136, 230, 0.1);
+  --nt-accent-text: var(--nt-color-purple-200);
+  --nt-accent-contrast: #160c2b;
 
   /* Focus */
-  --nt-focus-ring: rgba(118, 171, 255, 0.9);
-  --nt-focus-ring-muted: rgba(118, 171, 255, 0.3);
+  --nt-focus-ring: var(--nt-color-purple-300);
+  --nt-focus-ring-muted: rgba(195, 173, 240, 0.3);
   --nt-focus-ring-color: var(--nt-focus-ring);
   --nt-focus-ring-danger: var(--nt-color-red-300);
   --nt-focus-ring-inverse: var(--nt-color-black);
 
   /* Selection */
-  --nt-selection-bg: rgba(82, 142, 245, 0.24);
-  --nt-selection-fg: #dbeafe;
+  --nt-selection-bg: rgba(165, 136, 230, 0.24);
+  --nt-selection-fg: var(--nt-color-purple-100);
   --nt-selection-bg-hover: var(--nt-accent-muted);
   --nt-selection-border: var(--nt-border-interactive);
   --nt-selection-indicator: var(--nt-accent);
@@ -72,17 +72,17 @@
   /* Glass material: opt-in translucent navigation and floating surfaces.
    * --nt-glass-backdrop is the frame color glass sits on; text over glass
    * keeps the --nt-text-* contrast because the tint stays mostly opaque. */
-  --nt-glass-bg: rgba(17, 22, 34, 0.88);
-  --nt-glass-bg-strong: var(--nt-color-obsidian-900);
-  --nt-glass-border: var(--nt-color-obsidian-700);
+  --nt-glass-bg: rgba(20, 22, 28, 0.88);
+  --nt-glass-bg-strong: var(--nt-color-graphite-900);
+  --nt-glass-border: var(--nt-color-graphite-700);
   --nt-glass-highlight: rgba(255, 255, 255, 0.09);
   --nt-glass-item-bg: transparent;
   --nt-glass-item-hover: rgba(255, 255, 255, 0.08);
-  --nt-glass-selected-bg: var(--nt-accent);
-  --nt-glass-selected-fg: var(--nt-accent-contrast);
+  --nt-glass-selected-bg: var(--nt-accent-muted);
+  --nt-glass-selected-fg: var(--nt-text-primary);
   --nt-glass-ambient-start: rgba(245, 158, 11, 0.10);
-  --nt-glass-ambient-end: rgba(56, 189, 248, 0.06);
-  --nt-glass-backdrop: var(--nt-color-obsidian-950);
+  --nt-glass-ambient-end: rgba(109, 63, 192, 0.10);
+  --nt-glass-backdrop: var(--nt-color-graphite-950);
 
   /* Scrollbar */
   --nt-scrollbar-size: 0.75rem;
@@ -130,9 +130,9 @@
   --nt-border-disabled: rgba(148, 163, 184, 0.12);
 
   /* Controls */
-  --nt-control-bg: var(--nt-color-obsidian-900);
-  --nt-control-bg-hover: var(--nt-color-obsidian-850);
-  --nt-control-bg-active: var(--nt-color-obsidian-800);
+  --nt-control-bg: var(--nt-color-graphite-900);
+  --nt-control-bg-hover: var(--nt-color-graphite-850);
+  --nt-control-bg-active: var(--nt-color-graphite-800);
   --nt-control-border: #64748b;
   --nt-control-border-hover: #94a3b8;
   --nt-control-border-focus: var(--nt-focus-ring);
@@ -143,12 +143,12 @@
   --nt-interactive-neutral-pressed: var(--nt-bg-surface-active);
   --nt-interactive-neutral-selected: var(--nt-selection-bg);
 
-  --nt-action-primary-bg: var(--nt-accent);
-  --nt-action-primary-hover: var(--nt-accent-hover);
-  --nt-action-primary-pressed: var(--nt-accent-active);
+  --nt-action-primary-bg: var(--nt-color-violet-action);
+  --nt-action-primary-hover: var(--nt-color-purple-500);
+  --nt-action-primary-pressed: var(--nt-color-purple-600);
   --nt-action-primary-subtle: var(--nt-accent-subtle);
-  --nt-action-primary-border: var(--nt-accent);
-  --nt-action-primary-fg: var(--nt-accent-contrast);
+  --nt-action-primary-border: var(--nt-color-violet-action);
+  --nt-action-primary-fg: var(--nt-color-white);
 
   --nt-action-secondary-bg: var(--nt-control-bg);
   --nt-action-secondary-hover: var(--nt-control-bg-hover);
@@ -187,7 +187,7 @@
   --nt-ai-generated-surface: rgba(91, 33, 182, 0.22);
   --nt-ai-border: rgba(196, 181, 253, 0.35);
   --nt-ai-processing: rgba(167, 139, 250, 0.2);
-  --nt-ai-user-bubble: rgba(82, 142, 245, 0.16);
+  --nt-ai-user-bubble: rgba(148, 163, 184, 0.14);
   --nt-ai-assistant-bubble: rgba(167, 139, 250, 0.14);
   --nt-ai-bg-subtle: var(--nt-ai-bg);
   --nt-ai-action: var(--nt-ai-fg);
@@ -202,7 +202,7 @@
   --nt-elevation-none: var(--nt-shadow-none);
   --nt-elevation-inline: var(--nt-shadow-xs);
   --nt-elevation-control: var(--nt-shadow-sm);
-  --nt-elevation-card: var(--nt-shadow-sm);
+  --nt-elevation-card: 0 0 0 0 transparent; /* flat, but valid inside a shadow list; "none" is not */
   --nt-elevation-card-hover: var(--nt-shadow-md);
   --nt-elevation-raised: var(--nt-shadow-lg);
   --nt-elevation-popover: var(--nt-shadow-xl);
@@ -225,7 +225,7 @@
 
   /* Document preview: printed paper stays paper-colored in every theme;
    * only the surrounding canvas follows the theme. */
-  --nt-document-canvas: var(--nt-color-obsidian-900);
+  --nt-document-canvas: var(--nt-color-graphite-900);
   --nt-document-paper: #ffffff;
   --nt-document-ink: #141b24;
   --nt-document-ink-muted: #46505e;

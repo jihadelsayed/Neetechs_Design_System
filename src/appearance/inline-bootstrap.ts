@@ -52,7 +52,7 @@ function applyInlineBase(doc: Document, win: Window, fallbackResolved: ResolvedT
   type Flag = boolean | 'system';
   interface Pref { theme: string; accent: string; density: string; reduceMotion: Flag; highContrast: Flag }
   const defaults: Pref = {
-    theme: 'system', accent: 'blue', density: 'comfortable', reduceMotion: 'system', highContrast: 'system',
+    theme: 'system', accent: 'purple', density: 'comfortable', reduceMotion: 'system', highContrast: 'system',
   };
 
   const theme = (value: unknown): string | null => {

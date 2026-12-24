@@ -99,7 +99,7 @@ test('bootstrap applies the complete public DOM contract', () => {
   const doc = createFakeDocument();
   const preference = completePreference({
     theme: 'dark',
-    accent: 'blue',
+    accent: 'purple',
     density: 'compact',
     reduceMotion: true,
     highContrast: true,
@@ -113,7 +113,7 @@ test('bootstrap applies the complete public DOM contract', () => {
 
   assert.equal(state.source, 'backend');
   assert.equal(doc.documentElement.getAttribute(NT_THEME_ATTRIBUTE), 'dark');
-  assert.equal(doc.documentElement.getAttribute(NT_ACCENT_ATTRIBUTE), 'blue');
+  assert.equal(doc.documentElement.getAttribute(NT_ACCENT_ATTRIBUTE), 'purple');
   assert.equal(doc.documentElement.getAttribute(NT_DENSITY_ATTRIBUTE), 'compact');
   assert.equal(doc.documentElement.getAttribute(NT_CONTRAST_ATTRIBUTE), 'high');
   assert.equal(doc.documentElement.getAttribute(NT_MOTION_ATTRIBUTE), 'reduced');
@@ -223,7 +223,7 @@ test('SSR initialization and malformed persistence are safe', () => {
     cookieString: 'nt_theme=%E0%A4%A',
   });
   assert.equal(state.resolved.theme, 'dark');
-  assert.equal(state.resolved.accent, 'blue');
+  assert.equal(state.resolved.accent, 'purple');
   assert.equal(storage.map.has(NT_APPEARANCE_CACHE_KEY), false);
 });
 

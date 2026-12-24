@@ -13,7 +13,7 @@ This repository is public: keep private product details out of it.
   tokens.
 * Theme, accent and density come from the shared appearance controller
   (`docs/appearance-and-theming.md`). Do not override a person's saved choice.
-* The library default accent is blue; orange, green, purple and neutral are also supported
+* The library default accent is purple; orange, blue, green and neutral are also supported
   (`docs/brand-palette.md`). A product with its own identity sets it through the accent
   contract, not through per-component colors.
 * Cover loading, empty, error and disabled states; wording follows

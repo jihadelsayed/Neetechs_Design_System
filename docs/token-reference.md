@@ -35,6 +35,14 @@ Palette ramps. Only themes and component-token files may reference them.
 | `--nt-color-brand-blue-hover` | `#76abff` |
 | `--nt-color-brand-blue-active` | `#3b82f6` |
 | `--nt-color-ai-lavender` | `#a78bfa` |
+| `--nt-color-violet-action` | `#7a4fd0` |
+| `--nt-color-graphite-950` | `#101218` |
+| `--nt-color-graphite-900` | `#14161c` |
+| `--nt-color-graphite-850` | `#1b1e27` |
+| `--nt-color-graphite-800` | `#252936` |
+| `--nt-color-graphite-750` | `#2d3140` |
+| `--nt-color-graphite-700` | `#3b4052` |
+| `--nt-color-graphite-600` | `#5b6375` |
 | `--nt-color-obsidian-950` | `#0b0e14` |
 | `--nt-color-obsidian-900` | `#111622` |
 | `--nt-color-obsidian-850` | `#161c2a` |
@@ -108,17 +116,17 @@ Palette ramps. Only themes and component-token files may reference them.
 | `--nt-color-red-800` | `#991b1b` |
 | `--nt-color-red-900` | `#7f1d1d` |
 | `--nt-color-red-950` | `#450a0a` |
-| `--nt-color-purple-50` | `#faf5ff` |
-| `--nt-color-purple-100` | `#f3e8ff` |
-| `--nt-color-purple-200` | `#e9d5ff` |
-| `--nt-color-purple-300` | `#d8b4fe` |
-| `--nt-color-purple-400` | `#c084fc` |
-| `--nt-color-purple-500` | `#a855f7` |
-| `--nt-color-purple-600` | `#9333ea` |
-| `--nt-color-purple-700` | `#7e22ce` |
-| `--nt-color-purple-800` | `#6b21a8` |
-| `--nt-color-purple-900` | `#581c87` |
-| `--nt-color-purple-950` | `#3b0764` |
+| `--nt-color-purple-50` | `#f6f3fd` |
+| `--nt-color-purple-100` | `#ede7fb` |
+| `--nt-color-purple-200` | `#dccff6` |
+| `--nt-color-purple-300` | `#c3adf0` |
+| `--nt-color-purple-400` | `#a588e6` |
+| `--nt-color-purple-500` | `#8558d6` |
+| `--nt-color-purple-600` | `#6d3fc0` |
+| `--nt-color-purple-700` | `#5b33a6` |
+| `--nt-color-purple-800` | `#4a2a87` |
+| `--nt-color-purple-900` | `#3b226b` |
+| `--nt-color-purple-950` | `#251343` |
 
 ## Spacing
 
@@ -220,16 +228,16 @@ Level: Primitive and semantic. Source: `src/styles/tokens/radius.css`.
 | `--nt-radius-control` | `calc(var(--nt-radius-md) * var(--nt-radius-scale))` |
 | `--nt-radius-button` | `calc(var(--nt-radius-md) * var(--nt-radius-scale))` |
 | `--nt-radius-input` | `calc(var(--nt-radius-md) * var(--nt-radius-scale))` |
-| `--nt-radius-card` | `calc(var(--nt-radius-xl) * var(--nt-radius-scale))` |
-| `--nt-radius-panel` | `calc(var(--nt-radius-xl) * var(--nt-radius-scale))` |
-| `--nt-radius-dialog` | `calc(var(--nt-radius-2xl) * var(--nt-radius-scale))` |
-| `--nt-radius-drawer` | `calc(var(--nt-radius-2xl) * var(--nt-radius-scale))` |
+| `--nt-radius-card` | `calc(var(--nt-radius-lg) * var(--nt-radius-scale))` |
+| `--nt-radius-panel` | `calc(var(--nt-radius-lg) * var(--nt-radius-scale))` |
+| `--nt-radius-dialog` | `calc(var(--nt-radius-xl) * var(--nt-radius-scale))` |
+| `--nt-radius-drawer` | `calc(var(--nt-radius-xl) * var(--nt-radius-scale))` |
 | `--nt-radius-badge` | `var(--nt-radius-full)` |
 | `--nt-radius-avatar` | `var(--nt-radius-full)` |
 | `--nt-radius-indicator` | `calc(var(--nt-radius-sm) * var(--nt-radius-scale))` |
-| `--nt-radius-item` | `calc(var(--nt-radius-lg) * var(--nt-radius-scale))` |
-| `--nt-radius-popover` | `calc(var(--nt-radius-xl) * var(--nt-radius-scale))` |
-| `--nt-radius-toast` | `calc(var(--nt-radius-xl) * var(--nt-radius-scale))` |
+| `--nt-radius-item` | `calc(var(--nt-radius-md) * var(--nt-radius-scale))` |
+| `--nt-radius-popover` | `calc(var(--nt-radius-lg) * var(--nt-radius-scale))` |
+| `--nt-radius-toast` | `calc(var(--nt-radius-lg) * var(--nt-radius-scale))` |
 | `--nt-radius-pill` | `var(--nt-radius-full)` |
 
 ## Typography
@@ -316,6 +324,9 @@ Level: Primitive and semantic. Source: `src/styles/tokens/elevation.css`.
 | `--nt-shadow-md` | `0 8px 24px rgba(0, 0, 0, 0.18)` |
 | `--nt-shadow-lg` | `0 16px 40px rgba(0, 0, 0, 0.24)` |
 | `--nt-shadow-xl` | `0 24px 64px rgba(0, 0, 0, 0.32)` |
+| `--nt-shadow-soft-sm` | `0 1px 2px rgba(20, 22, 28, 0.06)` |
+| `--nt-shadow-soft-md` | `0 1px 2px rgba(20, 22, 28, 0.05), 0 6px 16px rgba(20, 22, 28, 0.08)` |
+| `--nt-shadow-soft-lg` | `0 2px 6px rgba(20, 22, 28, 0.06), 0 16px 40px rgba(20, 22, 28, 0.14)` |
 | `--nt-shadow-overlay` | `0 28px 80px rgba(0, 0, 0, 0.42)` |
 | `--nt-elevation-border-subtle` | `1px solid var(--nt-border-subtle)` |
 | `--nt-elevation-border-strong` | `1px solid var(--nt-border-strong)` |
@@ -403,24 +414,24 @@ Light and high contrast declare the same roles with their own values.
 
 | Token | Value |
 | --- | --- |
-| `--nt-bg-app` | `var(--nt-color-obsidian-950)` |
-| `--nt-bg-shell` | `var(--nt-color-obsidian-950)` |
-| `--nt-bg-sidebar` | `var(--nt-color-obsidian-900)` |
-| `--nt-bg-header` | `var(--nt-color-obsidian-900)` |
-| `--nt-bg-surface` | `var(--nt-color-obsidian-850)` |
-| `--nt-bg-surface-muted` | `var(--nt-color-obsidian-900)` |
-| `--nt-bg-surface-raised` | `var(--nt-color-obsidian-800)` |
-| `--nt-bg-surface-hover` | `var(--nt-color-obsidian-800)` |
-| `--nt-bg-surface-active` | `var(--nt-color-obsidian-750)` |
-| `--nt-bg-backdrop` | `rgba(9, 16, 29, 0.68)` |
+| `--nt-bg-app` | `var(--nt-color-graphite-950)` |
+| `--nt-bg-shell` | `var(--nt-color-graphite-950)` |
+| `--nt-bg-sidebar` | `var(--nt-color-graphite-900)` |
+| `--nt-bg-header` | `var(--nt-color-graphite-900)` |
+| `--nt-bg-surface` | `var(--nt-color-graphite-850)` |
+| `--nt-bg-surface-muted` | `var(--nt-color-graphite-900)` |
+| `--nt-bg-surface-raised` | `var(--nt-color-graphite-800)` |
+| `--nt-bg-surface-hover` | `var(--nt-color-graphite-800)` |
+| `--nt-bg-surface-active` | `var(--nt-color-graphite-750)` |
+| `--nt-bg-backdrop` | `rgba(8, 9, 13, 0.68)` |
 | `--nt-bg-inverse` | `var(--nt-color-gray-50)` |
 | `--nt-bg-surface-subtle` | `var(--nt-bg-surface-hover)` |
 | `--nt-bg-surface-overlay` | `var(--nt-bg-surface-raised)` |
 | `--nt-bg-surface-sunken` | `var(--nt-bg-shell)` |
-| `--nt-border-subtle` | `var(--nt-color-obsidian-750)` |
-| `--nt-border-muted` | `var(--nt-color-obsidian-700)` |
-| `--nt-border-strong` | `var(--nt-color-obsidian-600)` |
-| `--nt-border-interactive` | `rgba(82, 142, 245, 0.6)` |
+| `--nt-border-subtle` | `var(--nt-color-graphite-750)` |
+| `--nt-border-muted` | `var(--nt-color-graphite-700)` |
+| `--nt-border-strong` | `var(--nt-color-graphite-600)` |
+| `--nt-border-interactive` | `rgba(165, 136, 230, 0.6)` |
 | `--nt-border-default` | `var(--nt-border-muted)` |
 | `--nt-border-selected` | `var(--nt-border-interactive)` |
 | `--nt-text-primary` | `#f8fafc` |
@@ -429,42 +440,42 @@ Light and high contrast declare the same roles with their own values.
 | `--nt-text-subtle` | `#94a3b8` |
 | `--nt-text-disabled` | `rgba(216, 227, 240, 0.52)` |
 | `--nt-text-inverse` | `#020617` |
-| `--nt-text-link` | `#38bdf8` |
-| `--nt-text-link-hover` | `#7dd3fc` |
+| `--nt-text-link` | `var(--nt-color-purple-300)` |
+| `--nt-text-link-hover` | `var(--nt-color-purple-200)` |
 | `--nt-text-on-accent` | `var(--nt-accent-contrast)` |
 | `--nt-text-on-danger` | `var(--nt-bg-app)` |
 | `--nt-icon-primary` | `#f8fafc` |
 | `--nt-icon-secondary` | `#b6c2d2` |
 | `--nt-icon-muted` | `#94a3b8` |
 | `--nt-icon-disabled` | `rgba(216, 227, 240, 0.48)` |
-| `--nt-accent` | `var(--nt-color-brand-blue)` |
-| `--nt-accent-hover` | `var(--nt-color-brand-blue-hover)` |
-| `--nt-accent-active` | `var(--nt-color-brand-blue-active)` |
-| `--nt-accent-muted` | `rgba(82, 142, 245, 0.17)` |
-| `--nt-accent-subtle` | `rgba(82, 142, 245, 0.09)` |
-| `--nt-accent-text` | `#dbeafe` |
-| `--nt-accent-contrast` | `#101c31` |
-| `--nt-focus-ring` | `rgba(118, 171, 255, 0.9)` |
-| `--nt-focus-ring-muted` | `rgba(118, 171, 255, 0.3)` |
+| `--nt-accent` | `var(--nt-color-purple-400)` |
+| `--nt-accent-hover` | `var(--nt-color-purple-300)` |
+| `--nt-accent-active` | `var(--nt-color-purple-500)` |
+| `--nt-accent-muted` | `rgba(165, 136, 230, 0.18)` |
+| `--nt-accent-subtle` | `rgba(165, 136, 230, 0.1)` |
+| `--nt-accent-text` | `var(--nt-color-purple-200)` |
+| `--nt-accent-contrast` | `#160c2b` |
+| `--nt-focus-ring` | `var(--nt-color-purple-300)` |
+| `--nt-focus-ring-muted` | `rgba(195, 173, 240, 0.3)` |
 | `--nt-focus-ring-color` | `var(--nt-focus-ring)` |
 | `--nt-focus-ring-danger` | `var(--nt-color-red-300)` |
 | `--nt-focus-ring-inverse` | `var(--nt-color-black)` |
-| `--nt-selection-bg` | `rgba(82, 142, 245, 0.24)` |
-| `--nt-selection-fg` | `#dbeafe` |
+| `--nt-selection-bg` | `rgba(165, 136, 230, 0.24)` |
+| `--nt-selection-fg` | `var(--nt-color-purple-100)` |
 | `--nt-selection-bg-hover` | `var(--nt-accent-muted)` |
 | `--nt-selection-border` | `var(--nt-border-interactive)` |
 | `--nt-selection-indicator` | `var(--nt-accent)` |
-| `--nt-glass-bg` | `rgba(17, 22, 34, 0.88)` |
-| `--nt-glass-bg-strong` | `var(--nt-color-obsidian-900)` |
-| `--nt-glass-border` | `var(--nt-color-obsidian-700)` |
+| `--nt-glass-bg` | `rgba(20, 22, 28, 0.88)` |
+| `--nt-glass-bg-strong` | `var(--nt-color-graphite-900)` |
+| `--nt-glass-border` | `var(--nt-color-graphite-700)` |
 | `--nt-glass-highlight` | `rgba(255, 255, 255, 0.09)` |
 | `--nt-glass-item-bg` | `transparent` |
 | `--nt-glass-item-hover` | `rgba(255, 255, 255, 0.08)` |
-| `--nt-glass-selected-bg` | `var(--nt-accent)` |
-| `--nt-glass-selected-fg` | `var(--nt-accent-contrast)` |
+| `--nt-glass-selected-bg` | `var(--nt-accent-muted)` |
+| `--nt-glass-selected-fg` | `var(--nt-text-primary)` |
 | `--nt-glass-ambient-start` | `rgba(245, 158, 11, 0.10)` |
-| `--nt-glass-ambient-end` | `rgba(56, 189, 248, 0.06)` |
-| `--nt-glass-backdrop` | `var(--nt-color-obsidian-950)` |
+| `--nt-glass-ambient-end` | `rgba(109, 63, 192, 0.10)` |
+| `--nt-glass-backdrop` | `var(--nt-color-graphite-950)` |
 | `--nt-scrollbar-size` | `0.75rem` |
 | `--nt-scrollbar-track` | `transparent` |
 | `--nt-scrollbar-thumb` | `rgba(202, 217, 237, 0.32)` |
@@ -497,9 +508,9 @@ Light and high contrast declare the same roles with their own values.
 | `--nt-highlight-text` | `var(--nt-color-amber-200)` |
 | `--nt-bg-surface-disabled` | `rgba(148, 163, 184, 0.08)` |
 | `--nt-border-disabled` | `rgba(148, 163, 184, 0.12)` |
-| `--nt-control-bg` | `var(--nt-color-obsidian-900)` |
-| `--nt-control-bg-hover` | `var(--nt-color-obsidian-850)` |
-| `--nt-control-bg-active` | `var(--nt-color-obsidian-800)` |
+| `--nt-control-bg` | `var(--nt-color-graphite-900)` |
+| `--nt-control-bg-hover` | `var(--nt-color-graphite-850)` |
+| `--nt-control-bg-active` | `var(--nt-color-graphite-800)` |
 | `--nt-control-border` | `#64748b` |
 | `--nt-control-border-hover` | `#94a3b8` |
 | `--nt-control-border-focus` | `var(--nt-focus-ring)` |
@@ -507,12 +518,12 @@ Light and high contrast declare the same roles with their own values.
 | `--nt-interactive-neutral-hover` | `var(--nt-bg-surface-hover)` |
 | `--nt-interactive-neutral-pressed` | `var(--nt-bg-surface-active)` |
 | `--nt-interactive-neutral-selected` | `var(--nt-selection-bg)` |
-| `--nt-action-primary-bg` | `var(--nt-accent)` |
-| `--nt-action-primary-hover` | `var(--nt-accent-hover)` |
-| `--nt-action-primary-pressed` | `var(--nt-accent-active)` |
+| `--nt-action-primary-bg` | `var(--nt-color-violet-action)` |
+| `--nt-action-primary-hover` | `var(--nt-color-purple-500)` |
+| `--nt-action-primary-pressed` | `var(--nt-color-purple-600)` |
 | `--nt-action-primary-subtle` | `var(--nt-accent-subtle)` |
-| `--nt-action-primary-border` | `var(--nt-accent)` |
-| `--nt-action-primary-fg` | `var(--nt-accent-contrast)` |
+| `--nt-action-primary-border` | `var(--nt-color-violet-action)` |
+| `--nt-action-primary-fg` | `var(--nt-color-white)` |
 | `--nt-action-secondary-bg` | `var(--nt-control-bg)` |
 | `--nt-action-secondary-hover` | `var(--nt-control-bg-hover)` |
 | `--nt-action-secondary-pressed` | `var(--nt-control-bg-active)` |
@@ -544,7 +555,7 @@ Light and high contrast declare the same roles with their own values.
 | `--nt-ai-generated-surface` | `rgba(91, 33, 182, 0.22)` |
 | `--nt-ai-border` | `rgba(196, 181, 253, 0.35)` |
 | `--nt-ai-processing` | `rgba(167, 139, 250, 0.2)` |
-| `--nt-ai-user-bubble` | `rgba(82, 142, 245, 0.16)` |
+| `--nt-ai-user-bubble` | `rgba(148, 163, 184, 0.14)` |
 | `--nt-ai-assistant-bubble` | `rgba(167, 139, 250, 0.14)` |
 | `--nt-ai-bg-subtle` | `var(--nt-ai-bg)` |
 | `--nt-ai-action` | `var(--nt-ai-fg)` |
@@ -555,7 +566,7 @@ Light and high contrast declare the same roles with their own values.
 | `--nt-elevation-none` | `var(--nt-shadow-none)` |
 | `--nt-elevation-inline` | `var(--nt-shadow-xs)` |
 | `--nt-elevation-control` | `var(--nt-shadow-sm)` |
-| `--nt-elevation-card` | `var(--nt-shadow-sm)` |
+| `--nt-elevation-card` | `0 0 0 0 transparent` |
 | `--nt-elevation-card-hover` | `var(--nt-shadow-md)` |
 | `--nt-elevation-raised` | `var(--nt-shadow-lg)` |
 | `--nt-elevation-popover` | `var(--nt-shadow-xl)` |
@@ -571,7 +582,7 @@ Light and high contrast declare the same roles with their own values.
 | `--nt-status-paid` | `var(--nt-success)` |
 | `--nt-status-overdue` | `var(--nt-danger)` |
 | `--nt-status-failed` | `var(--nt-danger)` |
-| `--nt-document-canvas` | `var(--nt-color-obsidian-900)` |
+| `--nt-document-canvas` | `var(--nt-color-graphite-900)` |
 | `--nt-document-paper` | `#ffffff` |
 | `--nt-document-ink` | `#141b24` |
 | `--nt-document-ink-muted` | `#46505e` |
@@ -591,7 +602,7 @@ Level: Component. Source: `src/styles/tokens/components/header.css`.
 | `--nt-header-fg` | `var(--nt-text-primary)` |
 | `--nt-header-material-bg` | `var(--nt-glass-bg-strong)` |
 | `--nt-header-material-solid-bg` | `var(--nt-bg-surface)` |
-| `--nt-header-material-border` | `var(--nt-glass-border)` |
+| `--nt-header-material-border` | `var(--nt-border-subtle)` |
 
 ## Sidebar component
 

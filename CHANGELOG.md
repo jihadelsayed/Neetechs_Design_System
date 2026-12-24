@@ -10,6 +10,40 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+## 0.5.0 (not yet published)
+
+### Appearance
+
+- The default accent is purple and the dark theme uses neutral graphite surfaces. Saved theme and accent choices are kept; every accent stays available.
+- Softer shadows, flat cards and slightly smaller corners. `--nt-elevation-card` stays valid inside a shadow list.
+- The obsidian ramp and the native desktop palette are unchanged.
+
+### Added
+
+- Language selector: `ntCreateLanguageMenu`, `ntLocaleHref`, `ntRenderLanguageSelector`, `ntMountLanguageSelector`. Header choices accept `code`, `description`, `lang` and `href`.
+- Header: entries that do not fit move into a "More" menu.
+- Sidebar: `iconMode`, `density`, `railGroups`, `accordion`, `filter`, `footnote`, `resizable`; status dots; external link marks; submenus in the collapsed rail.
+- Shell: `layout`, `contentWidth`, `scroll` and the `toolbar`, `secondary` and `status` slots.
+- Footer variants `marketing`, `workspace` and `hidden`.
+- 34 navigation icons, and a playground (`playground/index.html`) with every option in the URL.
+
+### Changed
+
+- The selected sidebar entry is an accent tint with an indicator bar instead of a bright fill; section labels use sentence case.
+- Entries without an icon no longer show a letter tile in the full-width sidebar. `iconMode: 'all'` restores it.
+- Groups in the collapsed rail open a submenu. `railGroups: 'inline'` restores the old list.
+- Theme, language and notification controls in the header show icons only; their accessible names are unchanged.
+- Shipped CSS files no longer carry comments; the source repository keeps them.
+- While the sidebar shows the brand, the header leaves its own out.
+- Buttons beside a primary button match its height.
+
+### Fixed
+
+- A sidebar has one current entry even when its main and bottom menus both match the route; the more specific route wins.
+- Dropdown arrows in the header and the check mark in the combobox pointed sideways in right-to-left pages.
+- Invalid fields have a clearly visible border.
+- The shell's menu button drew an oversized icon.
+
 ### Shared tokens and native libraries
 
 - Added the `@neetechs/ui/tokens.json` export: the token source the native (QML, Python, C++) outputs are generated from.

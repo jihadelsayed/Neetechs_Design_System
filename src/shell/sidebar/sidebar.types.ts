@@ -29,6 +29,27 @@ export interface NtSidebarLabels {
   readonly close: string;
   /** Spoken suffix for links that open a new tab. */
   readonly newTab: string;
+  /** Accessible name of the resize handle. Default "Resize sidebar". */
+  readonly resize?: string;
+}
+
+/**
+ * auto: show the icons entries have; a list where only some entries have one
+ * keeps the labels aligned. all: entries without an icon get their initial.
+ * none: text only. The rail always shows an icon or initial.
+ */
+export type NtSidebarIconMode = 'auto' | 'all' | 'none';
+
+export type NtSidebarDensity = 'compact' | 'comfortable' | 'spacious';
+
+/** Groups in the rail: a submenu that opens beside it, or their entries inline. */
+export type NtSidebarRailGroups = 'flyout' | 'inline';
+
+/** Filter field over the navigation entries. */
+export interface NtSidebarFilter {
+  readonly label: string;
+  /** Announced and shown when nothing matches. */
+  readonly emptyLabel: string;
 }
 
 /** Search entry point; the host handles the action (search overlay, command palette). */
@@ -49,6 +70,13 @@ export interface NtSidebarConfig {
   readonly topItems: readonly NtNavView[];
   readonly bottomItems: readonly NtNavView[];
   readonly search?: NtSidebarSearch;
+  readonly filter?: NtSidebarFilter;
+  readonly iconMode?: NtSidebarIconMode;
+  readonly density?: NtSidebarDensity;
+  readonly railGroups?: NtSidebarRailGroups;
+  readonly resizable?: boolean;
+  /** Short text at the end of the footer, such as the application version. */
+  readonly footnote?: string;
   /** Icon rail currently applied. */
   readonly collapsed: boolean;
   /** Render the collapse control. */
@@ -98,6 +126,22 @@ export interface NtConfigurableSidebarOptions {
   readonly bottomMenus?: readonly NtNavItemInput[];
   readonly branding?: NtSidebarBrandingOptions;
   readonly search?: NtSidebarSearch;
+  readonly filter?: NtSidebarFilter;
+  /** Default 'auto'. */
+  readonly iconMode?: NtSidebarIconMode;
+  /** Default: the document density. */
+  readonly density?: NtSidebarDensity;
+  /** Default 'flyout'. */
+  readonly railGroups?: NtSidebarRailGroups;
+  /** Opening a group closes its siblings. Default false. */
+  readonly accordion?: boolean;
+  /** Pointer and keyboard resizing between minWidth and maxWidth pixels. Default false. */
+  readonly resizable?: boolean;
+  /** Default 200. */
+  readonly minWidth?: number;
+  /** Default 400. */
+  readonly maxWidth?: number;
+  readonly footnote?: string;
   readonly features?: NtSidebarFeatures;
   readonly regions?: Partial<Record<NtSidebarRegion, boolean>>;
   readonly labels?: Partial<NtSidebarLabels>;

@@ -90,7 +90,7 @@
 
 .nt-switch__input[aria-invalid='true'] + .nt-switch__track,
 .nt-switch--error .nt-switch__track {
-  border-color: var(--nt-danger-border);
+  border-color: var(--nt-danger);
   box-shadow: 0 0 0 3px var(--nt-danger-bg);
 }
 

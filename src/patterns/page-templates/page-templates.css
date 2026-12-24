@@ -53,6 +53,11 @@
   }
 }
 
+/* Status badges and buttons keep their own width in stacked columns. */
+.nt-template__panel > :is(.nt-badge, .nt-button) {
+  align-self: flex-start;
+}
+
 /* Panels: a surface for one block of content. */
 .nt-template__panel {
   display: flex;
@@ -103,7 +108,13 @@
   z-index: var(--nt-z-sticky);
   padding-block: var(--nt-space-3);
   border-block-start: 1px solid var(--nt-border-subtle);
-  background: var(--nt-bg-surface);
+  background: var(--nt-bg-app);
+}
+
+/* The sticky footer already draws the line. */
+.nt-template--form .nt-template__footer > .nt-form__actions {
+  padding-block-start: 0;
+  border-block-start: 0;
 }
 
 /* Dashboard: stat row plus an auto-fitting grid of panels. */

@@ -54,8 +54,11 @@ export { NT_HEADER_VARIANTS, ntIsHeaderVariant, type NtHeaderVariantPreset } fro
 
 export { NT_HEADER_DEFAULT_LABELS, ntCreateHeaderConfig, ntHeaderNavigationRegion, type NtHeaderBrandingOptions, type NtHeaderContent, type NtHeaderFeatures, type NtHeaderOptions } from './shell/header/unified-header.configure.js';
 
+// Language selector: one menu for headers, footers, sign-in pages and settings.
+export { NT_LANGUAGE_FILTER_FROM, ntCreateLanguageMenu, ntLocaleHref, ntMountLanguageSelector, ntRenderLanguageSelector, type NtLanguage, type NtLanguageMenuOptions, type NtLanguageSelectorMount, type NtLanguageSelectorMountOptions, type NtLocaleHrefOptions } from './shell/language/language-selector.js';
+
 // Configurable sidebar (Phase 6): built on the nt-sidebar styles, ntCreateSidebar and the navigation engine.
-export type { NtConfigurableSidebarOptions, NtSidebarBrand, NtSidebarBrandingOptions, NtSidebarConfig, NtSidebarFeatures, NtSidebarLabels, NtSidebarPosition, NtSidebarRegion, NtSidebarRegionNames, NtSidebarSearch, NtSidebarStateOptions, NtSidebarStateSnapshot, NtSidebarVariant } from './shell/sidebar/sidebar.types.js';
+export type { NtConfigurableSidebarOptions, NtSidebarBrand, NtSidebarBrandingOptions, NtSidebarConfig, NtSidebarDensity, NtSidebarFeatures, NtSidebarFilter, NtSidebarIconMode, NtSidebarRailGroups, NtSidebarLabels, NtSidebarPosition, NtSidebarRegion, NtSidebarRegionNames, NtSidebarSearch, NtSidebarStateOptions, NtSidebarStateSnapshot, NtSidebarVariant } from './shell/sidebar/sidebar.types.js';
 export { NT_SIDEBAR_VARIANTS, ntIsSidebarVariant, type NtSidebarVariantPreset } from './shell/sidebar/sidebar.variants.js';
 export { NT_SIDEBAR_DEFAULT_LABELS, NT_SIDEBAR_REGIONS, ntCreateSidebarConfig, ntSidebarLength, ntSidebarNavigationRegions, type NtSidebarContent, type NtSidebarMenuDefaults } from './shell/sidebar/sidebar.configure.js';
 export { ntRenderSidebar, type NtSidebarRenderOptions } from './shell/sidebar/sidebar.render.js';
@@ -69,6 +72,6 @@ export { ntRenderFooter, type NtFooterRenderOptions } from './shell/footer/foote
 export { ntMountFooter, type NtFooterMount, type NtFooterMountOptions } from './shell/footer/footer.mount.js';
 
 // Application shell (Phase 8): composes header, sidebar and footer; each still works alone.
-export type { NtShellConfig, NtShellContentOptions, NtShellLabels, NtShellMount, NtShellMountOptions, NtShellOptions, NtShellSlot } from './shell/app-shell/app-shell.types.js';
-export { NT_SHELL_DEFAULT_LABELS, ntCreateShellConfig, ntRenderAppShell, type NtShellRenderOptions } from './shell/app-shell/app-shell.render.js';
+export type { NtShellConfig, NtShellContentOptions, NtShellContentWidth, NtShellLabels, NtShellLayout, NtShellMount, NtShellMountOptions, NtShellOptions, NtShellScroll, NtShellSlot } from './shell/app-shell/app-shell.types.js';
+export { NT_SHELL_DEFAULT_LABELS, NT_SHELL_LAYOUTS, ntCreateShellConfig, ntRenderAppShell, type NtShellLayoutPreset, type NtShellRenderOptions } from './shell/app-shell/app-shell.render.js';
 export { ntMountAppShell } from './shell/app-shell/app-shell.controller.js';

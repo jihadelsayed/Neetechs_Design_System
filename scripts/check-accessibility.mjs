@@ -236,11 +236,10 @@ export async function validateAccessibility({ rootDir = repositoryRoot } = {}) {
     const themeCss = theme === 'light' ? lightCss : darkCss;
     for (const accent of ACCENTS) {
       const values = new Map([...primitiveValues, ...declarations(themeCss)]);
-      if (accent !== 'orange') {
-        const selector = `[data-nt-theme='${theme}'][data-nt-accent='${accent}']`;
-        for (const entry of declarations(selectorBlock(accentCss, selector))) values.set(...entry);
-      }
+      // Same order as the cascade: the shared bridge has the lower specificity.
       for (const entry of declarations(selectorBlock(accentCss, '[data-nt-accent]'))) values.set(...entry);
+      const selector = `[data-nt-theme='${theme}'][data-nt-accent='${accent}']`;
+      for (const entry of declarations(selectorBlock(accentCss, selector))) values.set(...entry);
 
       for (const [name, foreground, background, minimum, canvas] of REQUIRED_PAIRS) {
         try {

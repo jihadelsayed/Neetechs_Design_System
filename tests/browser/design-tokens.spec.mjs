@@ -24,11 +24,11 @@ const setRoot = (page, attrs, props = {}) =>
 
 test('default identity resolves the documented values', async ({ page }) => {
   await load(page);
-  expect(await style(page, '#card', 'background-color')).toBe('rgb(22, 28, 42)');
+  expect(await style(page, '#card', 'background-color')).toBe('rgb(27, 30, 39)');
   expect(await style(page, '#mark', 'background-color')).toBe('rgb(17, 22, 34)');
   expect(await style(page, '#mark', 'color')).toBe('rgb(245, 158, 11)');
   expect(await style(page, '#primary', 'border-top-left-radius')).toBe('8px');
-  expect(await style(page, '#card', 'border-top-left-radius')).toBe('16px');
+  expect(await style(page, '#card', 'border-top-left-radius')).toBe('12px');
   expect(await style(page, 'html', '--nt-header-height')).toBe('4rem');
   expect(await style(page, 'html', '--nt-sidebar-width')).toBe('16rem');
 });
@@ -42,7 +42,7 @@ test('dark orange accent uses the amber primitives', async ({ page }) => {
 test('nested theme scopes re-resolve component color tokens', async ({ page }) => {
   await load(page);
   expect(await style(page, '#nested-card', 'background-color')).toBe('rgb(255, 255, 255)');
-  expect(await style(page, '#card', 'background-color')).toBe('rgb(22, 28, 42)');
+  expect(await style(page, '#card', 'background-color')).toBe('rgb(27, 30, 39)');
 });
 
 test('layout and typography customization properties apply without source changes', async ({ page }) => {
@@ -59,7 +59,7 @@ test('corner style presets scale radius roles but keep pills', async ({ page }) 
   expect(await style(page, '#square-badge', 'border-top-left-radius')).toBe('9999px');
   await setRoot(page, { 'data-nt-radius': 'large' });
   expect(await style(page, '#primary', 'border-top-left-radius')).toBe('12px');
-  expect(await style(page, '#card', 'border-top-left-radius')).toBe('24px');
+  expect(await style(page, '#card', 'border-top-left-radius')).toBe('18px');
 });
 
 for (const theme of ['dark', 'light']) {

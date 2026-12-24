@@ -1,0 +1,9 @@
+/* Playground layout only. Component styling belongs in src/. */
+body { margin: 0; }
+.pg-controls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--nt-space-3); padding: var(--nt-space-3) var(--nt-space-4); border-block-end: 1px solid var(--nt-border-subtle); background: var(--nt-bg-surface-muted); }
+.pg-controls label { display: grid; gap: var(--nt-space-1); color: var(--nt-text-secondary); font: var(--nt-text-label-sm); }
+.pg-controls .nt-select { min-inline-size: 8rem; }
+.pg-page { padding: var(--nt-page-padding-md); }
+.pg-frame { inline-size: 24.375rem; block-size: 50rem; border: 1px solid var(--nt-border-default); border-radius: var(--nt-radius-panel); }
+.pg-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nt-space-3); }
+@media (max-width: 40rem) { .pg-page { padding: var(--nt-space-4); } }

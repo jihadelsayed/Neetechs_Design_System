@@ -1,4 +1,4 @@
-﻿import { cp, mkdir, readdir, stat } from 'node:fs/promises';
+﻿import { cp, mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -35,7 +35,13 @@ async function copyFileToDist(filePath) {
   const targetPath = join(distDir, relativePath);
 
   await mkdir(join(targetPath, '..'), { recursive: true });
-  await cp(filePath, targetPath);
+  if (extname(filePath) !== '.css') {
+    await cp(filePath, targetPath);
+    return;
+  }
+  // Comments stay in the source repository; the package ships the rules.
+  const css = (await readFile(filePath, 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/[ \t]+$/gm, '').replace(/(\r?\n){3,}/g, '\n\n');
+  await writeFile(targetPath, css.trimStart());
 }
 
 async function copyAssets() {

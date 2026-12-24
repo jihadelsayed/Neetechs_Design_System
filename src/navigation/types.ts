@@ -22,6 +22,8 @@ export interface NtNavBadge {
   readonly label?: string;
   /** Default 99. */
   readonly max?: number;
+  /** Show a status dot in the tone instead of the value; the label is still spoken. */
+  readonly dot?: boolean;
 }
 
 /**
@@ -207,6 +209,8 @@ export type NtNavView = NtNavNode extends infer Node
         readonly depth: number;
         /** The current route matches this item. */
         readonly active: boolean;
+        /** Active items: length of the matching path, so regions can agree on one current item. */
+        readonly matchLength?: number;
         /** This item contains the active item (parent highlighting). */
         readonly inActiveTrail: boolean;
         /** Groups: expanded now. Others: false. */

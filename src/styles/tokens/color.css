@@ -17,14 +17,28 @@
   --nt-color-gray-925: #0b1120;
   --nt-color-gray-950: #020617;
 
-  /* Neetechs signature colors. Blue is the product accent; lavender denotes AI. */
+  /* Neetechs signature colors. Purple is the product accent (see the purple
+   * ramp), amber the secondary emphasis; blue stays a selectable accent. */
   --nt-color-brand-blue: #528ef5;
   --nt-color-brand-blue-hover: #76abff;
   --nt-color-brand-blue-active: #3b82f6;
   --nt-color-ai-lavender: #a78bfa;
 
-  /* Obsidian: the blue-black neutral ramp behind the dark theme's app frame,
-   * surfaces and borders. Ordered darkest (950) to lightest (600). */
+  /* Violet for filled actions on dark surfaces: white text at 4.5:1 or more. */
+  --nt-color-violet-action: #7a4fd0;
+
+  /* Graphite: the neutral ramp behind the dark theme's app frame, surfaces
+   * and borders, shared with the native token source. Darkest to lightest. */
+  --nt-color-graphite-950: #101218;
+  --nt-color-graphite-900: #14161c;
+  --nt-color-graphite-850: #1b1e27;
+  --nt-color-graphite-800: #252936;
+  --nt-color-graphite-750: #2d3140;
+  --nt-color-graphite-700: #3b4052;
+  --nt-color-graphite-600: #5b6375;
+
+  /* Obsidian: the previous blue-black ramp. Frozen: the brand mark and the
+   * generated desktop palette use it; the web themes no longer do. */
   --nt-color-obsidian-950: #0b0e14;
   --nt-color-obsidian-900: #111622;
   --nt-color-obsidian-850: #161c2a;
@@ -111,16 +125,16 @@
   --nt-color-red-900: #7f1d1d;
   --nt-color-red-950: #450a0a;
 
-  /* Purple / AI */
-  --nt-color-purple-50: #faf5ff;
-  --nt-color-purple-100: #f3e8ff;
-  --nt-color-purple-200: #e9d5ff;
-  --nt-color-purple-300: #d8b4fe;
-  --nt-color-purple-400: #c084fc;
-  --nt-color-purple-500: #a855f7;
-  --nt-color-purple-600: #9333ea;
-  --nt-color-purple-700: #7e22ce;
-  --nt-color-purple-800: #6b21a8;
-  --nt-color-purple-900: #581c87;
-  --nt-color-purple-950: #3b0764;
+  /* Purple: the Neetechs brand violet (600 is the native brand primary, #6d3fc0). */
+  --nt-color-purple-50: #f6f3fd;
+  --nt-color-purple-100: #ede7fb;
+  --nt-color-purple-200: #dccff6;
+  --nt-color-purple-300: #c3adf0;
+  --nt-color-purple-400: #a588e6;
+  --nt-color-purple-500: #8558d6;
+  --nt-color-purple-600: #6d3fc0;
+  --nt-color-purple-700: #5b33a6;
+  --nt-color-purple-800: #4a2a87;
+  --nt-color-purple-900: #3b226b;
+  --nt-color-purple-950: #251343;
 }

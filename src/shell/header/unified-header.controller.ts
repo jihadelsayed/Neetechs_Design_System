@@ -1,5 +1,6 @@
 import { ntCreateAccountMenu, ntCreateMobileNav, ntCreateNavbar, type NtAccountMenuController, type NtMobileNavController, type NtNavbarController } from '../../behaviors/navigation.js';
-import { ntRenderHeader } from './unified-header.js';
+import { ntRenderHeader, ntRenderHeaderOverflow } from './unified-header.js';
+import { ntFilterChoices } from './choice-filter.js';
 import type { NtHeaderConfig, NtHeaderController, NtHeaderMountOptions } from './unified-header.types.js';
 
 const mounted = new WeakSet<HTMLElement>();
@@ -11,10 +12,14 @@ export function ntMountHeader(root: HTMLElement, config: NtHeaderConfig, options
   const doc = root.ownerDocument;
   const id = config.id;
   let markup = ntRenderHeader(config);
+  let current = config;
+  let moreEntries: HTMLElement[] = [];
   let destroyed = false;
   let navbar: NtNavbarController | undefined;
   let mobile: NtMobileNavController | undefined;
   const menus: NtAccountMenuController[] = [];
+  const Observer = doc.defaultView?.ResizeObserver;
+  const navResize = Observer ? new Observer(() => { if (!destroyed) fitNavigation(); }) : undefined;
   const breakpoint = doc.defaultView?.matchMedia?.('(max-width: 64rem)');
 
   function closeDisclosures(): void {
@@ -72,19 +77,30 @@ export function ntMountHeader(root: HTMLElement, config: NtHeaderConfig, options
     if (shift) panel.style.setProperty('--nt-header-panel-shift', shift + 'px');
   }
 
-  const onResize = (): void => {
+  const fitOpenPanels = (): void => {
     for (const panel of root.querySelectorAll<HTMLElement>('.nt-navbar__panel:not([hidden]), .nt-dropdown__content:not([hidden])')) fitPanel(panel);
+  };
+
+  const onResize = (): void => {
+    fitNavigation();
+    fitOpenPanels();
   };
 
   const onScroll = (event: Event): void => {
     // Scrolling within a disclosure must not reset its own height or position.
     if (event.target instanceof Node && root.contains(event.target)) return;
-    onResize();
+    fitOpenPanels();
   };
 
   function attach(): void {
     // Navigation and the mobile drawer are optional when regions are configured.
     const bar = root.querySelector<HTMLElement>('.nt-navbar');
+    const list = bar?.querySelector('.nt-navbar__list');
+    if (list && !list.querySelector(':scope > [data-nt-more]')) {
+      list.insertAdjacentHTML('beforeend', ntRenderHeaderOverflow(current));
+      moreEntries = Array.from(list.querySelectorAll<HTMLElement>('[data-nt-more-entry]'));
+      for (const copy of moreEntries) copy.remove();
+    }
     if (bar) navbar = ntCreateNavbar({ root: bar, onOpen: (_trigger, panel) => {
       fitPanel(panel);
       for (const menu of menus) menu.close();
@@ -105,6 +121,50 @@ export function ntMountHeader(root: HTMLElement, config: NtHeaderConfig, options
       mobile = ntCreateMobileNav({ trigger: find('#' + id + '-mobile-trigger'), nav: find('#' + id + '-mobile'), backdrop: find('#' + id + '-backdrop'), onOpen: closeDisclosures });
     }
   }
+
+  // Entries that do not fit move to the "More" menu: the bar entry is hidden
+  // and its copy in the menu is shown, so labels are never cut to fragments.
+  function fitNavigation(): void {
+    const list = root.querySelector<HTMLElement>('.nt-navbar__list');
+    const more = list?.querySelector<HTMLElement>(':scope > [data-nt-more]');
+    const region = list?.closest<HTMLElement>('.nt-header__nav');
+    if (!list || !more || !region) return;
+    region.setAttribute('data-nt-nav-fit', '');
+    const items = Array.from(list.children).filter((child): child is HTMLElement => child instanceof HTMLElement && child !== more);
+    const available = region.clientWidth;
+    if (!available) return;
+    const wasHidden = items.map((item) => item.hidden).join();
+    for (const item of items) item.hidden = false;
+    more.hidden = false;
+    const gap = Number.parseFloat(doc.defaultView?.getComputedStyle(list).columnGap ?? '') || 0;
+    const widths = items.map((item) => item.getBoundingClientRect().width);
+    const total = widths.reduce((sum, width) => sum + width, 0) + gap * Math.max(0, items.length - 1);
+    let visible = items.length;
+    if (total > available + 0.5) {
+      const limit = available - more.getBoundingClientRect().width;
+      let used = 0;
+      visible = 0;
+      for (const width of widths) {
+        if (used + width + gap > limit) break;
+        used += width + gap;
+        visible += 1;
+      }
+    }
+    items.forEach((item, index) => { item.hidden = index >= visible; });
+    // Only the copies in use are in the document, so every link exists once.
+    const shown = moreEntries.slice(visible);
+    const panel = more.querySelector<HTMLElement>('.nt-navbar__panel');
+    if (panel && (panel.children.length !== shown.length || shown.some((copy, index) => panel.children[index] !== copy))) panel.replaceChildren(...shown);
+    more.hidden = visible === items.length;
+    more.classList.toggle('nt-navbar__item--active', items.slice(visible).some((item) => item.classList.contains('nt-navbar__item--active') || Boolean(item.querySelector(':scope > [aria-current]'))));
+    if (wasHidden !== items.map((item) => item.hidden).join()) navbar?.close();
+  }
+
+  const onInput = (event: Event): void => {
+    const input = event.target instanceof HTMLInputElement ? event.target : null;
+    if (!input?.hasAttribute('data-nt-choice-filter')) return;
+    ntFilterChoices(input);
+  };
 
   function prepare(html: string): HTMLTemplateElement {
     const template = doc.createElement('template');
@@ -152,6 +212,10 @@ export function ntMountHeader(root: HTMLElement, config: NtHeaderConfig, options
     if (current.length !== nodes.length || current.some((node, i) => !empty(node).isEqualNode(nodes[i]!))) root.replaceChildren(template.content);
     restoreSlots(taken);
     attach();
+    fitNavigation();
+    const region = root.querySelector<HTMLElement>('.nt-header__nav');
+    navResize?.disconnect();
+    if (region) navResize?.observe(region);
   }
 
   function recoverAvatar(img: HTMLImageElement): void {
@@ -181,11 +245,12 @@ export function ntMountHeader(root: HTMLElement, config: NtHeaderConfig, options
     const action = target.dataset.ntHeaderAction;
     if (action !== undefined) {
       if (!options.onAction) return;
+      const link = target instanceof HTMLAnchorElement;
       const panel = target.closest<HTMLElement>('.nt-dropdown__content, .nt-navbar__panel');
       const trigger = panel?.id ? Array.from(root.querySelectorAll<HTMLElement>('[aria-controls]')).find(el => el.getAttribute('aria-controls') === panel.id) : undefined;
       closeMenus();
       trigger?.focus({ preventScroll: true });
-      options.onAction({ id: itemId, action });
+      if (options.onAction({ id: itemId, action }) === true && link) event.preventDefault();
       return;
     }
     if (target.tagName !== 'A' || !target.hasAttribute('data-nt-header-internal') || !options.onNavigate) return;
@@ -214,6 +279,8 @@ export function ntMountHeader(root: HTMLElement, config: NtHeaderConfig, options
     doc.removeEventListener('scroll', onScroll, true);
     root.removeEventListener('click', onClick);
     root.removeEventListener('error', onError, true);
+    root.removeEventListener('input', onInput);
+    navResize?.disconnect();
     disposeBehaviors();
     root.replaceChildren();
     mounted.delete(root);
@@ -226,7 +293,8 @@ export function ntMountHeader(root: HTMLElement, config: NtHeaderConfig, options
   doc.addEventListener('scroll', onScroll, true);
   root.addEventListener('click', onClick);
   root.addEventListener('error', onError, true);
-  try { install(initial); checkAvatars(); } catch (error) { destroy(); throw error; }
+  root.addEventListener('input', onInput);
+  try { install(initial); checkAvatars(); void doc.fonts?.ready?.then(() => { if (!destroyed) fitNavigation(); }); } catch (error) { destroy(); throw error; }
 
   return {
     root,
@@ -237,6 +305,7 @@ export function ntMountHeader(root: HTMLElement, config: NtHeaderConfig, options
       const nextMarkup = ntRenderHeader(next);
       if (markup === nextMarkup) return;
       const template = prepare(nextMarkup);
+      current = next;
       const active = doc.activeElement as HTMLElement | null;
       const hadFocus = Boolean(active && root.contains(active));
       const focusId = active?.id;

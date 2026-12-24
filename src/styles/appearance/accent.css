@@ -85,20 +85,20 @@
   --nt-accent: var(--nt-color-purple-600);
   --nt-accent-hover: var(--nt-color-purple-500);
   --nt-accent-active: var(--nt-color-purple-700);
-  --nt-accent-muted: rgba(147, 51, 234, 0.12);
-  --nt-accent-subtle: rgba(147, 51, 234, 0.06);
-  --nt-accent-text: #581c87;
+  --nt-accent-muted: rgba(109, 63, 192, 0.12);
+  --nt-accent-subtle: rgba(109, 63, 192, 0.06);
+  --nt-accent-text: var(--nt-color-purple-800);
   --nt-accent-contrast: #ffffff;
-  --nt-text-link: var(--nt-color-purple-700);
+  --nt-text-link: var(--nt-color-purple-600);
   --nt-text-link-hover: var(--nt-color-purple-800);
-  --nt-action-primary-bg: var(--nt-color-purple-700);
-  --nt-action-primary-hover: var(--nt-color-purple-800);
-  --nt-action-primary-pressed: var(--nt-color-purple-900);
-  --nt-action-primary-border: var(--nt-color-purple-700);
-  --nt-focus-ring: var(--nt-color-purple-700);
-  --nt-focus-ring-muted: rgba(147, 51, 234, 0.24);
-  --nt-selection-bg: rgba(147, 51, 234, 0.2);
-  --nt-selection-fg: #581c87;
+  --nt-action-primary-bg: var(--nt-color-purple-600);
+  --nt-action-primary-hover: var(--nt-color-purple-700);
+  --nt-action-primary-pressed: var(--nt-color-purple-800);
+  --nt-action-primary-border: var(--nt-color-purple-600);
+  --nt-focus-ring: var(--nt-color-purple-600);
+  --nt-focus-ring-muted: rgba(109, 63, 192, 0.24);
+  --nt-selection-bg: rgba(109, 63, 192, 0.14);
+  --nt-selection-fg: var(--nt-color-purple-800);
 }
 
 [data-nt-theme='light'][data-nt-accent='neutral'] {
@@ -165,20 +165,22 @@
   --nt-accent: var(--nt-color-purple-400);
   --nt-accent-hover: var(--nt-color-purple-300);
   --nt-accent-active: var(--nt-color-purple-500);
-  --nt-accent-muted: rgba(192, 132, 252, 0.18);
-  --nt-accent-subtle: rgba(192, 132, 252, 0.1);
-  --nt-accent-text: #e9d5ff;
-  --nt-accent-contrast: #160721;
+  --nt-accent-muted: rgba(165, 136, 230, 0.18);
+  --nt-accent-subtle: rgba(165, 136, 230, 0.1);
+  --nt-accent-text: var(--nt-color-purple-200);
+  --nt-accent-contrast: #160c2b;
   --nt-text-link: var(--nt-color-purple-300);
   --nt-text-link-hover: var(--nt-color-purple-200);
-  --nt-action-primary-bg: var(--nt-color-purple-400);
-  --nt-action-primary-hover: var(--nt-color-purple-300);
-  --nt-action-primary-pressed: var(--nt-color-purple-500);
-  --nt-action-primary-border: var(--nt-color-purple-400);
-  --nt-focus-ring: rgba(192, 132, 252, 0.9);
-  --nt-focus-ring-muted: rgba(192, 132, 252, 0.28);
-  --nt-selection-bg: rgba(192, 132, 252, 0.26);
-  --nt-selection-fg: #f3e8ff;
+  /* Filled actions carry the brand violet with white text, as on native. */
+  --nt-action-primary-bg: var(--nt-color-violet-action);
+  --nt-action-primary-hover: var(--nt-color-purple-500);
+  --nt-action-primary-pressed: var(--nt-color-purple-600);
+  --nt-action-primary-border: var(--nt-color-violet-action);
+  --nt-action-primary-fg: #ffffff;
+  --nt-focus-ring: var(--nt-color-purple-300);
+  --nt-focus-ring-muted: rgba(195, 173, 240, 0.3);
+  --nt-selection-bg: rgba(165, 136, 230, 0.24);
+  --nt-selection-fg: var(--nt-color-purple-100);
 }
 
 [data-nt-theme='dark'][data-nt-accent='neutral'] {

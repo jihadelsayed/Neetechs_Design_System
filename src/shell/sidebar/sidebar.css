@@ -56,9 +56,8 @@
 .nt-sidebar__section-label {
   padding: var(--nt-space-3) var(--nt-space-3) var(--nt-space-1);
   font: var(--nt-text-label-sm);
-  color: var(--nt-text-subtle);
-  letter-spacing: var(--nt-letter-spacing-wide);
-  text-transform: uppercase;
+  color: var(--nt-text-muted);
+  letter-spacing: var(--nt-letter-spacing-label);
 }
 
 .nt-sidebar__item {
@@ -115,11 +114,15 @@
   outline-offset: var(--nt-focus-ring-offset);
 }
 
+/* A tint of the accent plus the indicator bar: no outline, no solid block. */
 .nt-sidebar__item[aria-current='page'],
 .nt-sidebar__item--active {
-  background: var(--nt-selection-bg);
-  border-color: var(--nt-selection-border);
-  color: var(--nt-selection-fg);
+  background: var(--nt-accent-muted);
+  color: var(--nt-text-primary);
+}
+
+.nt-sidebar__item:is([aria-current='page'], .nt-sidebar__item--active) .nt-sidebar__item-icon {
+  color: var(--nt-accent);
 }
 
 .nt-sidebar__item--disabled {

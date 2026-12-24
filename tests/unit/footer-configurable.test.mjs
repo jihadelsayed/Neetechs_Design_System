@@ -75,6 +75,7 @@ test('columns, nested lists, legal, social, brand and copyright render on the nt
 test('variants are presets over one renderer', () => {
   for (const variant of Object.keys(NT_FOOTER_VARIANTS)) {
     assert.ok(ntIsFooterVariant(variant));
+    if (variant === 'hidden') continue;
     assert.match(footer({ variant }).html, new RegExp(`<footer class="nt-footer nt-footer--${variant}"`));
   }
   assert.equal(ntCreateFooterConfig({ variant: 'huge' }).variant, 'standard');

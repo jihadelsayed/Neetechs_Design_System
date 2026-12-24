@@ -266,7 +266,7 @@
 /* States */
 .nt-date-picker--invalid .nt-date-picker__control,
 .nt-date-picker__input[aria-invalid='true'] {
-  border-color: var(--nt-danger-border);
+  border-color: var(--nt-danger);
 }
 
 .nt-date-picker--invalid .nt-date-picker__control {

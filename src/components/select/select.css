@@ -44,7 +44,7 @@
 
 .nt-select[aria-invalid='true'],
 .nt-select--error {
-  border-color: var(--nt-danger-border);
+  border-color: var(--nt-danger);
   box-shadow: 0 0 0 3px var(--nt-danger-bg);
 }
 

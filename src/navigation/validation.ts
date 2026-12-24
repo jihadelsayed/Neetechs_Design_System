@@ -55,7 +55,7 @@ export function ntNavBadge(value: unknown, path: string, issues: NtNavIssue[]): 
   const tone = input.tone && BADGE_TONES.includes(input.tone) ? input.tone : 'neutral';
   const label = ntNavText(input.label);
   const max = typeof input.max === 'number' && Number.isInteger(input.max) && input.max > 0 ? input.max : 99;
-  return { value: count ?? (text as string), tone, max, ...(label ? { label } : {}) };
+  return { value: count ?? (text as string), tone, max, ...(label ? { label } : {}), ...(input.dot === true ? { dot: true } : {}) };
 }
 
 export function ntNavClassNames(value: unknown, path: string, issues: NtNavIssue[]): readonly string[] {

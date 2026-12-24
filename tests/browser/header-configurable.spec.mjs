@@ -162,3 +162,18 @@ test('works in light, dark and high-contrast themes with visible focus', async (
     expect(colors.fg, theme).not.toBe(colors.bg);
   }
 });
+
+test('entries that do not fit move to one More menu, once each', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/playground/index.html?bare&theme=light');
+  const nav = page.locator('.nt-navbar__list');
+  await expect(page.locator('#nt-header-more-trigger')).toBeVisible();
+  const total = await nav.locator('[data-nt-header-item]').count();
+  expect(new Set(await nav.locator('[data-nt-header-item]').evaluateAll((all) => all.filter((el) => !el.closest('.nt-navbar__item[hidden]')).map((el) => el.dataset.ntHeaderItem))).size).toBe(4);
+  expect(total).toBeGreaterThan(4);
+  await page.locator('#nt-header-more-trigger').click();
+  await expect(page.locator('#nt-header-more-panel')).toContainText('Support');
+  await page.setViewportSize({ width: 1900, height: 900 });
+  await expect(page.locator('#nt-header-more-trigger')).toBeHidden();
+  await expect(page.locator('#nt-header-more-panel [data-nt-header-item]')).toHaveCount(0);
+});

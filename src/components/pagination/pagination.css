@@ -8,6 +8,11 @@
   color: var(--nt-text-primary);
 }
 
+/* Without a summary the controls stay together instead of spreading apart. */
+.nt-pagination:not(:has(> .nt-pagination__summary)) {
+  justify-content: flex-start;
+}
+
 .nt-pagination__summary {
   min-width: 0;
   color: var(--nt-text-muted);

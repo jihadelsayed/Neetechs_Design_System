@@ -108,7 +108,7 @@
 
 .nt-checkbox__input[aria-invalid='true'] + .nt-checkbox__box,
 .nt-checkbox--error .nt-checkbox__box {
-  border-color: var(--nt-danger-border);
+  border-color: var(--nt-danger);
   box-shadow: 0 0 0 3px var(--nt-danger-bg);
 }
 

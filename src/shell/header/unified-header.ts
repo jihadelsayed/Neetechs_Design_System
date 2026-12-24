@@ -2,6 +2,7 @@ import type {
   NtHeaderAccount,
   NtHeaderBadge,
   NtHeaderBrand,
+  NtHeaderChoice,
   NtHeaderChoiceMenu,
   NtHeaderConfig,
   NtHeaderEntry,
@@ -61,6 +62,32 @@ function desktopItem(item: NtHeaderNavItem, id: string, newTab: string | undefin
   return `<li class="nt-navbar__item${groupIsCurrent(item) ? ' nt-navbar__item--active' : ''}"><button class="nt-navbar__trigger" type="button" id="${id}-trigger" aria-expanded="false" aria-controls="${id}-panel"${item.disabled ? ' disabled aria-disabled="true"' : ''}>${ntRenderHeaderIcon(item.icon)}<span class="nt-header__entry-label">${escapeHtml(item.label)}</span>${badge(item.badge)}<span class="nt-navbar__chevron" aria-hidden="true"></span></button><div class="nt-navbar__panel" id="${id}-panel" hidden><ul class="nt-navbar__panel-list">${item.children.map((child) => `<li>${entry(child, 'nt-navbar__panel-link', 'nt-navbar__panel-description', newTab)}</li>`).join('')}</ul>${panelSections(item, id, newTab)}</div></li>`;
 }
 
+function barItems(config: NtHeaderConfig): readonly NtHeaderNavItem[] {
+  return config.slots?.workspace ? [config.slots.workspace, ...config.navigation] : config.navigation;
+}
+
+/**
+ * "More" menu for entries that do not fit, added by the controller (server
+ * markup never carries the duplicates). It holds a copy of every entry;
+ * the controller keeps only the copies of the entries it hides.
+ */
+export function ntRenderHeaderOverflow(config: NtHeaderConfig): string {
+  const { id } = config;
+  const items = barItems(config);
+  const label = config.labels.more ?? 'More';
+  const newTab = config.labels.newTab;
+  if (items.length < 2) return '';
+  const link = (item: NtHeaderEntry): string => `<li>${entry(item, 'nt-navbar__panel-link', undefined, newTab)}</li>`;
+  const copies = items.map((item, index) => {
+    const heading = `${id}-more-${index}`;
+    const body = item.kind === 'group'
+      ? `<span class="nt-header__panel-heading" id="${heading}">${escapeHtml(item.label)}</span><ul class="nt-navbar__panel-list" aria-labelledby="${heading}">${[...item.children, ...(item.sections ?? []).flatMap((section) => section.children)].map(link).join('')}</ul>`
+      : `<ul class="nt-navbar__panel-list">${link(item)}</ul>`;
+    return `<div class="nt-navbar__more-entry" data-nt-more-entry="${index}">${body}</div>`;
+  }).join('');
+  return `<li class="nt-navbar__item nt-navbar__item--more" data-nt-more hidden><button class="nt-navbar__trigger" type="button" id="${id}-more-trigger" aria-expanded="false" aria-controls="${id}-more-panel"><span class="nt-header__entry-label">${escapeHtml(label)}</span><span class="nt-navbar__chevron" aria-hidden="true"></span></button><div class="nt-navbar__panel" id="${id}-more-panel" data-align="end" hidden>${copies}</div></li>`;
+}
+
 function mobileGroup(item: NtHeaderGroup, newTab?: string): string {
   if (item.disabled) return '';
   const sections = (item.sections ?? []).filter((section) => section.children.length > 0).map((section) => `<div class="nt-mobile-nav__section" role="group" aria-label="${escapeHtml(`${item.label}: ${section.label}`)}"><div class="nt-mobile-nav__section-label" aria-hidden="true">${escapeHtml(section.label)}</div>${section.children.map((child) => entry(child, 'nt-mobile-nav__item', undefined, newTab)).join('')}</div>`).join('');
@@ -75,12 +102,40 @@ function avatar(identity: NtHeaderIdentity | undefined): string {
   return `<span class="nt-avatar nt-avatar--sm" aria-hidden="true"><span class="nt-avatar__fallback">${escapeHtml(initials)}</span>${src ? `<img class="nt-avatar__image" src="${escapeHtml(src)}" alt="" decoding="async"${fallback && fallback !== src ? ` data-nt-header-avatar-fallback="${escapeHtml(fallback)}"` : ''}>` : ''}</span>`;
 }
 
-function disclosure(id: string, label: string, buttonContent: string, panelContent: string): string {
+export function ntRenderHeaderDisclosure(id: string, label: string, buttonContent: string, panelContent: string): string {
   return `<div class="nt-dropdown"><button type="button" class="nt-header__account" id="${id}-trigger" data-nt-header-disclosure aria-label="${escapeHtml(label)}" aria-expanded="false" aria-controls="${id}-panel">${buttonContent}<span class="nt-header__account-chevron" aria-hidden="true"></span></button><div class="nt-dropdown__content nt-profile-menu" id="${id}-panel" data-align="end" hidden>${panelContent}</div></div>`;
 }
 
-function choiceEntries(menu: NtHeaderChoiceMenu, css = 'nt-profile-menu__item'): string {
-  return menu.choices.map((choice) => `<button type="button" class="${css}" data-nt-header-item="${escapeHtml(choice.id)}" data-nt-header-action="${escapeHtml(choice.action)}" aria-pressed="${choice.id === menu.selectedId}"${choice.disabled ? ' disabled aria-disabled="true"' : ''}>${escapeHtml(choice.label)}</button>`).join('');
+const disclosure = ntRenderHeaderDisclosure;
+
+function choiceBody(choice: NtHeaderChoice): string {
+  if (!choice.code && !choice.description && !choice.lang) return escapeHtml(choice.label);
+  const lang = choice.lang && /^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$/.test(choice.lang) ? ` lang="${choice.lang}"` : '';
+  return `<span class="nt-header__choice"><span class="nt-header__choice-label"${lang}>${escapeHtml(choice.label)}</span>${choice.description ? `<span class="nt-header__choice-description">${escapeHtml(choice.description)}</span>` : ''}</span>${choice.code ? `<span class="nt-header__choice-code" aria-hidden="true">${escapeHtml(choice.code)}</span>` : ''}`;
+}
+
+export function ntRenderHeaderChoices(menu: NtHeaderChoiceMenu, id: string, css = 'nt-profile-menu__item'): string {
+  const filter = menu.filter
+    ? `<div class="nt-header__choice-filter"><label class="nt-sr-only" for="${id}-filter">${escapeHtml(menu.filter.label)}</label><input class="nt-input" id="${id}-filter" type="search" autocomplete="off" placeholder="${escapeHtml(menu.filter.label)}" data-nt-choice-filter></div>`
+    : '';
+  const empty = menu.filter ? `<p class="nt-header__choice-empty" role="status" data-nt-choice-empty hidden>${escapeHtml(menu.filter.emptyLabel)}</p>` : '';
+  return filter + menu.choices.map((choice) => {
+    const selected = choice.id === menu.selectedId;
+    const data = `data-nt-header-item="${escapeHtml(choice.id)}" data-nt-header-action="${escapeHtml(choice.action)}"${menu.filter ? ` data-nt-choice-text="${escapeHtml([choice.label, choice.description, choice.code].filter(Boolean).join(' ').toLowerCase())}"` : ''}`;
+    const href = choice.disabled ? null : safeUrl(choice.href);
+    if (href) return `<a class="${css}" href="${escapeHtml(href)}" ${data}${choice.lang && /^[A-Za-z0-9-]+$/.test(choice.lang) ? ` hreflang="${choice.lang}"` : ''}${selected ? ' aria-current="true"' : ''}>${choiceBody(choice)}</a>`;
+    return `<button type="button" class="${css}" ${data} aria-pressed="${selected}"${choice.disabled ? ' disabled aria-disabled="true"' : ''}>${choiceBody(choice)}</button>`;
+  }).join('') + empty;
+}
+
+/** Control content and accessible name: the menu label, or the selected choice when asked. */
+export function ntHeaderChoiceControl(menu: NtHeaderChoiceMenu): { readonly name: string; readonly content: string } {
+  const selected = menu.showSelected ? menu.choices.find((choice) => choice.id === menu.selectedId) : undefined;
+  if (!selected) return { name: menu.label, content: `<span class="nt-header__control-label">${escapeHtml(menu.label)}</span>` };
+  return {
+    name: `${menu.label}: ${selected.label}${selected.code ? ` (${selected.code})` : ''}`,
+    content: `<span class="nt-header__control-label">${escapeHtml(selected.label)}</span>${selected.code ? `<span class="nt-header__control-code">${escapeHtml(selected.code)}</span>` : ''}`,
+  };
 }
 
 function dimension(value: number | undefined, name: string): string {
@@ -166,7 +221,7 @@ export function ntRenderHeader(config: NtHeaderConfig): string {
   const brandClass = `nt-header__brand${brand.logoSize && LOGO_SIZES.has(brand.logoSize) && brand.logoSize !== 'md' ? ` nt-header__brand--logo-${brand.logoSize}` : ''}`;
   const brandMarkup = !defaults('brand') ? '' : brandHref ? `<a class="${brandClass}" data-nt-header-item="brand" href="${escapeHtml(brandHref)}"${brand.internal ? ' data-nt-header-internal' : ''}>${brandContent}</a>` : `<span class="${brandClass}">${brandContent}</span>`;
 
-  const navigation = !defaults('navigation') ? [] : config.slots?.workspace ? [config.slots.workspace, ...config.navigation] : config.navigation;
+  const navigation = defaults('navigation') ? barItems(config) : [];
   const showActions = defaults('actions');
   const actionItems = showActions ? [...(config.actions ?? []), ...(config.slots?.contextualActions ?? [])] : [];
   const nav = navigation.map((item, index) => desktopItem(item, `${id}-nav-${index}`, newTab)).join('');
@@ -174,7 +229,7 @@ export function ntRenderHeader(config: NtHeaderConfig): string {
 
   const accountMarkup = accountControl(account, id, labels);
   const choices = showActions ? ([['appearance', config.appearance], ['language', config.language]] as const) : [];
-  const choiceMarkup = choices.map(([key, menu]) => menu ? disclosure(`${id}-${key}`, menu.label, `${ntRenderHeaderIcon(key)}<span class="nt-header__control-label">${escapeHtml(menu.label)}</span>`, `<div class="nt-profile-menu__section">${choiceEntries(menu)}</div>`) : '').join('');
+  const choiceMarkup = choices.map(([key, menu]) => menu ? disclosure(`${id}-${key}`, ntHeaderChoiceControl(menu).name, `${ntRenderHeaderIcon(key)}${ntHeaderChoiceControl(menu).content}`, `<div class="nt-profile-menu__section">${ntRenderHeaderChoices(menu, `${id}-${key}`)}</div>`) : '').join('');
   const notifications = showActions ? config.notifications : undefined;
   const unread = notifications?.unreadCount;
   const count = typeof unread === 'number' && Number.isSafeInteger(unread) && unread > 0 ? String(unread) : '';
@@ -195,7 +250,7 @@ export function ntRenderHeader(config: NtHeaderConfig): string {
   const settingsEntry = settings ? { ...settings, icon: settings.icon ?? ('settings' as const), ...(labels.settings ? { label: labels.settings } : {}) } : undefined;
   const settingsMarkup = settingsEntry ? entry(settingsEntry, 'nt-button nt-button--ghost nt-button--sm') : '';
   const actions = actionItems.map((item) => entry(item, 'nt-button nt-button--ghost nt-button--sm', undefined, newTab)).join('');
-  const mobileChoices = choices.map(([, menu]) => menu ? `<div class="nt-mobile-nav__section" role="group" aria-label="${escapeHtml(menu.label)}"><div class="nt-mobile-nav__section-label" aria-hidden="true">${escapeHtml(menu.label)}</div>${choiceEntries(menu, 'nt-mobile-nav__item')}</div>` : '').join('');
+  const mobileChoices = choices.map(([key, menu]) => menu ? `<div class="nt-mobile-nav__section" role="group" aria-label="${escapeHtml(menu.label)}"><div class="nt-mobile-nav__section-label" aria-hidden="true">${escapeHtml(menu.label)}</div>${ntRenderHeaderChoices(menu, `${id}-mobile-${key}`, 'nt-mobile-nav__item')}</div>` : '').join('');
   const mobileSwitcher = appSwitcher ? mobileGroup(appSwitcher) : '';
   const mobileHelp = help ? mobileGroup({ ...help, label: helpLabel }, newTab) : '';
   const mobileActionItems = settingsEntry ? [...actionItems, settingsEntry] : actionItems;
