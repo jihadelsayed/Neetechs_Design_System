@@ -47,6 +47,8 @@ remain supported. Do not automatically update product applications or change pac
 
 ## Debian distribution
 
+Publishing now goes through the shared publisher described in [APT distribution](https://github.com/jihadelsayed/Neetechs_OS/blob/main/docs/apt-distribution.md). `packaging/create-apt-repo.sh` below stays a local staging helper; do not deploy its output, because it holds only this one package pair.
+
 The manual Debian workflow builds both amd64 and arm64 candidates, runs native gallery
 tests and installs the amd64 packages in a disposable Debian 13 container. The installed
 CMake/QML consumer is checked before upload of candidate artifacts. ARM64 is build-only

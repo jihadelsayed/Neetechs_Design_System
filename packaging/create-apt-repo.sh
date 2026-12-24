@@ -1,5 +1,6 @@
 #!/bin/sh
 # Stage a signed Debian 13 AMD64 repository snapshot locally. Never uploads.
+# Do not deploy the result: it drops every other product. Publish with Neetechs_OS/packaging/apt.
 # Input: one reviewed runtime/dev pair from the qualified amd64 directory.
 # Usage: sh packaging/create-apt-repo.sh DEB_DIR NEW_REPO_DIR SIGNING_FINGERPRINT
 set -eu
