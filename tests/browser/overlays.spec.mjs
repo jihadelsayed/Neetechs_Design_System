@@ -314,3 +314,24 @@ test.describe('visual', () => {
     });
   }
 });
+
+test('a native dialog is visible only while open', async ({ page }) => {
+  await load(page);
+  await page.evaluate(() => {
+    for (const name of ['nt-dialog', 'nt-modal', 'nt-drawer']) {
+      const dialog = document.createElement('dialog');
+      dialog.id = `native-${name}`;
+      dialog.className = name;
+      dialog.textContent = name;
+      document.body.append(dialog);
+    }
+  });
+  for (const name of ['nt-dialog', 'nt-modal', 'nt-drawer']) {
+    const dialog = page.locator(`#native-${name}`);
+    await expect(dialog).toBeHidden();
+    await dialog.evaluate((element) => element.showModal());
+    await expect(dialog).toBeVisible();
+    await dialog.evaluate((element) => element.close());
+    await expect(dialog).toBeHidden();
+  }
+});

@@ -39,6 +39,7 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ### Fixed
 
+- A closed native `<dialog>` with `nt-dialog`, `nt-modal` or `nt-drawer` stays hidden.
 - A sidebar has one current entry even when its main and bottom menus both match the route; the more specific route wins.
 - Dropdown arrows in the header and the check mark in the combobox pointed sideways in right-to-left pages.
 - Invalid fields have a clearly visible border.

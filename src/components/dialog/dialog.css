@@ -239,6 +239,11 @@
 }
 
 
+/* A native <dialog> is hidden until opened; the display above must not undo that. */
+dialog:is(.nt-dialog, .nt-modal, .nt-drawer):not([open]) {
+  display: none;
+}
+
 /* Dialog keeps its established narrower sizing while modal classes remain compatible. */
 .nt-dialog {
   width: min(100%, 34rem);
