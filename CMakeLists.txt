@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Native (Qt 6 / QML) part of the Neetechs design system. The npm package (@neetechs/ui) is separate.
 cmake_minimum_required(VERSION 3.21)
-project(NeetechsUI VERSION 0.1.2 LANGUAGES CXX)
+project(NeetechsUI VERSION 0.1.3 LANGUAGES CXX)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 

@@ -49,4 +49,11 @@
         <translation>Rensa sökningen</translation>
     </message>
 </context>
+<context>
+    <name>NProgressButton</name>
+    <message>
+        <source>Working</source>
+        <translation>Arbetar</translation>
+    </message>
+</context>
 </TS>

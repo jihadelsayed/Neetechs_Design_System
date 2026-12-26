@@ -5,6 +5,7 @@ import QtQuick.Controls
 // Progress bar. indeterminate shows a sliding block; with reduced motion it becomes a static half fill.
 ProgressBar {
     id: root
+    property color barColor: NeetechsTokens.colorViolet
     implicitHeight: 6
     implicitWidth: 200
     Accessible.role: Accessible.ProgressBar
@@ -20,7 +21,7 @@ ProgressBar {
             width: root.visualPosition * parent.width
             height: parent.height
             radius: height / 2
-            color: root.enabled ? NeetechsTokens.colorViolet : NeetechsTokens.colorTextDisabled
+            color: root.enabled ? root.barColor : NeetechsTokens.colorTextDisabled
         }
         Rectangle {
             id: block
@@ -28,7 +29,7 @@ ProgressBar {
             width: parent.width * 0.35
             height: parent.height
             radius: height / 2
-            color: NeetechsTokens.colorViolet
+            color: root.barColor
             x: NeetechsTokens.reduceMotion ? (parent.width - width) / 2 : 0
             SequentialAnimation on x {
                 running: root.indeterminate && root.visible && !NeetechsTokens.reduceMotion

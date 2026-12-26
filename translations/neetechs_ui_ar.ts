@@ -49,4 +49,11 @@
         <translation>مسح البحث</translation>
     </message>
 </context>
+<context>
+    <name>NProgressButton</name>
+    <message>
+        <source>Working</source>
+        <translation>جارٍ العمل</translation>
+    </message>
+</context>
 </TS>

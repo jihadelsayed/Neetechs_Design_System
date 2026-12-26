@@ -10,6 +10,10 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Native QML (`Neetechs.UI` 0.1.3)
+
+- `NProgressButton`: a button that shows real pending or determinate progress and refuses duplicate activation. `NProgressBar.barColor` is new.
+
 ### Native QML (`Neetechs.UI` 0.1.2)
 
 - Fixed: `NDock` looked grey in the light scheme over dark content. `NDock.glassAlpha` and `NGlassSurface.alpha` are new.
