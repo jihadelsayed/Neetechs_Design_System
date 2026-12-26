@@ -12,7 +12,7 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ### System appearance (`neetechs-ui-appearance` 0.1.5)
 
-- New Debian package: KDE colour schemes, KDE defaults, GTK 3/4 themes and Konsole schemes in dark, light and high contrast, all generated from the native tokens by `scripts/generate-system-appearance.py` with a readability check. See `docs/system-appearance.md`.
+- New Debian package: KDE colour schemes, KDE defaults, GTK 3/4 themes, editor themes and Konsole schemes in dark, light and high contrast, all generated from the native tokens by `scripts/generate-system-appearance.py` with a readability check. See `docs/system-appearance.md`.
 
 ### Native QML (`Neetechs.UI` 0.1.4)
 

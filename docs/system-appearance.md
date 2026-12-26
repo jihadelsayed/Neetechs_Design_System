@@ -11,6 +11,7 @@ would fall below 4.5:1 on any surface.
 | Qt 6 Widgets, Kirigami, KWin title bars | `color-schemes/Neetechs{Dark,Light,HighContrast}.colors` | Yes |
 | KDE defaults (colours, fonts, icons, Breeze style) | `neetechs-ui/xdg/kdeglobals` | New settings apply at next start |
 | GTK 3 and GTK 4 | `themes/Neetechs-{Dark,Light,HighContrast}` | Yes |
+| Kate and other KDE editors | `org.kde.syntax-highlighting/themes/neetechs-*.theme`, chosen automatically | Yes |
 | Konsole | `konsole/Neetechs{,Light,HighContrast}.colorscheme` | New terminal windows |
 
 The GTK themes import the installed upstream Breeze theme (LGPL, a package dependency) and set

@@ -7,6 +7,7 @@ Usage: python3 scripts/generate-system-appearance.py [--check]
 Writes generated/system/, laid out like /usr/share:
   color-schemes/      KDE colour schemes (Qt Widgets, Kirigami, KWin title bars)
   konsole/            terminal colour schemes
+  org.kde.syntax-highlighting/  editor colours (Kate picks the theme that matches the colour scheme)
   themes/             GTK 3 and GTK 4 themes: token colours over the upstream Breeze theme
   neetechs-ui/xdg/    KDE defaults (colours, fonts, icons, style) for a Neetechs session
 
@@ -193,6 +194,39 @@ def konsole(scheme, label, role):
     return text + f"[General]\nDescription={label}\nOpacity=1\n"
 
 
+def editor(scheme, label, role):
+    extra = TERMINAL_ONLY[scheme]
+    ink = {
+        "text": "Normal Variable Operator Extension", "link": "Keyword ControlFlow BuiltIn",
+        "neutral": "Preprocessor Import DecVal BaseN Float Constant Attribute Annotation",
+        "positive": "String VerbatimString Char", "muted": "Comment Documentation",
+        "negative": "Error Alert SpecialChar", "visited": "RegionMarker Others Information CommentVar Warning",
+    }
+    colours = {name: role[key] for key, names in ink.items() for name in names.split()}
+    colours |= {"Function": extra["cyan"], "DataType": extra["magenta"], "SpecialString": extra["magenta"]}
+    styles = {name: {"text-color": c, "selected-text-color": role["on_select"]} for name, c in colours.items()}
+    for name in ("Keyword", "ControlFlow", "Alert"):
+        styles[name]["bold"] = True
+    styles["Error"]["underline"] = True
+    tint = lambda key, amount: mix(role[key], role["view"], amount)
+    marks = {
+        "BackgroundColor": role["view"], "TextSelection": role["select"], "CurrentLine": tint("text", 0.06),
+        "SearchHighlight": tint("neutral", 0.35), "ReplaceHighlight": tint("positive", 0.35),
+        "BracketMatching": tint("select", 0.45), "TabMarker": role["border"], "SpellChecking": role["negative"],
+        "IndentationLine": role["border"], "IconBorder": role["view_alt"], "CodeFolding": tint("select", 0.3),
+        "LineNumbers": role["muted"], "CurrentLineNumber": role["text"], "WordWrapMarker": role["border"],
+        "ModifiedLines": role["neutral"], "SavedLines": role["positive"], "Separator": role["border"],
+        "MarkBookmark": role["link"], "MarkBreakpointActive": role["negative"],
+        "MarkBreakpointReached": role["neutral"], "MarkBreakpointDisabled": role["muted"],
+        "MarkExecution": role["visited"], "MarkWarning": role["neutral"], "MarkError": role["negative"],
+        "TemplateBackground": role["view_alt"], "TemplatePlaceholder": tint("select", 0.3),
+        "TemplateFocusedPlaceholder": tint("select", 0.45), "TemplateReadOnlyPlaceholder": role["button"],
+    }
+    theme = {"_comments": [NOTE], "metadata": {"name": label, "revision": 1, "license": "SPDX-License-Identifier: MIT"},
+             "editor-colors": marks, "text-styles": styles}
+    return json.dumps(theme, indent=2, sort_keys=True) + "\n"
+
+
 def gtk(base, version, role):
     faint = lambda name, ground="window": mix(role[name], role[ground], 0.45)
     # Names are the public colour names of the upstream Breeze GTK theme (KDE overrides the same ones).
@@ -255,6 +289,7 @@ def outputs():
         # "Neetechs" stays the dark terminal scheme: existing profiles refer to it by that name.
         terminal = "Neetechs" if scheme == "dark" else f"Neetechs{part}"
         files[f"konsole/{terminal}.colorscheme"] = konsole(scheme, label.replace(" Dark", ""), role)
+        files[f"org.kde.syntax-highlighting/themes/neetechs-{part.lower()}.theme"] = editor(scheme, label, role)
         theme = f"themes/Neetechs-{part}"
         files[f"{theme}/index.theme"] = (f"# {NOTE}\n[Desktop Entry]\nType=X-GNOME-Metatheme\nName={label}\n"
                                          f"Encoding=UTF-8\n\n[X-GNOME-Metatheme]\nGtkTheme=Neetechs-{part}\n")

@@ -61,7 +61,7 @@ pack neetechs-ui-qml \
 takes_over="neetechs-environment (<< 0.3.6)"
 pack neetechs-ui-appearance "breeze-gtk-theme, breeze-icon-theme, fonts-noto-core, fonts-noto-mono" \
     "kde-style-breeze" "Neetechs appearance for KDE, Qt and GTK applications" \
-    "usr/share/color-schemes" "usr/share/konsole" "usr/share/themes" "usr/share/neetechs-ui/xdg"
+    "usr/share/color-schemes" "usr/share/konsole" "usr/share/org.kde.syntax-highlighting" "usr/share/themes" "usr/share/neetechs-ui/xdg"
 takes_over=
 pack neetechs-ui-dev "neetechs-ui-qml (= $version)" "" \
     "Neetechs design system CMake package and C++ tokens (Neetechs::UI)" \
