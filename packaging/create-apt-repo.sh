@@ -1,7 +1,7 @@
 #!/bin/sh
 # Stage a signed Debian 13 AMD64 repository snapshot locally. Never uploads.
 # Do not deploy the result: it drops every other product. Publish with Neetechs_OS/packaging/apt.
-# Input: one reviewed runtime/dev pair from the qualified amd64 directory.
+# Input: one reviewed runtime/appearance/dev set from the qualified amd64 directory.
 # Usage: sh packaging/create-apt-repo.sh DEB_DIR NEW_REPO_DIR SIGNING_FINGERPRINT
 set -eu
 umask 022
@@ -22,13 +22,19 @@ runtime=$1
 set -- "$input"/neetechs-ui-dev_*_amd64.deb
 [ "$#" -eq 1 ] && [ -f "$1" ] || { echo "Expected one development package" >&2; exit 2; }
 dev=$1
+set -- "$input"/neetechs-ui-appearance_*_amd64.deb
+[ "$#" -eq 1 ] && [ -f "$1" ] || { echo "Expected one appearance package" >&2; exit 2; }
+appearance=$1
+[ "$(dpkg-deb -f "$appearance" Package)" = neetechs-ui-appearance ]
+[ "$(dpkg-deb -f "$appearance" Architecture)" = amd64 ]
+[ "$(dpkg-deb -f "$runtime" Version)" = "$(dpkg-deb -f "$appearance" Version)" ]
 [ "$(dpkg-deb -f "$runtime" Package)" = neetechs-ui-qml ]
 [ "$(dpkg-deb -f "$dev" Package)" = neetechs-ui-dev ]
 [ "$(dpkg-deb -f "$runtime" Architecture)" = amd64 ]
 [ "$(dpkg-deb -f "$dev" Architecture)" = amd64 ]
 [ "$(dpkg-deb -f "$runtime" Version)" = "$(dpkg-deb -f "$dev" Version)" ]
 mkdir -p "$out/pool/main/n/neetechs-ui" "$out/dists/trixie/main/binary-amd64"
-cp "$runtime" "$dev" "$out/pool/main/n/neetechs-ui/"
+cp "$runtime" "$appearance" "$dev" "$out/pool/main/n/neetechs-ui/"
 cd "$out"
 apt-ftparchive packages pool > dists/trixie/main/binary-amd64/Packages
 gzip -n -c dists/trixie/main/binary-amd64/Packages > dists/trixie/main/binary-amd64/Packages.gz

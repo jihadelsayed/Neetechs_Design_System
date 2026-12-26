@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Native (Qt 6 / QML) part of the Neetechs design system. The npm package (@neetechs/ui) is separate.
 cmake_minimum_required(VERSION 3.21)
-project(NeetechsUI VERSION 0.1.4 LANGUAGES CXX)
+project(NeetechsUI VERSION 0.1.5 LANGUAGES CXX)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
@@ -36,6 +36,9 @@ else()
 endif()
 
 install(FILES generated/cpp/neetechs_tokens.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/neetechs-ui)
+
+# System appearance adapters (KDE colour schemes and defaults, GTK themes, Konsole schemes), laid out like share/.
+install(DIRECTORY generated/system/ DESTINATION ${CMAKE_INSTALL_DATADIR})
 
 set(NEETECHS_UI_CMAKE_DIR ${CMAKE_INSTALL_LIBDIR}/cmake/NeetechsUI)
 configure_package_config_file(cmake/NeetechsUIConfig.cmake.in ${CMAKE_CURRENT_BINARY_DIR}/NeetechsUIConfig.cmake
@@ -88,6 +91,11 @@ if(BUILD_TESTING)
         add_test(NAME dock-behaviour COMMAND ${NEETECHS_QMLTESTRUNNER} -import ${NEETECHS_UI_QML_DIR}
             -input ${CMAKE_CURRENT_SOURCE_DIR}/tests/qml/behaviour)
         set_tests_properties(dock-behaviour PROPERTIES TIMEOUT 60 ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software")
+    endif()
+    find_program(NEETECHS_PYTHON NAMES python3)
+    if(NEETECHS_PYTHON)
+        add_test(NAME system-appearance COMMAND ${NEETECHS_PYTHON} -B
+            ${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate-system-appearance.py --check)
     endif()
     add_test(NAME gallery-large-text COMMAND design-gallery-test 360 640 dark ltr ${CMAKE_BINARY_DIR}/gallery-large-text.png 1.5)
 endif()
