@@ -24,3 +24,6 @@ NFormField 1.0 NFormField.qml
 NDrawer 1.0 NDrawer.qml
 NBreadcrumbs 1.0 NBreadcrumbs.qml
 NPagination 1.0 NPagination.qml
+NAutoHide 1.0 NAutoHide.qml
+NDock 1.0 NDock.qml
+NDockButton 1.0 NDockButton.qml

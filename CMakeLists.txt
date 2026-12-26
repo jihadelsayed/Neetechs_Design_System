@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Native (Qt 6 / QML) part of the Neetechs design system. The npm package (@neetechs/ui) is separate.
 cmake_minimum_required(VERSION 3.21)
-project(NeetechsUI VERSION 0.1.0 LANGUAGES CXX)
+project(NeetechsUI VERSION 0.1.1 LANGUAGES CXX)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
@@ -82,6 +82,12 @@ if(BUILD_TESTING)
             set_tests_properties(gallery-translated-${lang} PROPERTIES TIMEOUT 30
                 ENVIRONMENT NEETECHS_GALLERY_QM=${CMAKE_CURRENT_BINARY_DIR}/neetechs_ui_${lang}.qm)
         endforeach()
+    endif()
+    find_program(NEETECHS_QMLTESTRUNNER NAMES qmltestrunner HINTS /usr/lib/qt6/bin)
+    if(NEETECHS_QMLTESTRUNNER)
+        add_test(NAME dock-behaviour COMMAND ${NEETECHS_QMLTESTRUNNER} -import ${NEETECHS_UI_QML_DIR}
+            -input ${CMAKE_CURRENT_SOURCE_DIR}/tests/qml/behaviour)
+        set_tests_properties(dock-behaviour PROPERTIES TIMEOUT 60 ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software")
     endif()
     add_test(NAME gallery-large-text COMMAND design-gallery-test 360 640 dark ltr ${CMAKE_BINARY_DIR}/gallery-large-text.png 1.5)
 endif()

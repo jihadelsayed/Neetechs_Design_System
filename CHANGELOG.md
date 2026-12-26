@@ -10,6 +10,10 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Native QML (`Neetechs.UI` 0.1.1)
+
+- `NAutoHide` (always, intelligent and auto hide), `NDock` (sliding edge surface) and `NDockButton`. Additive: existing components and tokens are unchanged.
+
 ## 0.5.0 (not yet published)
 
 ### Appearance
