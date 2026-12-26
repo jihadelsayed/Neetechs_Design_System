@@ -297,6 +297,39 @@ instantly as before.
 duration above (including `--nt-duration-layout` and `--nt-motion-stagger`),
 and each component also disables its own transitions under the media query.
 
+## Planned premium micro-interactions (2026-12-26)
+
+**Status:** approved for future implementation; this section is a roadmap, not a claim that all effects are shipped. The existing motion system above is the foundation. Extend existing components and controllers before introducing new ones.
+
+| Interaction | Behavior and intended use | Priority |
+|---|---|---|
+| Toggle squash | Brief elastic compression of the switch thumb on activation; checked state updates immediately. Settings and preferences. | High |
+| Hold to confirm | Visible hold progress, cancellation on release before threshold, and an equivalent accessible confirmation action. Destructive or sensitive actions only; never replaces authorization. | High |
+| Magnetic button | Small, bounded visual attraction toward a fine pointer; hit target stays stationary. Optional showcase or prominent non-critical actions. | Low |
+| Tab pill glide | Shared selected indicator glides between tabs or segmented options. Extend the existing `ntCreateSelectionIndicator` and sliding variants; do not duplicate them. | High |
+| Skeleton handoff | Transition from correctly sized placeholder to actual content without layout jumps or focus loss; handle error, empty, and offline outcomes. | Very high |
+| Button to progress | Morph the button's visual contents into actual determinate progress or an indeterminate pending state; preserve its accessible name, footprint, focus and duplicate-submit protection. Extend `ntCreateAsyncAction`; success only after confirmed completion, with error/retry recovery. | Very high |
+| Origin-aware menu | Animate from the trigger or actual placement after collision handling, respecting RTL, viewport edges, focus return, Escape and dismissal. Extend existing overlay controllers. | High |
+| Search expand | Expand a compact search control into a usable input with predictable focus, Escape and keyboard access; prevent layout shifts that hide essential controls. | High |
+| Velocity tilt | Bounded decorative tilt based on pointer or gesture velocity; settle to neutral on exit/cancel. Opt-in, non-critical surfaces only. | Low |
+| Liquid heart | Brief fluid morph/pop for favorite or reaction state; preserve toggle semantics and reconcile failures. Optional, only where a favorite/reaction feature exists. | Low |
+
+### Shared architecture and quality contract
+
+- Library-first: implement reusable tokens, CSS animations, state/behavior helpers and fixtures in `Neetechs_Design_System`. Use existing `@neetechs/ui` CSS and TypeScript architecture for web consumers (including Angular SSR); expose corresponding native motion contracts through the existing Qt/QML and Python/PySide6 distribution paths. Do not create per-product copies or a new package unless justified by the existing architecture.
+- Reuse the existing duration, easing, stagger and selection tokens. Extend centrally where needed for spring-like feedback, shared-element transitions, gestures, morphing and coordinated page/window transitions. Keep platform implementations idiomatic; behavioral consistency matters more than identical physics.
+- Motion must communicate state or spatial relationships. No mandatory decorative motion, artificial loading delays, blocked input during animation, or repeated effects on dense forms/tables. Prefer compositor-friendly transform/opacity; bound effects and stop work when hidden or idle. Measure performance on low-end devices; avoid permanent animation loops.
+- Honor `prefers-reduced-motion`, `data-nt-motion="reduced"`, and equivalent native settings. Remove nonessential movement while retaining immediate state cues. Support keyboard, touch, fine pointers, screen readers, high contrast, light/dark themes and RTL; no hover-only actions. Keep SSR imports safe and clean up listeners, timers and animation frames.
+- Animation is presentation, not business logic. Never infer completed submissions, payments, unlocks or authorization from an animation. Preserve existing security and confirmation contracts.
+
+### Implementation sequence and adoption
+
+1. Audit existing components, tokens and native equivalents; retain working implementations and resolve only gaps (including the existing sliding-indicator RTL limitation where applicable).
+2. Prioritize skeleton handoff and button-to-progress, then toggle feedback, accessible hold confirmation, tab glide, origin-aware menus and search expansion.
+3. Add magnetic buttons, velocity tilt and liquid heart as optional effects, not global defaults.
+4. Build interactive gallery examples and focused tests for keyboard/touch, reduced motion, RTL, rapid reversal/cancellation, pending/error recovery, focus and cleanup; run existing accessibility, browser and architecture checks plus native smoke tests for supported consumers.
+5. Release versioned libraries using existing distribution channels and adopt selectively: Apply (autofill/submission status), Vault (unlock/confirmation presentation), Billing (invoice/payment status), then other consumers including OS/Environment (navigation and system controls) when scheduled. This roadmap does not override current product release priorities.
+
 ## Limitations
 
 - Rail tooltips are the native `title` attribute set by `ntCreateSidebar`;
