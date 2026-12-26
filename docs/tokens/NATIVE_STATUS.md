@@ -19,6 +19,17 @@ Run: `cmake -S . -B build-native -DBUILD_TESTING=ON && cmake --build build-nativ
 Import: `import Neetechs.UI`; set `NeetechsTokens.scheme` (`dark|light|highContrast`), `.profile`, `.reduceMotion` from the host. NNavBar takes `items: [{id,label,icon}]`.
 Limitations: icon theme names rely on the host icon theme (bundled glyphs via `NIcon.glyph`); the Environment GPL copy is the origin of the ported code (single-author, relicensed MIT by the owner; see DS-001).
 
+### Qt Widgets appearance checkpoint (2026-12-26)
+The `neetechs-ui` 0.1.1.dev1 preview adds `ThemeBinding` for Qt system appearance
+and explicit light, dark and high contrast preferences. The binding uses the
+generated palette and QSS. Unknown system appearance resolves to light.
+On Debian 13 AMD64 with Python 3.13 and PySide6 6.10.2, all 14 Python tests passed
+offscreen. The appearance test delivers Qt color-scheme signals and checks both the
+palette and stylesheet, including explicit preference priority and return to system
+mode. DS-008 still requires the Desktop consumer pilot, including native appearance
+events, lifecycle and IPC behavior, compact layouts, translation and accessibility
+checks on the target platforms.
+
 ## Release candidates (2026-12-23, not published)
 
 | Artifact | Version | Built | Tested |

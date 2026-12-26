@@ -21,9 +21,22 @@ theme.apply(app, "dark")  # "dark", "light" or "highContrast"
 
 This is not a QML component library; Qt Quick components are the `Neetechs.UI` module.
 
+## Following the system appearance
+The local preview includes a Qt appearance binding. Create one binding per QApplication.
+Pass the application's explicit appearance preference to the binding, including when
+that preference changes.
+```python
+from neetechs_ui.theme_binding import ThemeBinding
+appearance = ThemeBinding(app, "system")
+appearance.set_preference("dark")
+appearance.set_preference("system")
+```
+System mode follows Qt's color scheme and falls back to light when the platform
+reports Unknown. Explicit light, dark and high contrast settings take precedence over
+system events. The application supplies its appearance preference.
 ## Qt Widgets preview
 
-The local 0.1.1.dev0 candidate adds optional PySide6 components. Published 0.1.0 only
+The local 0.1.1.dev1 candidate adds optional PySide6 components. Published 0.1.0 only
 provides tokens, palette and stylesheet adapters. Do not pin applications to this
 preview. Qualify and publish 0.1.1 separately before moving consumers.
 
