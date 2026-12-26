@@ -10,6 +10,10 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Native QML (`Neetechs.UI` 0.1.4)
+
+- `NTooltip`: themed tooltip that sits wholly above or below a chosen item, waits 500 ms, dismisses on press or leave and never shows two at once.
+
 ### Native QML (`Neetechs.UI` 0.1.3)
 
 - `NProgressButton`: a button that shows real pending or determinate progress and refuses duplicate activation. `NProgressBar.barColor` is new.

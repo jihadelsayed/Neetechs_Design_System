@@ -28,3 +28,4 @@ NAutoHide 1.0 NAutoHide.qml
 NDock 1.0 NDock.qml
 NDockButton 1.0 NDockButton.qml
 NProgressButton 1.0 NProgressButton.qml
+NTooltip 1.0 NTooltip.qml

@@ -10,6 +10,9 @@ AbstractButton {
     property string glyph: ""
     property int iconSize: NeetechsTokens.sizeIcon
     property bool selected: false
+    property string tip: Accessible.name   // empty for no tooltip
+    property bool tipBlocked: false
+    readonly property alias tooltip: hint
     property int inset: NeetechsTokens.spaceXs
     implicitWidth: NeetechsTokens.sizeTouch
     implicitHeight: NeetechsTokens.sizeBar
@@ -17,6 +20,8 @@ AbstractButton {
     focusPolicy: Qt.StrongFocus
     activeFocusOnTab: true
     Accessible.role: Accessible.Button
+
+    NTooltip { id: hint; text: root.tip; blocked: root.tipBlocked }
 
     background: Rectangle {
         anchors.fill: parent

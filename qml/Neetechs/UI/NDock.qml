@@ -6,6 +6,7 @@ import QtQuick
 // Only position and opacity animate, and both are skipped with reduced motion.
 Item {
     id: root
+    readonly property bool tooltipBoundary: true
     property bool revealed: true
     property bool floating: true
     property real hiddenOffset: height   // how far down it travels to leave the screen
