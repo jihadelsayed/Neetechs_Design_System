@@ -10,6 +10,10 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Native QML (`Neetechs.UI` 0.1.2)
+
+- Fixed: `NDock` looked grey in the light scheme over dark content. `NDock.glassAlpha` and `NGlassSurface.alpha` are new.
+
 ### Native QML (`Neetechs.UI` 0.1.1)
 
 - `NAutoHide` (always, intelligent and auto hide), `NDock` (sliding edge surface) and `NDockButton`. Additive: existing components and tokens are unchanged.

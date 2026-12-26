@@ -40,6 +40,14 @@ Item {
             wait(100)
             verify(hide.revealed, "coming back cancels the hide")
         }
+        function test_lightDockIsNearlyOpaque() {
+            // No compositor blur sits behind a dock, so light glass over a dark wallpaper turns grey.
+            NeetechsTokens.scheme = "light"
+            const light = dock.glassAlpha
+            NeetechsTokens.scheme = "dark"
+            verify(light >= 0.9, "light dock alpha " + light)
+            compare(dock.glassAlpha, NeetechsTokens.effectGlassAlpha)
+        }
         function test_heldStaysVisible() {
             hide.mode = "auto"
             tryCompare(hide, "revealed", false)

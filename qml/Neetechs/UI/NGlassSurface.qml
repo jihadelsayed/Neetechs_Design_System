@@ -11,6 +11,7 @@ Item {
     property Item blurSource: null
     property color color: NeetechsTokens.colorSurface
     property real radius: NeetechsTokens.radiusPanel
+    property real alpha: NeetechsTokens.effectGlassAlpha   // used only when translucent
     readonly property bool translucent: NeetechsTokens.translucency
     readonly property bool blurred: NeetechsTokens.blurAllowed && blurSource !== null
     default property alias content: inner.data
@@ -39,7 +40,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: root.radius
-        color: Qt.rgba(root.color.r, root.color.g, root.color.b, root.translucent ? NeetechsTokens.effectGlassAlpha : 1)
+        color: Qt.rgba(root.color.r, root.color.g, root.color.b, root.translucent ? root.alpha : 1)
         border.width: 1
         border.color: NeetechsTokens.colorLineStrong
         Behavior on color { ColorAnimation { duration: NeetechsTokens.motionFeedback } }

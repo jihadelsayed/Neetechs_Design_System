@@ -10,6 +10,8 @@ Item {
     property bool floating: true
     property real hiddenOffset: height   // how far down it travels to leave the screen
     property color color: NeetechsTokens.colorBar
+    // Nothing blurs behind a dock: thin light glass over a dark wallpaper reads as grey.
+    property real glassAlpha: NeetechsTokens.scheme === "light" ? 0.94 : NeetechsTokens.effectGlassAlpha
     default property alias content: holder.data
     // False once fully hidden, so hidden controls are neither drawn nor focusable.
     readonly property bool onScreen: revealed || slide.y < hiddenOffset
@@ -30,6 +32,7 @@ Item {
         NGlassSurface {
             anchors.fill: parent
             color: root.color
+            alpha: root.glassAlpha
             radius: root.floating ? NeetechsTokens.radiusPanel + NeetechsTokens.spaceXs : 0
         }
         Item {
