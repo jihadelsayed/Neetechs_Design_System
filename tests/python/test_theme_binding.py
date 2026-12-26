@@ -3,21 +3,28 @@ import os
 import sys
 import unittest
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "python"))
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPalette
 from PySide6.QtWidgets import QApplication
+
 from neetechs_ui import theme
 from neetechs_ui.theme_binding import ThemeBinding
+
+
 class ThemeBindingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
+
     def assert_scheme(self, scheme):
         role = QPalette.ColorRole.Window
         self.assertEqual(self.app.palette().color(role), theme.build_palette(scheme).color(role))
         self.assertEqual(self.app.styleSheet(), theme.build_qss(scheme))
+
     def test_system_updates_and_explicit_override(self):
         binding = ThemeBinding(self.app)
         hints = self.app.styleHints()
