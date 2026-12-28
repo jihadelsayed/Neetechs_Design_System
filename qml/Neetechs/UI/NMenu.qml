@@ -8,6 +8,26 @@ Menu {
     padding: 4
     font.family: NeetechsTokens.fontFamily
     font.pixelSize: NeetechsTokens.fontBody
+    // Entries written as MenuItem children keep the stock look, which reads the palette. Without
+    // these colours they follow the system scheme and can vanish against this background.
+    // Set per group: a colour without a group would overwrite the disabled one.
+    palette {
+        active.windowText: NeetechsTokens.colorText
+        active.text: NeetechsTokens.colorText
+        active.buttonText: NeetechsTokens.colorText
+        active.light: NeetechsTokens.colorSelected
+        active.midlight: NeetechsTokens.colorSelected
+        inactive.windowText: NeetechsTokens.colorText
+        inactive.text: NeetechsTokens.colorText
+        inactive.buttonText: NeetechsTokens.colorText
+        inactive.light: NeetechsTokens.colorSelected
+        inactive.midlight: NeetechsTokens.colorSelected
+        disabled.windowText: NeetechsTokens.colorTextDisabled
+        disabled.text: NeetechsTokens.colorTextDisabled
+        disabled.buttonText: NeetechsTokens.colorTextDisabled
+        disabled.light: NeetechsTokens.colorSelected
+        disabled.midlight: NeetechsTokens.colorSelected
+    }
     background: Rectangle {
         implicitWidth: 200
         color: NeetechsTokens.colorRaised

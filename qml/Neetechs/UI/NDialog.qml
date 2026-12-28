@@ -26,6 +26,9 @@ Popup {
         border.color: NeetechsTokens.colorLineStrong
     }
     contentItem: Column {
+        // Popups live outside the window's item tree, so they do not inherit its mirroring.
+        LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
+        LayoutMirroring.childrenInherit: true
         Accessible.role: Accessible.Dialog
         Accessible.name: root.title
         spacing: NeetechsTokens.spaceLg
@@ -53,7 +56,7 @@ Popup {
             id: footerRow
             width: parent.width
             spacing: NeetechsTokens.spaceSm
-            layoutDirection: Qt.application.layoutDirection === Qt.RightToLeft ? Qt.LeftToRight : Qt.RightToLeft
+            layoutDirection: Qt.RightToLeft   // the main action at the end of the line; mirrored above
         }
     }
 }
