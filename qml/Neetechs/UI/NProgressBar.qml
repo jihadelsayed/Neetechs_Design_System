@@ -18,7 +18,9 @@ ProgressBar {
         clip: true
         Rectangle {
             visible: !root.indeterminate
-            width: root.visualPosition * parent.width
+            // visualPosition is a place, not a length: it runs backwards in right-to-left layouts.
+            x: root.mirrored ? parent.width - width : 0
+            width: root.position * parent.width
             height: parent.height
             radius: height / 2
             color: root.enabled ? root.barColor : NeetechsTokens.colorTextDisabled

@@ -10,6 +10,10 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Native QML (`Neetechs.UI` 0.1.7)
+
+- Fixed: `NSlider` and `NProgressBar` drew the empty part as filled, and the other way round, in right-to-left layouts.
+
 ### Native QML (`Neetechs.UI` 0.1.6)
 
 - Fixed: `NMenu` entries written as `MenuItem` children used the system palette and could be unreadable when the Neetechs theme differs from the system scheme.

@@ -19,7 +19,9 @@ Slider {
         radius: 2
         color: NeetechsTokens.colorPressed
         Rectangle {
-            width: root.visualPosition * parent.width
+            // visualPosition is a place, not a length: it runs backwards in right-to-left layouts.
+            x: root.mirrored ? parent.width - width : 0
+            width: root.position * parent.width
             height: parent.height
             radius: 2
             color: root.enabled ? NeetechsTokens.colorViolet : NeetechsTokens.colorTextDisabled
