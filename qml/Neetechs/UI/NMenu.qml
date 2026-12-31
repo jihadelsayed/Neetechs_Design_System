@@ -1,11 +1,34 @@
 // SPDX-License-Identifier: MIT
 import QtQuick
 import QtQuick.Controls
+import "focus.js" as Focus
 
-// Context menu drawn inside the owning surface (no extra window).
+// Context menu, drawn inside the owning surface unless popupType says otherwise.
 Menu {
     id: root
     padding: 4
+    // A menu lies outside the item tree of its window, so it does not get the direction from there.
+    Component.onCompleted: {
+        contentItem.LayoutMirroring.enabled = Qt.binding(() => Qt.application.layoutDirection === Qt.RightToLeft)
+        contentItem.LayoutMirroring.childrenInherit = true
+    }
+    property var returnTo: null
+    onAboutToShow: returnTo = parent ? Focus.remember(parent.Window, parent.Overlay.overlay) : null
+    onClosed: { if (parent) Focus.giveBack(returnTo, parent.Window); returnTo = null; firstLine = -1 }
+
+    // Opens on an item for someone who uses the keyboard, with the first usable line chosen.
+    function popupAt(item) {
+        popup(item, item.width / 2, item.height / 2)
+        let line = 0 // looked for once open: before that no line counts as visible
+        while (line < count - 1 && !(itemAt(line).enabled && itemAt(line).visible)) line++
+        firstLine = line
+        currentIndex = line
+    }
+    // In a window of its own (popupType: Popup.Window) Qt first marks a line by a wrong pointer position.
+    // Enter would then run a line nobody pointed at.
+    property int firstLine: -1
+    onOpened: if (popupType === Popup.Window) settle.restart()
+    property Timer settle: Timer { interval: 30; onTriggered: if (root.visible) root.currentIndex = root.firstLine }
     font.family: NeetechsTokens.fontFamily
     font.pixelSize: NeetechsTokens.fontBody
     // Entries written as MenuItem children keep the stock look, which reads the palette. Without

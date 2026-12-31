@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import QtQuick
+import QtQuick.Controls
 import QtTest
 import Neetechs.UI
 
@@ -31,6 +32,65 @@ TestCase {
         verify(other.activeFocus)
         second.close()
         tryCompare(second, "visible", false)
+    }
+    ListView {
+        id: list
+        y: 50; width: 200; height: 200
+        activeFocusOnTab: true
+        model: ListModel { id: rows; ListElement { name: "a" } ListElement { name: "b" } }
+        delegate: Text { required property string name; text: name }
+    }
+    NMenu {
+        id: menu
+        MenuItem { id: ask; text: "Rename"; onTriggered: dialog.open() }
+        MenuItem { text: "Nothing" }
+        MenuItem { id: edit; text: "Edit"; onTriggered: field.forceActiveFocus() }
+    }
+    NTextField { id: field; y: 300 }
+    function test_menu_left() {
+        list.forceActiveFocus()
+        menu.popup(list, 10, 10)
+        tryCompare(menu, "opened", true)
+        keyClick(Qt.Key_Escape)
+        tryCompare(menu, "visible", false)
+        tryCompare(list, "activeFocus", true)
+    }
+    // Menu, then a dialog from it, then back to the list.
+    function test_menu_to_dialog() {
+        list.forceActiveFocus()
+        menu.popup(list, 10, 10)
+        tryCompare(menu, "opened", true)
+        ask.triggered()
+        menu.close()
+        tryCompare(dialog, "opened", true)
+        tryCompare(menu, "visible", false)
+        verify(!list.activeFocus)
+        dialog.close()
+        tryCompare(dialog, "visible", false)
+        tryCompare(list, "activeFocus", true)
+    }
+    // An entry that puts the keyboard somewhere else is respected.
+    function test_menu_to_field() {
+        list.forceActiveFocus()
+        menu.popup(list, 10, 10)
+        tryCompare(menu, "opened", true)
+        menu.close()
+        edit.triggered()
+        tryCompare(menu, "visible", false)
+        wait(50)
+        verify(field.activeFocus)
+    }
+    // The row that had the keyboard may be another one afterwards.
+    function test_list_that_changed() {
+        list.forceActiveFocus()
+        list.currentIndex = 1
+        dialog.open()
+        tryCompare(dialog, "opened", true)
+        dialog.close()
+        rows.clear()
+        rows.append({name: "c"})
+        tryCompare(dialog, "visible", false)
+        tryCompare(list, "activeFocus", true)
     }
     function test_keyboard() {
         behind.forceActiveFocus()
