@@ -6,6 +6,8 @@ NSlider 1.0 NSlider.qml
 NTile 1.0 NTile.qml
 NPanel 1.0 NPanel.qml
 NMenu 1.0 NMenu.qml
+NMenuItem 1.0 NMenuItem.qml
+NMenuSeparator 1.0 NMenuSeparator.qml
 NSwitch 1.0 NSwitch.qml
 NSearchField 1.0 NSearchField.qml
 NNavBar 1.0 NNavBar.qml

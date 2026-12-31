@@ -71,22 +71,5 @@ Menu {
         border.width: 1
         border.color: NeetechsTokens.colorLineStrong
     }
-    delegate: MenuItem {
-        id: item
-        implicitHeight: NeetechsTokens.sizeControl + 2
-        font: root.font
-        contentItem: Text { textFormat: Text.PlainText;
-            text: item.text
-            font: item.font
-            color: !item.enabled ? NeetechsTokens.colorTextDisabled : NeetechsTokens.colorText
-            verticalAlignment: Text.AlignVCenter
-            elide: Text.ElideRight
-        }
-        background: Rectangle {
-            radius: NeetechsTokens.radiusSmall
-            color: item.highlighted ? NeetechsTokens.colorSelected : "transparent"
-            border.width: item.visualFocus ? 2 : 0
-            border.color: NeetechsTokens.colorFocus
-        }
-    }
+    delegate: NMenuItem {}
 }

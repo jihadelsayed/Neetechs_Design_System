@@ -14,6 +14,7 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 - `NTile`: with `opens` set, an arrow at the end of the tile leads to the details (`opened()`), separate from the switch and reachable with Tab.
 - System colours: in the light scheme, KDE's lock screen and other areas that are always dark have light text. It was dark on dark.
+- `NMenuItem`, `NMenuSeparator`: lines of a menu; one that does not apply is hidden with `visible` and takes no room.
 - `NSwitch`: no wider than it looks, so it can stand at the end of a line.
 - `NDialog`, `NMenu`: give the keyboard back to the control that had it.
 - `NMenu`: `popupAt(item)` opens it from the keyboard with the first usable line chosen; a menu in its own window starts without a wrong line marked. Its lines start on the right in Arabic. Up from the first line goes to the last one, and Home and End work.

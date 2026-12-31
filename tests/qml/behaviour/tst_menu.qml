@@ -39,6 +39,18 @@ Item {
             tryCompare(data.menu, "visible", false)
         }
         NMenu { id: longer; MenuItem { text: "Paste"; enabled: false } MenuItem { text: "New" } MenuSeparator {} MenuItem { text: "Copy" } MenuItem { text: "Delete" } MenuItem { text: "Hidden"; visible: false } }
+        NMenu { id: fewer; NMenuItem { id: gone; text: "Extract"; visible: false } NMenuItem { id: there; text: "Copy" } NMenuSeparator { id: line } NMenuItem { text: "Delete" } }
+        function test_left_out() {
+            fewer.popup(scene, 20, 20)
+            tryCompare(fewer, "opened", true)
+            compare(gone.height, 0)
+            compare(there.y, 0)
+            verify(there.height > 20 && line.height > 0 && line.height < there.height)
+            gone.visible = Qt.binding(() => true)
+            tryCompare(there, "y", gone.height)
+            fewer.close()
+            tryCompare(fewer, "visible", false)
+        }
         function test_goes_round() {
             scene.Window.window.requestActivate() // a menu in its own window had it before
             scene.forceActiveFocus()
