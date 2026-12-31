@@ -131,8 +131,9 @@ def section(name, values):
     return f"[{name}]\n" + "".join(f"{k}={v}\n" for k, v in sorted(values.items())) + "\n"
 
 
-def kde_colours(role):
-    def group(normal, alternate, **change):
+def kde_colours(role, on_dark):
+    """on_dark: the roles for areas that are dark in every scheme, such as KDE's lock screen."""
+    def group(normal, alternate, role=role, **change):
         values = {
             "BackgroundNormal": normal, "BackgroundAlternate": alternate,
             "ForegroundNormal": role["text"], "ForegroundInactive": role["muted"],
@@ -157,7 +158,7 @@ def kde_colours(role):
         "ChangeSelectionColor": "true", "Color": kde(role["muted"]), "ColorAmount": 0.025, "ColorEffect": 2,
         "ContrastAmount": 0.1, "ContrastEffect": 2, "Enable": "false", "IntensityAmount": 0, "IntensityEffect": 0})
     text += section("Colors:Button", group(role["button"], role["window"]))
-    text += section("Colors:Complementary", group(role["chrome"], role["window"]))
+    text += section("Colors:Complementary", group(on_dark["chrome"], on_dark["window"], on_dark))
     text += section("Colors:Header", header)
     text += section("Colors:Header][Inactive", header)
     text += section("Colors:Selection", group(role["select"], role["select_alt"], **selection))
@@ -283,9 +284,10 @@ def outputs():
     font = lambda name, size: f"{name},{size},-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
     for scheme, (part, label, base, icons) in SCHEMES.items():
         role = roles(scheme)
+        on_dark = roles("dark") if scheme == "light" else role
         failed += check_contrast(scheme, role)
         general = section("General", {"ColorScheme": f"Neetechs{part}", "Name": label, "shadeSortColumn": "true"})
-        files[f"color-schemes/Neetechs{part}.colors"] = f"# {NOTE}\n" + general + kde_colours(role)
+        files[f"color-schemes/Neetechs{part}.colors"] = f"# {NOTE}\n" + general + kde_colours(role, on_dark)
         # "Neetechs" stays the dark terminal scheme: existing profiles refer to it by that name.
         terminal = "Neetechs" if scheme == "dark" else f"Neetechs{part}"
         files[f"konsole/{terminal}.colorscheme"] = konsole(scheme, label.replace(" Dark", ""), role)
@@ -303,7 +305,7 @@ def outputs():
                     "font": font(family, 10), "menuFont": font(family, 10), "toolBarFont": font(family, 10),
                     "smallestReadableFont": font(family, 9), "fixed": font(f"{family} Mono", 10)})
                 + section("Icons", {"Theme": icons}) + section("KDE", {"widgetStyle": "Breeze"})
-                + kde_colours(role))
+                + kde_colours(role, on_dark))
     return files, failed
 
 
