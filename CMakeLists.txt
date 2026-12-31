@@ -91,6 +91,10 @@ if(BUILD_TESTING)
         add_test(NAME dock-behaviour COMMAND ${NEETECHS_QMLTESTRUNNER} -import ${NEETECHS_UI_QML_DIR}
             -input ${CMAKE_CURRENT_SOURCE_DIR}/tests/qml/behaviour)
         set_tests_properties(dock-behaviour PROPERTIES TIMEOUT 60 ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software")
+        add_test(NAME two-screens COMMAND ${NEETECHS_QMLTESTRUNNER} -import ${NEETECHS_UI_QML_DIR}
+            -input ${CMAKE_CURRENT_SOURCE_DIR}/tests/qml/screens)
+        set_tests_properties(two-screens PROPERTIES TIMEOUT 60 ENVIRONMENT
+            "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_CURRENT_SOURCE_DIR}/tests/qml/screens/sharp-second.json;QT_QUICK_BACKEND=software")
     endif()
     find_program(NEETECHS_PYTHON NAMES python3)
     if(NEETECHS_PYTHON)

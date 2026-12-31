@@ -30,7 +30,10 @@ Button {
         : danger ? NeetechsTokens.colorDanger : NeetechsTokens.colorText
 
     contentItem: Item {
-      implicitWidth: row.implicitWidth
+      id: content
+      // What stands beside the text. Its natural width is asked for even while it is shortened, so it can grow back.
+      readonly property real beside: root.iconName.length > 0 ? NeetechsTokens.sizeIcon + row.spacing : 0
+      implicitWidth: root.text.length > 0 ? Math.ceil(beside + label.implicitWidth) : row.implicitWidth
       implicitHeight: row.implicitHeight
       Row {
         id: row
@@ -47,8 +50,10 @@ Button {
             size: NeetechsTokens.sizeIcon
             anchors.verticalCenter: parent.verticalCenter
         }
-        Text { textFormat: Text.PlainText;
+        Text { id: label; textFormat: Text.PlainText;
             visible: root.text.length > 0
+            readonly property real room: Math.max(0, content.width - content.beside)
+            width: room + 1 < implicitWidth ? room : implicitWidth
             text: root.text
             font: root.font
             color: root.fg
