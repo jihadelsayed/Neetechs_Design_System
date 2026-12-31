@@ -7,7 +7,7 @@ Switch {
     id: root
     implicitHeight: Math.max(NeetechsTokens.hit, contentItem.implicitHeight + 8)
     // Long labels wrap inside the width the parent gives; they never push the layout wider.
-    implicitWidth: Math.min(contentItem.implicitWidth + indicator.width + spacing, 360)
+    implicitWidth: text.length > 0 ? Math.min(contentItem.implicitWidth, 360) : indicator.width
     spacing: NeetechsTokens.spaceMd
     padding: 0
     hoverEnabled: true
