@@ -15,12 +15,22 @@ Item {
     readonly property bool vertical: mode !== "bottom"
     // Destinations are supplied by the application: [{ id, label, icon }].
     property var items: []
+    // Inside a rounded panel: the panel's corner radius, so that the bar keeps to its shape.
+    property real panelRadius: 0
     signal activated(string id)
 
     implicitWidth: vertical ? (mode === "sidebar" ? 200 : 80) : 360
     implicitHeight: vertical ? items.length * (mode === "sidebar" ? 44 : 64) + NeetechsTokens.spaceMd : 64
 
-    Rectangle { anchors.fill: parent; color: NeetechsTokens.colorBar }
+    Rectangle {
+        anchors.fill: parent
+        color: NeetechsTokens.colorBar
+        // The corners at the panel's edge: the leading side, or the bottom for the bottom bar.
+        topLeftRadius: root.vertical && !root.LayoutMirroring.enabled ? root.panelRadius : 0
+        topRightRadius: root.vertical && root.LayoutMirroring.enabled ? root.panelRadius : 0
+        bottomLeftRadius: !root.vertical || !root.LayoutMirroring.enabled ? root.panelRadius : 0
+        bottomRightRadius: !root.vertical || root.LayoutMirroring.enabled ? root.panelRadius : 0
+    }
     Rectangle {  // hairline toward the content
         color: NeetechsTokens.colorLine
         visible: true

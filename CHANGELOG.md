@@ -13,6 +13,7 @@ when the package owner manually runs the release workflow with `publish: true`.
 ### Native QML (`Neetechs.UI` 0.1.8)
 
 - `NTile`: with `opens` set, an arrow at the end of the tile leads to the details (`opened()`), separate from the switch and reachable with Tab.
+- `NNavBar`: `panelRadius` rounds the corners that lie at the edge of a rounded panel.
 - `NButton`, `NDockButton`, `NTile`: Enter presses the focused control; before, only Space did.
 
 ### Native QML (`Neetechs.UI` 0.1.7)
