@@ -38,6 +38,23 @@ Item {
             data.menu.close()
             tryCompare(data.menu, "visible", false)
         }
+        NMenu { id: longer; MenuItem { text: "Paste"; enabled: false } MenuItem { text: "New" } MenuSeparator {} MenuItem { text: "Copy" } MenuItem { text: "Delete" } MenuItem { text: "Hidden"; visible: false } }
+        function test_goes_round() {
+            scene.Window.window.requestActivate() // a menu in its own window had it before
+            scene.forceActiveFocus()
+            tryCompare(scene, "activeFocus", true)
+            longer.popupAt(scene)
+            tryCompare(longer, "opened", true)
+            tryCompare(longer, "activeFocus", true)
+            compare(longer.currentIndex, 1)
+            keyClick(Qt.Key_Up); compare(longer.currentIndex, 4)
+            keyClick(Qt.Key_Down); compare(longer.currentIndex, 1)
+            keyClick(Qt.Key_Down); compare(longer.currentIndex, 3)
+            keyClick(Qt.Key_End); compare(longer.currentIndex, 4)
+            keyClick(Qt.Key_Home); compare(longer.currentIndex, 1)
+            keyClick(Qt.Key_Escape)
+            tryCompare(longer, "visible", false)
+        }
         function test_entry_colours_data() { return [{tag: "dark", scheme: "dark"}, {tag: "light", scheme: "light"}] }
         function test_entry_colours(data) {
             NeetechsTokens.scheme = data.scheme

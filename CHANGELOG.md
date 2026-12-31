@@ -14,7 +14,7 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 - `NTile`: with `opens` set, an arrow at the end of the tile leads to the details (`opened()`), separate from the switch and reachable with Tab.
 - `NDialog`, `NMenu`: give the keyboard back to the control that had it.
-- `NMenu`: `popupAt(item)` opens it from the keyboard with the first usable line chosen; a menu in its own window starts without a wrong line marked. Its lines start on the right in Arabic.
+- `NMenu`: `popupAt(item)` opens it from the keyboard with the first usable line chosen; a menu in its own window starts without a wrong line marked. Its lines start on the right in Arabic. Up from the first line goes to the last one, and Home and End work.
 - `NNavBar`: `panelRadius` rounds the corners that lie at the edge of a rounded panel.
 - `NButton`, `NDockButton`, `NTile`: Enter presses the focused control; before, only Space did.
 

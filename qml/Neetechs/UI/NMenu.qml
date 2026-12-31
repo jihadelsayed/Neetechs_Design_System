@@ -11,6 +11,7 @@ Menu {
     Component.onCompleted: {
         contentItem.LayoutMirroring.enabled = Qt.binding(() => Qt.application.layoutDirection === Qt.RightToLeft)
         contentItem.LayoutMirroring.childrenInherit = true
+        contentItem.parent.Keys.pressed.connect(turn)   // the item that has the keyboard, before Qt's own handling
     }
     property var returnTo: null
     onAboutToShow: returnTo = parent ? Focus.remember(parent.Window, parent.Overlay.overlay) : null
@@ -23,6 +24,18 @@ Menu {
         while (line < count - 1 && !(itemAt(line).enabled && itemAt(line).visible)) line++
         firstLine = line
         currentIndex = line
+    }
+    function usable(line) { const entry = itemAt(line); return entry && entry.enabled && entry.visible && entry.text !== undefined }
+    // Up from the first line goes to the last one and Down from the last to the first; Home and End as in any list.
+    function turn(event) {
+        let first = 0, last = count - 1
+        while (first < last && !usable(first)) first++
+        while (last > first && !usable(last)) last--
+        const line = event.key === Qt.Key_Home || event.key === Qt.Key_Down && currentIndex >= last ? first
+            : event.key === Qt.Key_End || event.key === Qt.Key_Up && currentIndex <= first ? last : -1
+        if (line < 0 || !usable(line)) return
+        currentIndex = line
+        event.accepted = true
     }
     // In a window of its own (popupType: Popup.Window) Qt first marks a line by a wrong pointer position.
     // Enter would then run a line nobody pointed at.
