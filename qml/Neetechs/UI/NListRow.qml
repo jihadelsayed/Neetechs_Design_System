@@ -9,7 +9,7 @@ ItemDelegate {
     property string detail: ""
     property string iconName: ""
     property bool selected: false
-    implicitHeight: Math.max(NeetechsTokens.hit, detail.length > 0 ? 52 : NeetechsTokens.hit)
+    implicitHeight: Math.max(NeetechsTokens.hit, detail.length > 0 ? Math.round(52 * (1 + NeetechsTokens.textScale) / 2) : NeetechsTokens.hit)
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
     leftPadding: NeetechsTokens.spaceMd

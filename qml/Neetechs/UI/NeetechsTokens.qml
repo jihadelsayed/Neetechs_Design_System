@@ -10,6 +10,7 @@ QtObject {
     property string profile: "balanced"       // performance | balanced | premium
     property bool reduceMotion: false
     property bool touchMode: false
+    property real textScale: 1                // larger text; controls grow by half as much
     readonly property string palette: "brand"
     readonly property string version: "1.0.0"
 
@@ -42,12 +43,12 @@ QtObject {
     readonly property color colorWarning: scheme === "light" ? "#ff9a4a00" : (scheme === "highContrast" ? "#ffffb347" : "#fff59e0b")
     readonly property real effectGlassAlpha: 0.72
     readonly property int effectGlassBlurRadius: 24
-    readonly property int fontBody: 14
-    readonly property int fontCaption: 12
-    readonly property int fontDisplay: 28
+    readonly property int fontBody: Math.round(14 * textScale)
+    readonly property int fontCaption: Math.round(12 * textScale)
+    readonly property int fontDisplay: Math.round(28 * textScale)
     readonly property string fontFamily: "Noto Sans"
-    readonly property int fontSubtitle: 15
-    readonly property int fontTitle: 18
+    readonly property int fontSubtitle: Math.round(15 * textScale)
+    readonly property int fontTitle: Math.round(18 * textScale)
     readonly property int motionClose: Math.round(180 * motionScale)
     readonly property int motionFeedback: Math.round(100 * motionScale)
     readonly property int motionLauncher: Math.round(200 * motionScale)
@@ -59,13 +60,13 @@ QtObject {
     readonly property int radiusPanel: 12
     readonly property int radiusSmall: 6
     readonly property int sizeBar: 48
-    readonly property int sizeControl: 32
-    readonly property int sizeIcon: 20
-    readonly property int sizeIconLarge: 24
+    readonly property int sizeControl: Math.round(32 * (1 + textScale) / 2)
+    readonly property int sizeIcon: Math.round(20 * (1 + textScale) / 2)
+    readonly property int sizeIconLarge: Math.round(24 * (1 + textScale) / 2)
     readonly property int sizePanelMargin: 8
     readonly property int sizeTopBar: 32
-    readonly property int sizeTouch: 40
-    readonly property int sizeTouchHit: 48
+    readonly property int sizeTouch: Math.round(40 * (1 + textScale) / 2)
+    readonly property int sizeTouchHit: Math.round(48 * (1 + textScale) / 2)
     readonly property int spaceLg: 16
     readonly property int spaceMd: 12
     readonly property int spaceSm: 8

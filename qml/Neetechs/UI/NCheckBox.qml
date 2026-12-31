@@ -29,7 +29,7 @@ CheckBox {
             textFormat: Text.PlainText
             text: root.checkState === Qt.PartiallyChecked ? "\u2212" : "\u2713"
             color: NeetechsTokens.colorOnViolet
-            font.pixelSize: 14
+            font.pixelSize: NeetechsTokens.fontBody
             font.bold: true
         }
     }

@@ -14,7 +14,7 @@ AbstractButton {
     property bool opens: false
     property string opensName: qsTr("%1 settings").arg(text)
     signal opened()
-    implicitHeight: 56
+    implicitHeight: Math.round(56 * (1 + NeetechsTokens.textScale) / 2)
     implicitWidth: 168
     enabled: available
     hoverEnabled: true
