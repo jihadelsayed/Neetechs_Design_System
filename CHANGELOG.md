@@ -10,6 +10,10 @@ when the package owner manually runs the release workflow with `publish: true`.
 
 ## Unreleased
 
+### Native QML (`Neetechs.UI` 0.1.8)
+
+- `NTile`: with `opens` set, an arrow at the end of the tile leads to the details (`opened()`), separate from the switch and reachable with Tab.
+
 ### Native QML (`Neetechs.UI` 0.1.7)
 
 - Fixed: `NSlider` and `NProgressBar` drew the empty part as filled, and the other way round, in right-to-left layouts.

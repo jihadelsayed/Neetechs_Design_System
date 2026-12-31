@@ -56,4 +56,11 @@
         <translation>جارٍ العمل</translation>
     </message>
 </context>
+<context>
+    <name>NTile</name>
+    <message>
+        <source>%1 settings</source>
+        <translation>إعدادات %1</translation>
+    </message>
+</context>
 </TS>

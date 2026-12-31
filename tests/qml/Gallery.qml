@@ -63,7 +63,7 @@ Rectangle {
             }
             Flow {
                 width: parent.width; spacing: NeetechsTokens.spaceSm
-                NTile { text: qsTr("Wi-Fi"); detail: qsTr("Home network"); iconName: "network-wireless-symbolic"; on: true }
+                NTile { text: qsTr("Wi-Fi"); detail: qsTr("Home network"); iconName: "network-wireless-symbolic"; on: true; opens: true }
                 NTile { text: qsTr("Bluetooth"); detail: qsTr("No adapter"); iconName: "bluetooth-symbolic"; available: false }
                 NTile { text: qsTr("Do not disturb"); detail: qsTr("Off"); iconName: "notifications-disabled-symbolic" }
             }

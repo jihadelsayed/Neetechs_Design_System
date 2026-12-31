@@ -3,13 +3,17 @@ import QtQuick
 import QtQuick.Controls
 
 // Quick-settings toggle: icon, label, one line of state. `on` is shown by fill
-// *and* by the state text, never by colour alone.
+// *and* by the state text, never by colour alone. With `opens` set, an arrow at the end leads to
+// the details (`opened`), beside the switch itself and reachable with Tab.
 AbstractButton {
     id: root
     property string iconName: ""
     property string detail: ""
     property bool on: false
     property bool available: true
+    property bool opens: false
+    property string opensName: qsTr("%1 settings").arg(text)
+    signal opened()
     implicitHeight: 56
     implicitWidth: 168
     enabled: available
@@ -40,7 +44,7 @@ AbstractButton {
         NIcon { icon: root.iconName; tint: true; tintColor: root.fg; size: NeetechsTokens.sizeIconLarge; anchors.verticalCenter: parent.verticalCenter }
         Column {
             anchors.verticalCenter: parent.verticalCenter
-            width: root.width - NeetechsTokens.sizeIconLarge - 10 - 24
+            width: root.width - NeetechsTokens.sizeIconLarge - 10 - 24 - (root.opens ? more.width - 8 : 0)
             Text { textFormat: Text.PlainText;
                 width: parent.width
                 text: root.text
@@ -57,6 +61,38 @@ AbstractButton {
                 font.family: NeetechsTokens.fontFamily
                 font.pixelSize: NeetechsTokens.fontCaption
                 elide: Text.ElideRight
+            }
+        }
+    }
+
+    AbstractButton {
+        id: more
+        visible: root.opens
+        x: root.mirrored ? 0 : root.width - width
+        z: 1
+        width: 40
+        height: root.height
+        hoverEnabled: true
+        focusPolicy: Qt.StrongFocus
+        Accessible.name: root.opensName
+        onClicked: root.opened()
+        background: Item {
+            Rectangle {
+                anchors.fill: parent
+                anchors.margins: 6
+                radius: NeetechsTokens.radiusBase
+                color: more.down || more.hovered ? (root.on && root.enabled ? Qt.rgba(1, 1, 1, 0.18) : NeetechsTokens.colorHover) : "transparent"
+                border.width: more.visualFocus ? 2 : 0
+                border.color: root.on && root.enabled ? NeetechsTokens.colorOnViolet : NeetechsTokens.colorFocus
+            }
+        }
+        contentItem: Item {
+            NIcon {
+                anchors.centerIn: parent
+                icon: root.mirrored ? "go-previous-symbolic" : "go-next-symbolic"
+                tint: true
+                tintColor: root.on && root.enabled ? NeetechsTokens.colorOnViolet : NeetechsTokens.colorTextMuted
+                size: NeetechsTokens.sizeIcon
             }
         }
     }

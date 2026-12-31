@@ -56,4 +56,11 @@
         <translation>Arbetar</translation>
     </message>
 </context>
+<context>
+    <name>NTile</name>
+    <message>
+        <source>%1 settings</source>
+        <translation>Inställningar för %1</translation>
+    </message>
+</context>
 </TS>
