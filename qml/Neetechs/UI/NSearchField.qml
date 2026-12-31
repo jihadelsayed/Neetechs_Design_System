@@ -21,6 +21,8 @@ TextField {
     selectedTextColor: NeetechsTokens.colorOnViolet
     verticalAlignment: TextInput.AlignVCenter
     selectByMouse: true
+    // An on-screen keyboard that guesses words hands them over only when they are finished; a search follows every letter.
+    inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
     background: Rectangle {
         radius: NeetechsTokens.radiusBase
         color: NeetechsTokens.colorInset

@@ -22,6 +22,7 @@ when the package owner manually runs the release workflow with `publish: true`.
 - `NDialog`, `NMenu`: give the keyboard back to the control that had it.
 - `NMenu`: `popupAt(item)` opens it from the keyboard with the first usable line chosen; a menu in its own window starts without a wrong line marked. Its lines start on the right in Arabic. Up from the first line goes to the last one, and Home and End work.
 - `NNavBar`: `panelRadius` rounds the corners that lie at the edge of a rounded panel.
+- `NSearchField`: searches with every letter of an on-screen keyboard, not only after a finished word.
 - `NButton`, `NDockButton`, `NTile`: Enter presses the focused control; before, only Space did.
 
 ### Native QML (`Neetechs.UI` 0.1.7)
