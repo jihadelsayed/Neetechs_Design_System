@@ -20,6 +20,9 @@ AbstractButton {
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
     checkable: false
+    // Enter presses the focused button, as on other desktops; Qt itself takes only Space.
+    Keys.onReturnPressed: event => { if (event.isAutoRepeat) return; click() }
+    Keys.onEnterPressed: event => { if (event.isAutoRepeat) return; click() }
     Accessible.role: Accessible.CheckBox
     Accessible.name: text
     Accessible.description: detail

@@ -19,6 +19,9 @@ AbstractButton {
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
     activeFocusOnTab: true
+    // Enter presses the focused button, as on other desktops; Qt itself takes only Space.
+    Keys.onReturnPressed: event => { if (event.isAutoRepeat) return; click() }
+    Keys.onEnterPressed: event => { if (event.isAutoRepeat) return; click() }
     Accessible.role: Accessible.Button
 
     NTooltip { id: hint; text: root.tip; blocked: root.tipBlocked }
