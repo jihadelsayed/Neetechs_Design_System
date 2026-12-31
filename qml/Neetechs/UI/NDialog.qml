@@ -13,6 +13,15 @@ Popup {
     modal: true
     focus: true
     closePolicy: Popup.CloseOnEscape
+    // The keyboard goes back to where it was, unless another popup has it by then.
+    property Item returnTo: null
+    onAboutToShow: returnTo = parent ? parent.Window.activeFocusItem : null
+    onClosed: {
+        let now = parent ? parent.Window.activeFocusItem : null
+        while (now && now !== parent.Overlay.overlay) now = now.parent
+        if (!now && returnTo && returnTo.visible) returnTo.forceActiveFocus(Qt.PopupFocusReason)
+        returnTo = null
+    }
     anchors.centerIn: Overlay.overlay
     width: Math.min(420, (parent ? parent.width : 420) - 2 * NeetechsTokens.spaceLg)
     padding: NeetechsTokens.spaceXl
