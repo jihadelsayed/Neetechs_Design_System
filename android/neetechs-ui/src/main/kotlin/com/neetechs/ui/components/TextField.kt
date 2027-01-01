@@ -50,6 +50,8 @@ fun NtTextField(
     keyboardType: KeyboardType = KeyboardType.Text,
     hint: String? = null,
     error: String? = null,
+    /** Applied to the editable field itself (not the labelled container), for example a test tag. */
+    fieldModifier: Modifier = Modifier,
 ) {
     val colors = Neetechs.colors
     val source = remember { MutableInteractionSource() }
@@ -75,7 +77,7 @@ fun NtTextField(
                 ),
                 textStyle = TextStyle(color = colors.text, fontSize = NeetechsTokens.fontBody.sp),
                 cursorBrush = SolidColor(colors.accent),
-                modifier = Modifier.weight(1f).semantics { contentDescription = label },
+                modifier = fieldModifier.weight(1f).semantics { contentDescription = label },
             )
             if (secret) NtButton(if (shown) "Hide" else "Show", { shown = !shown })
         }
