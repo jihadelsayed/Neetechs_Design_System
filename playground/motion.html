@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" data-nt-theme="dark" data-nt-accent="purple" data-nt-motion="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neetechs UI motion gallery</title>
+<link rel="stylesheet" href="/dist/neetechs-ui.css">
+<link rel="stylesheet" href="/playground/motion.css">
+</head>
+<body>
+<header class="mg-bar">
+  <h1 class="mg-title">Motion patterns</h1>
+  <label>Theme <select id="ctl-theme" class="nt-select"><option>dark</option><option>light</option><option>high-contrast</option></select></label>
+  <label>Accent <select id="ctl-accent" class="nt-select"><option>purple</option><option>blue</option><option>green</option><option>orange</option></select></label>
+  <label>Direction <select id="ctl-dir" class="nt-select"><option>ltr</option><option>rtl</option></select></label>
+  <label>Motion <select id="ctl-motion" class="nt-select"><option>full</option><option>reduced</option></select></label>
+</header>
+<main id="patterns" class="mg-main"></main>
+<script type="module" src="/playground/motion.js"></script>
+</body>
+</html>
