@@ -49,6 +49,9 @@
   transform-origin: right center;
 }
 
+/* The holding fill is a real clock, not decoration: it stays linear and at the
+ * hold duration under reduced motion so the remaining time is still visible.
+ * Only the snap-back (a --nt-duration-fast transition) becomes instant. */
 .nt-hold[data-nt-hold='holding'] .nt-hold__fill {
   transform: scaleX(1);
   transition: transform var(--nt-duration-hold) linear;
@@ -270,7 +273,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .nt-tap,
-  .nt-hold__fill,
   .nt-action__bar,
   .nt-origin,
   .nt-search-expand__field,
@@ -287,10 +289,14 @@
   .nt-tilt {
     transform: none !important;
   }
+
+  .nt-heart[aria-pressed='true'] {
+    animation: none;
+  }
 }
 
 [data-nt-motion='reduced'] :where(.nt-heart, .nt-action__bar) {
-  animation: none;
+  animation: none !important;
 }
 
 [data-nt-motion='reduced'] :where(.nt-magnetic, .nt-tilt) {

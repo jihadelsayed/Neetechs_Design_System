@@ -4,7 +4,7 @@ Persistent resume point for the 2027-01-01 assignment. Update after every task. 
 
 ## Next actionable task
 
-Web motion tests: RTL, axe accessibility, reduced motion, screenshot/visual regression for the new patterns (`tests/browser/motion-patterns.spec.mjs`).
+Qt/QML motion parity: inspect `qml/Neetechs/UI`, add tap/squash/hold/search-expand/handoff/heart/origin menu equivalents, tests via WSL Debian ctest.
 
 ## Completed
 
@@ -13,6 +13,7 @@ Web motion tests: RTL, axe accessibility, reduced motion, screenshot/visual regr
 | Emil Kowalski suite installed (17 skills, MIT, `3ee2f06`) | `skills-lock.json`, `.agents/skills` | workspace |
 | ui-ux-pro-max installed from `nextlevelbuilder/ui-ux-pro-max-skill` (MIT, `c5bf3c9`, Socket 0 alerts) | `.claude/skills/ui-ux-pro-max`, `scripts/search.py` run | workspace |
 | Web motion tokens, patterns.css, behaviors/motion.ts | `npm test` 289 pass; 5 Chromium tests pass | dc7d792 |
+| Web RTL, axe (6 theme×dir), reduced motion, screenshots (6 baselines), hold clock, handoff, origin overlay | 16 Chromium tests pass; `npm test` 289 pass. Found+fixed: heart animation survived reduced motion (specificity) | see git log |
 
 ## In progress
 
@@ -20,7 +21,6 @@ Web motion tests: RTL, axe accessibility, reduced motion, screenshot/visual regr
 
 ## Pending (in dependency order)
 
-1. Finish web motion tests (RTL, a11y, reduced motion, screenshots, visual regression).
 2. Qt/QML motion parity (`qml/Neetechs`, tests via WSL Debian + ctest).
 3. Python/PySide6 parity (`python/neetechs_ui`, `py -3.12 -m unittest discover -s tests/python`).
 4. Audit published npm / pip / APT packages; fix exports and packaging.
