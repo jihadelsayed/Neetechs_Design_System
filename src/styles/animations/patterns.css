@@ -1,0 +1,298 @@
+/* Motion patterns. Opt-in classes and data attributes; behaviors live in
+ * src/behaviors/motion.ts. Only transform and opacity animate, and every
+ * value comes from the motion tokens, which reduced motion neutralises. */
+
+/* Tap feedback: pointer-independent press response. */
+.nt-tap {
+  transition: transform var(--nt-duration-press) var(--nt-ease-out-strong);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.nt-tap:active:not(:disabled):not([aria-disabled='true']) {
+  transform: scale(var(--nt-press-scale));
+}
+
+/* Toggle squash and stretch: the thumb stretches while pressed, then settles. */
+.nt-switch--squash .nt-switch__thumb {
+  transition:
+    background-color var(--nt-duration-fast) var(--nt-ease-standard),
+    transform var(--nt-duration-slow) var(--nt-ease-spring);
+}
+
+.nt-switch--squash:active .nt-switch__input:not(:disabled) + .nt-switch__track .nt-switch__thumb {
+  scale: var(--nt-squash-stretch) var(--nt-squash-flatten);
+}
+
+/* Hold to confirm: linear fill while held, fast ease-out snap back. */
+.nt-hold {
+  --nt-hold-duration: var(--nt-duration-hold);
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.nt-hold__fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--nt-danger-bg);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--nt-duration-fast) var(--nt-ease-out-strong);
+}
+
+.nt-hold:dir(rtl) .nt-hold__fill {
+  transform-origin: right center;
+}
+
+.nt-hold[data-nt-hold='holding'] .nt-hold__fill {
+  transform: scaleX(1);
+  transition: transform var(--nt-duration-hold) linear;
+  transition-duration: var(--nt-hold-duration);
+}
+
+.nt-hold[data-nt-hold='confirmed'] .nt-hold__fill {
+  transform: scaleX(1);
+  background: var(--nt-danger);
+}
+
+/* Button to progress: real states only, driven by data-nt-action. */
+.nt-action {
+  --nt-action-progress: 0;
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.nt-action__bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: -1;
+  inline-size: 100%;
+  background: var(--nt-accent-muted);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition:
+    transform var(--nt-duration-normal) var(--nt-ease-out-strong),
+    opacity var(--nt-duration-fast) var(--nt-ease-standard);
+}
+
+.nt-action:dir(rtl) .nt-action__bar {
+  transform-origin: right center;
+}
+
+.nt-action[data-nt-action='pending'] .nt-action__bar {
+  opacity: 1;
+  transform: scaleX(var(--nt-action-progress));
+}
+
+.nt-action[data-nt-action='pending']:not([data-nt-progress]) .nt-action__bar {
+  transform: scaleX(1);
+  animation: nt-action-indeterminate 1.4s var(--nt-ease-in-out-strong) infinite alternate;
+}
+
+.nt-action[data-nt-action='success'] .nt-action__bar {
+  opacity: 1;
+  transform: scaleX(1);
+  background: var(--nt-success-bg);
+}
+
+.nt-action[data-nt-action='error'] .nt-action__bar {
+  opacity: 1;
+  transform: scaleX(1);
+  background: var(--nt-danger-bg);
+}
+
+.nt-action[data-nt-action='pending'] {
+  cursor: progress;
+}
+
+@keyframes nt-action-indeterminate {
+  from {
+    opacity: 0.4;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Origin-aware overlays: grow from the trigger, exit faster than they enter. */
+.nt-origin {
+  --nt-origin-x: 50%;
+  --nt-origin-y: 0;
+
+  transform-origin: var(--nt-origin-x) var(--nt-origin-y);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(var(--nt-overlay-scale-from));
+  transition:
+    opacity var(--nt-duration-fast) var(--nt-ease-exit),
+    transform var(--nt-duration-fast) var(--nt-ease-exit),
+    visibility 0s linear var(--nt-duration-fast);
+}
+
+.nt-origin[data-state='open'],
+.nt-origin[open],
+.nt-origin:popover-open {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  transition:
+    opacity var(--nt-duration-normal) var(--nt-ease-out-strong),
+    transform var(--nt-duration-normal) var(--nt-ease-out-strong),
+    visibility 0s;
+}
+
+/* Search expand and collapse: the field grows out of its icon button. */
+.nt-search-expand {
+  --nt-search-expand-width: 16rem;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nt-space-1);
+}
+
+.nt-search-expand__field {
+  min-inline-size: 0;
+  inline-size: 0;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  transition:
+    inline-size var(--nt-duration-layout) var(--nt-ease-glide),
+    opacity var(--nt-duration-fast) var(--nt-ease-standard),
+    visibility 0s linear var(--nt-duration-layout);
+}
+
+.nt-search-expand[data-nt-expanded='true'] .nt-search-expand__field {
+  inline-size: var(--nt-search-expand-width);
+  max-inline-size: 60vw;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    inline-size var(--nt-duration-layout) var(--nt-ease-glide),
+    opacity var(--nt-duration-normal) var(--nt-ease-standard),
+    visibility 0s;
+}
+
+/* Skeleton handoff: skeleton and content share one cell, so nothing reflows. */
+.nt-handoff {
+  display: grid;
+}
+
+.nt-handoff > * {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+}
+
+.nt-handoff__content {
+  opacity: 0;
+  transition: opacity var(--nt-duration-normal) var(--nt-ease-standard);
+}
+
+.nt-handoff__skeleton {
+  transition:
+    opacity var(--nt-duration-fast) var(--nt-ease-standard),
+    visibility 0s;
+}
+
+.nt-handoff[data-nt-loaded='true'] .nt-handoff__content {
+  opacity: 1;
+}
+
+.nt-handoff[data-nt-loaded='true'] .nt-handoff__skeleton {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--nt-duration-fast) var(--nt-ease-standard),
+    visibility 0s linear var(--nt-duration-fast);
+}
+
+.nt-handoff:not([data-nt-loaded]) .nt-handoff__content {
+  opacity: 1;
+}
+
+/* Liquid heart: a soft pop when an item becomes a favourite. */
+.nt-heart {
+  color: var(--nt-text-muted);
+  transition:
+    color var(--nt-duration-fast) var(--nt-ease-standard),
+    transform var(--nt-duration-press) var(--nt-ease-out-strong);
+}
+
+.nt-heart[aria-pressed='true'] {
+  color: var(--nt-danger);
+  animation: nt-heart-pop var(--nt-duration-slow) var(--nt-ease-spring);
+}
+
+@keyframes nt-heart-pop {
+  0% {
+    transform: scale(var(--nt-overlay-scale-from));
+  }
+
+  55% {
+    transform: scale(var(--nt-squash-stretch));
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Magnetic and tilt targets: JS writes transform on the element itself. */
+.nt-magnetic,
+.nt-tilt {
+  will-change: auto;
+  transition: transform var(--nt-duration-normal) var(--nt-ease-out-strong);
+}
+
+.nt-magnetic[data-nt-pointer-fx='tracking'],
+.nt-tilt[data-nt-pointer-fx='tracking'] {
+  transition-duration: var(--nt-duration-fast);
+}
+
+/* Touch screens never get hover-driven effects. */
+@media (hover: none), (pointer: coarse) {
+  .nt-magnetic,
+  .nt-tilt {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-tap,
+  .nt-hold__fill,
+  .nt-action__bar,
+  .nt-origin,
+  .nt-search-expand__field,
+  .nt-handoff__content,
+  .nt-handoff__skeleton,
+  .nt-heart,
+  .nt-magnetic,
+  .nt-tilt {
+    transition-duration: 0.01ms;
+    animation: none;
+  }
+
+  .nt-magnetic,
+  .nt-tilt {
+    transform: none !important;
+  }
+}
+
+[data-nt-motion='reduced'] :where(.nt-heart, .nt-action__bar) {
+  animation: none;
+}
+
+[data-nt-motion='reduced'] :where(.nt-magnetic, .nt-tilt) {
+  transform: none !important;
+}

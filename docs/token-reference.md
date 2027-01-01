@@ -353,6 +353,14 @@ Level: Primitive and semantic. Source: `src/styles/tokens/motion.css`.
 | `--nt-ease-emphasized` | `cubic-bezier(0.2, 0, 0, 1)` |
 | `--nt-ease-glide` | `cubic-bezier(0.32, 0.72, 0, 1)` |
 | `--nt-ease-spring` | `cubic-bezier(0.34, 1.3, 0.64, 1)` |
+| `--nt-ease-out-strong` | `cubic-bezier(0.23, 1, 0.32, 1)` |
+| `--nt-ease-in-out-strong` | `cubic-bezier(0.77, 0, 0.175, 1)` |
+| `--nt-duration-hold` | `1200ms` |
+| `--nt-duration-press` | `120ms` |
+| `--nt-press-scale` | `0.97` |
+| `--nt-squash-stretch` | `1.25` |
+| `--nt-squash-flatten` | `0.85` |
+| `--nt-overlay-scale-from` | `0.96` |
 | `--nt-motion-stagger` | `24ms` |
 | `--nt-transition-colors` | `background-color var(--nt-duration-fast) var(--nt-ease-standard), border-color var(--nt-duration-fast) var(--nt-ease-standard), color var(--nt-duration-fast) var(--nt-ease-standard), box-shadow var(--nt-duration-fast) var(--nt-ease-standard)` |
 | `--nt-transition-transform` | `transform var(--nt-duration-normal) var(--nt-ease-standard)` |

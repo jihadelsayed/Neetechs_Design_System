@@ -5,6 +5,11 @@
   --nt-duration-slower: 0.01ms;
   --nt-duration-layout: 0.01ms;
   --nt-motion-stagger: 0ms;
+  --nt-press-scale: 1;
+  --nt-squash-stretch: 1;
+  --nt-squash-flatten: 1;
+  --nt-overlay-scale-from: 1;
+  --nt-duration-press: 0.01ms;
   --nt-transition-transform: none;
   --nt-transition-overlay: opacity 0.01ms linear;
   --nt-transition-selection: var(--nt-transition-colors);
@@ -40,6 +45,11 @@
     --nt-duration-slower: 0.01ms;
     --nt-duration-layout: 0.01ms;
     --nt-motion-stagger: 0ms;
+    --nt-press-scale: 1;
+    --nt-squash-stretch: 1;
+    --nt-squash-flatten: 1;
+    --nt-overlay-scale-from: 1;
+    --nt-duration-press: 0.01ms;
     --nt-transition-transform: none;
     --nt-transition-overlay: opacity 0.01ms linear;
     --nt-transition-selection: var(--nt-transition-colors);

@@ -28,3 +28,4 @@ export * from './submenu.js';
 export * from './tooltip.js';
 export * from './command-palette.js';
 export * from './selection-indicator.js';
+export * from './motion.js';

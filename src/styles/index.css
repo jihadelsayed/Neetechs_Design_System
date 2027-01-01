@@ -18,6 +18,7 @@
 @import './utilities/glass.css';
 
 @import './animations/motion.css';
+@import './animations/patterns.css';
 @import './accessibility.css';
 @import './responsive.css';
 @import './localization.css';

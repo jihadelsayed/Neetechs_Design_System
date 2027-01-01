@@ -15,6 +15,7 @@ export const RTL_ALLOWLIST = [
   ['src/components/drawer/drawer.css', ['physical-property', 'translate-x'], 'Legacy --left/--right sides remain physical; --inline-start/--inline-end are the direction-aware API.'],
   ['src/components/dropdown/dropdown.css', ['physical-origin'], 'CSS has no logical transform-origin keyword; paired :dir(rtl) rules resolve start/end.'],
   ['src/components/progress/progress.css', ['physical-origin', 'physical-background'], 'Origin has an RTL counterpart; stripe coordinates are decorative.'],
+  ['src/styles/animations/patterns.css', ['physical-origin'], 'Fill origin has an explicit :dir(rtl) counterpart; CSS has no logical transform-origin keyword.'],
   ['src/components/select/select.css', ['physical-background'], 'Native select chevrons have explicit mirrored RTL gradients.'],
   ['src/components/split-button/split-button.css', ['physical-origin'], 'Popover origin has an explicit RTL counterpart.'],
   ['src/components/switch/switch.css', ['translate-x'], 'Thumb travel has size-specific positive and negative RTL counterparts.'],
