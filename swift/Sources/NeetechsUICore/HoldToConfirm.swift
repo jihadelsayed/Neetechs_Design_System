@@ -24,7 +24,8 @@ public final class MainQueueHoldScheduler: HoldScheduler {
 /// authentication or authorization.
 public final class HoldToConfirmMachine {
     public private(set) var phase: HoldPhase = .idle
-    public let durationMs: Int
+    /// Clamped to 400...5000. Changing it while holding does not move the running timer; it applies from the next hold.
+    public var durationMs: Int { didSet { durationMs = Self.clamp(durationMs) } }
     public var onConfirm: () -> Void
     public var onCancel: () -> Void
     public var onAlternate: () -> Void
@@ -40,12 +41,14 @@ public final class HoldToConfirmMachine {
         onCancel: @escaping () -> Void = {},
         onAlternate: @escaping () -> Void
     ) {
-        self.durationMs = min(5000, max(400, durationMs))
+        self.durationMs = Self.clamp(durationMs)
         self.scheduler = scheduler
         self.onConfirm = onConfirm
         self.onCancel = onCancel
         self.onAlternate = onAlternate
     }
+
+    private static func clamp(_ ms: Int) -> Int { min(5000, max(400, ms)) }
 
     public func begin() {
         guard phase != .holding else { return }

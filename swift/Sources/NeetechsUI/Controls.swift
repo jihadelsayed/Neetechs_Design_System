@@ -89,6 +89,8 @@ public struct NtHoldButton: View {
     @StateObject private var model = HoldModel()
     @State private var size: CGSize = .zero
     @State private var started = false
+    @GestureState private var pressing = false
+    @Environment(\.isEnabled) private var enabled
     @Environment(\.neetechsColors) private var colors
     @Environment(\.neetechsMotion) private var motion
     @Environment(\.scenePhase) private var scenePhase
@@ -126,13 +128,18 @@ public struct NtHoldButton: View {
             .contentShape(Rectangle())
             .gesture(
                 DragGesture(minimumDistance: 0)
+                    .updating($pressing) { _, state, _ in state = true }
                     .onChanged { value in
+                        guard enabled else { return }
                         model.configure(durationMs: durationMs, onConfirm: onConfirm, onAlternate: onAlternate, onCancel: onCancel)
                         if !started { started = true; model.machine.begin() }
                         model.machine.pointerMoved(inside: CGRect(origin: .zero, size: size).contains(value.location))
                     }
                     .onEnded { _ in started = false; model.machine.cancel() }
             )
+            // A system-cancelled gesture (call, alert, scroll takeover) never reaches onEnded, but always resets this.
+            .onChange(of: pressing) { if !$0 { started = false; model.machine.cancel() } }
+            .onChange(of: enabled) { if !$0 { started = false; model.machine.cancel() } }
             .onDisappear { model.machine.cancel() }
             .onChange(of: scenePhase) { if $0 != .active { model.machine.cancel() } }
             .accessibilityElement(children: .ignore)
@@ -159,7 +166,8 @@ final class HoldModel: ObservableObject {
         return m
     }()
     func configure(durationMs: Int, onConfirm: @escaping () -> Void, onAlternate: @escaping () -> Void, onCancel: @escaping () -> Void) {
-        self.durationMs = min(5000, max(400, durationMs))
+        machine.durationMs = durationMs   // the machine clamps; a hold already running keeps its timer
+        self.durationMs = machine.durationMs
         confirm = onConfirm; alternate = onAlternate; cancelled = onCancel
     }
 }

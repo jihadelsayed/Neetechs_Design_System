@@ -58,6 +58,15 @@ final class HoldToConfirmTests: XCTestCase {
         XCTAssertEqual(log, ["alt"])
     }
 
+    func testDurationChangeAppliesToTheNextHoldOnly() {
+        let s = ManualScheduler(); let m = make(s, duration: 1000)
+        m.begin(); m.durationMs = 2000; s.advance(1000)
+        XCTAssertEqual(log, ["confirm"])
+        log = []; m.begin(); s.advance(1999); XCTAssertTrue(log.isEmpty)
+        s.advance(1); XCTAssertEqual(log, ["confirm"])
+        m.durationMs = 1; XCTAssertEqual(m.durationMs, 400)
+    }
+
     func testDurationIsClamped() {
         let s = ManualScheduler()
         XCTAssertEqual(make(s, duration: 10).durationMs, 400)
