@@ -15,6 +15,9 @@ Switch {
     font.family: NeetechsTokens.fontFamily
     font.pixelSize: NeetechsTokens.fontBody
 
+    // Opt-in: the thumb stretches while pressed and settles when released. No effect with reduced motion.
+    property bool squash: false
+
     indicator: Rectangle {
         implicitWidth: 40
         implicitHeight: 24
@@ -26,9 +29,14 @@ Switch {
         border.color: root.visualFocus ? NeetechsTokens.colorFocus : (root.checked ? NeetechsTokens.colorViolet : NeetechsTokens.colorLineStrong)
         Behavior on color { ColorAnimation { duration: NeetechsTokens.motionFeedback } }
         Rectangle {
-            width: 18; height: 18; radius: 9
-            y: 3
+            readonly property bool squashed: root.squash && root.down
+            width: squashed ? Math.round(18 * NeetechsTokens.squashStretch) : 18
+            height: squashed ? Math.round(18 * NeetechsTokens.squashFlatten) : 18
+            radius: height / 2
+            y: (parent.height - height) / 2
             x: root.checked ? parent.width - width - 3 : 3
+            Behavior on width { NumberAnimation { duration: NeetechsTokens.motionPress; easing.type: Easing.OutCubic } }
+            Behavior on height { NumberAnimation { duration: NeetechsTokens.motionPress; easing.type: Easing.OutCubic } }
             color: root.checked ? NeetechsTokens.colorOnViolet : NeetechsTokens.colorTextSecond
             Behavior on x { NumberAnimation { duration: NeetechsTokens.motionFeedback; easing.type: Easing.OutCubic } }
         }

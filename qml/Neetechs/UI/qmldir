@@ -31,3 +31,7 @@ NDock 1.0 NDock.qml
 NDockButton 1.0 NDockButton.qml
 NProgressButton 1.0 NProgressButton.qml
 NTooltip 1.0 NTooltip.qml
+NHoldButton 1.0 NHoldButton.qml
+NSearchExpand 1.0 NSearchExpand.qml
+NFavoriteButton 1.0 NFavoriteButton.qml
+NSkeletonHandoff 1.0 NSkeletonHandoff.qml

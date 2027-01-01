@@ -20,15 +20,15 @@ CSS: `styles/animations/patterns.css`. Behaviors: `behaviors/motion.ts`.
 
 | Pattern | Web | Qt/QML (APT) | Python | SwiftUI | Compose |
 | --- | --- | --- | --- | --- | --- |
-| Tap feedback | `.nt-tap` (tested) | gap | gap | planned | planned |
-| Toggle squash | `.nt-switch--squash` (CSS, not browser-tested) | gap | gap | planned | planned |
-| Hold to confirm | `ntCreateHoldToConfirm` (tested: cancel, slide-off, confirm once, AT click never confirms, keyboard) | gap | gap | planned | planned |
-| Button to progress | `ntCreateActionButton` + `.nt-action` (tested: success only after resolve, error, cancel, no re-entry) | `NProgressButton` exists (0.1.3) | gap | planned | planned |
+| Tap feedback | `.nt-tap` (tested) | `NButton.tapFeedback` (tested) | gap | planned | planned |
+| Toggle squash | `.nt-switch--squash` (CSS, not browser-tested) | `NSwitch.squash` (tested) | gap | planned | planned |
+| Hold to confirm | `ntCreateHoldToConfirm` (tested: cancel, slide-off, confirm once, AT click never confirms, keyboard) | `NHoldButton` (tested: cancel, move-off, confirm once, tap/Enter never confirm, keyboard hold, reduced-motion clock) | gap | planned | planned |
+| Button to progress | `ntCreateActionButton` + `.nt-action` (tested: success only after resolve, error, cancel, no re-entry) | `NProgressButton.outcome` (tested: set only by the app) | gap | planned | planned |
 | Origin-aware overlay | `ntSetOverlayOrigin` + `.nt-origin` (not browser-tested) | gap | gap | planned | planned |
-| Search expand | `ntCreateSearchExpand` + `.nt-search-expand` (tested) | gap | gap | planned | planned |
+| Search expand | `ntCreateSearchExpand` + `.nt-search-expand` (tested) | `NSearchExpand` (tested) | gap | planned | planned |
 | Pill glide | `ntCreateSelectionIndicator` (pre-existing) | gap | gap | planned | planned |
-| Skeleton handoff | `ntHandoffSkeleton` + `.nt-handoff` (not browser-tested) | gap | gap | planned | planned |
-| Liquid heart | `.nt-heart` (CSS, opt-in, state from `aria-pressed` only) | gap | gap | planned | planned |
+| Skeleton handoff | `ntHandoffSkeleton` + `.nt-handoff` (not browser-tested) | `NSkeletonHandoff` (tested) | gap | planned | planned |
+| Liquid heart | `.nt-heart` (CSS, opt-in, state from `aria-pressed` only) | `NFavoriteButton` (tested) | gap | planned | planned |
 | Magnetic / tilt | `ntCreateMagnetic`, `ntCreateTilt` (fine pointer + full motion only; inert on touch; inert-under-reduced tested) | N/A on touch, gap | gap | N/A | N/A |
 
 Not yet started: accordion/expandable card transitions audit, dialog/drawer/toast/tooltip motion review against the skills, shared element transitions, gesture-driven transitions, gallery page, visual regression screenshots, RTL browser tests for the new patterns, CPU/memory measurements.
@@ -37,4 +37,6 @@ Not yet started: accordion/expandable card transitions audit, dialog/drawer/toas
 
 - `npm test` (token, a11y, RTL, architecture, state, responsive, content, build, docs, API, types, 289 unit tests): pass.
 - `tests/browser/motion-patterns.spec.mjs` (5 Chromium tests): pass.
-- APT, pip, SwiftUI, Compose, devices, simulators: no evidence yet.
+- Qt/QML: WSL Debian `ctest` 30/30 pass (89 QML cases incl. `tst_hold`, `tst_motionparity`). Source only; not in an APT package until the next release.
+- pip, SwiftUI, Compose, devices, simulators: no evidence yet.
+- Not done in QML: origin-aware NMenu, pill glide, magnetic/tilt (N/A on touch; low value on desktop), shared-element transitions.

@@ -56,6 +56,13 @@ QtObject {
     readonly property int motionMinimize: Math.round(280 * motionScale)
     readonly property int motionOpen: Math.round(220 * motionScale)
     readonly property int motionWorkspace: Math.round(300 * motionScale)
+    // Press and squash amounts are 1 (no change) and their transitions instant when motion is reduced.
+    readonly property int motionPress: Math.round(120 * motionScale)
+    readonly property real pressScale: reduceMotion ? 1 : 0.97
+    readonly property real squashStretch: reduceMotion ? 1 : 1.25
+    readonly property real squashFlatten: reduceMotion ? 1 : 0.85
+    // Hold-to-confirm is a real clock: it is not scaled by profile or reduced motion, or the time left would be false.
+    readonly property int holdDuration: 1200
     readonly property int radiusBase: 8
     readonly property int radiusPanel: 12
     readonly property int radiusSmall: 6

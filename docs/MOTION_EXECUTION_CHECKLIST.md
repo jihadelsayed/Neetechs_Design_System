@@ -4,7 +4,7 @@ Persistent resume point for the 2027-01-01 assignment. Update after every task. 
 
 ## Next actionable task
 
-Qt/QML motion parity: inspect `qml/Neetechs/UI`, add tap/squash/hold/search-expand/handoff/heart/origin menu equivalents, tests via WSL Debian ctest.
+Python/PySide6 motion parity: inspect `python/neetechs_ui` (widgets, theme), add hold button, search expand, favorite, skeleton handoff, action-outcome equivalents; `py -3.12 -m unittest discover -s tests/python`.
 
 ## Completed
 
@@ -14,6 +14,7 @@ Qt/QML motion parity: inspect `qml/Neetechs/UI`, add tap/squash/hold/search-expa
 | ui-ux-pro-max installed from `nextlevelbuilder/ui-ux-pro-max-skill` (MIT, `c5bf3c9`, Socket 0 alerts) | `.claude/skills/ui-ux-pro-max`, `scripts/search.py` run | workspace |
 | Web motion tokens, patterns.css, behaviors/motion.ts | `npm test` 289 pass; 5 Chromium tests pass | dc7d792 |
 | Web RTL, axe (6 theme×dir), reduced motion, screenshots (6 baselines), hold clock, handoff, origin overlay | 16 Chromium tests pass; `npm test` 289 pass. Found+fixed: heart animation survived reduced motion (specificity) | see git log |
+| Qt/QML parity: NHoldButton, NSearchExpand, NFavoriteButton, NSkeletonHandoff, NButton.tapFeedback, NSwitch.squash, NProgressButton.outcome, motion tokens | WSL ctest 30/30; run via `scratchpad/qmltest.sh` recipe (copy CMakeLists, cmake, qml, tests, translations, scripts, tokens, generated to ~/dsqt; strip CR; cmake; build; ctest) | see git log |
 
 ## In progress
 
@@ -21,7 +22,6 @@ Qt/QML motion parity: inspect `qml/Neetechs/UI`, add tap/squash/hold/search-expa
 
 ## Pending (in dependency order)
 
-2. Qt/QML motion parity (`qml/Neetechs`, tests via WSL Debian + ctest).
 3. Python/PySide6 parity (`python/neetechs_ui`, `py -3.12 -m unittest discover -s tests/python`).
 4. Audit published npm / pip / APT packages; fix exports and packaging.
 5. Interactive gallery (web first, then Qt, Android, iOS examples).

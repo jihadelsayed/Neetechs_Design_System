@@ -9,6 +9,10 @@ Button {
     property string iconName: ""
     property bool danger: false
     property bool leftAlign: false
+    // Opt-in press feedback: the button dips slightly while held. Instant and unscaled with reduced motion.
+    property bool tapFeedback: false
+    scale: tapFeedback && down ? NeetechsTokens.pressScale : 1
+    Behavior on scale { NumberAnimation { duration: NeetechsTokens.motionPress; easing.type: Easing.OutCubic } }
     implicitHeight: NeetechsTokens.hit
     implicitWidth: Math.max(NeetechsTokens.hit, contentItem.implicitWidth + leftPadding + rightPadding)
     leftPadding: 12
