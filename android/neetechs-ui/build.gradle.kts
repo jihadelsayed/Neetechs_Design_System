@@ -16,10 +16,15 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlin { jvmToolchain(17) }
     buildFeatures { compose = true }
     testOptions { unitTests { isIncludeAndroidResources = true } }
     publishing { singleVariant("release") { withSourcesJar() } }
+}
+
+// Compile with JDK 21 while preserving Android's Java 17 bytecode target.
+kotlin {
+    jvmToolchain(21)
+    compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
 }
 
 dependencies {
