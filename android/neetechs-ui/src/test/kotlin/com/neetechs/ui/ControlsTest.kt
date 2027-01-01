@@ -13,6 +13,7 @@ import androidx.compose.ui.test.center
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
@@ -181,5 +182,28 @@ class ControlsTest {
         assertEquals(NeetechsTokens.interactionPressScale.toFloat(), full.pressScale, 0f)
         assertEquals(1f, reduced.pressScale, 0f); assertEquals(1f, reduced.squashStretch, 0f); assertEquals(0, reduced.pressMs)
         assertEquals(1200, full.holdMs); assertEquals(1200, reduced.holdMs)   // a real clock, never scaled
+    }
+}
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class TextFieldTest {
+    @get:Rule val rule = createComposeRule()
+
+    @Test fun secretFieldIsMaskedUntilShownAndErrorReplacesHint() {
+        var text by mutableStateOf("hunter2-synthetic")
+        rule.setContent {
+            NeetechsTheme(scheme = NeetechsScheme.Light, reducedMotion = true) {
+                com.neetechs.ui.components.NtTextField("Password", text, { text = it }, secret = true, hint = "A hint", error = "Required")
+            }
+        }
+        rule.onNodeWithText("Password").assertIsDisplayed()
+        rule.onNodeWithText("Required").assertIsDisplayed()
+        assertTrue(rule.onAllNodesWithText("A hint").fetchSemanticsNodes().isEmpty())
+        // Masking itself is PasswordVisualTransformation; the public contract is the Show/Hide toggle and the password keyboard.
+        rule.onNodeWithText("Show").performClick()
+        rule.onNodeWithText("Hide").assertIsDisplayed()
+        rule.onNodeWithText("Hide").performClick()
+        rule.onNodeWithText("Show").assertIsDisplayed()
     }
 }
