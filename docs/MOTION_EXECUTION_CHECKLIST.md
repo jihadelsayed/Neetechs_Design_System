@@ -20,6 +20,8 @@ SwiftUI Design System library (SPM): new directory `swift/` with generated token
 | Web motion gallery `playground/motion.html` (10 patterns: demo, doc, source, 5-platform table; theme/accent/dir/motion controls) | 6 Chromium tests: content, axe dark/light RTL, live demos, reduced motion, 4 screenshots | see git log |
 | Jetpack Compose library `com.neetechs:ui-compose` (tokens generated, theme, NtButton/NtSwitch/NtHoldButton/NtActionButton/NtFavoriteButton/NtSkeletonHandoff/NtSearchExpand/NtSegmentedControl) | Gradle 9.0 + AGP 8.13: 11 Robolectric Compose tests pass (hold cancel/confirm/slide-off/a11y never confirms/reduced keeps clock, busy refusal, handoff, Escape, semantics); `assembleRelease` AAR built (92 KB). Found+fixed: search field collapsed on first focus callback. Not published. Android SDK 35 installed locally under ANDROID_HOME | b360d35 |
 | Swift package `NeetechsUI` (+ Foundation-only `NeetechsUICore`: tokens, motion, HoldToConfirmMachine, ActionMachine) | Swift 6.1.2 on Linux (WSL): 12 XCTest tests pass. SwiftUI layer (Theme.swift, Controls.swift) written but NOT compiled: needs Xcode | see git log |
+| Neetechs_SDK native cores: `packages/sdk-kotlin` (com.neetechs:sdk) and `packages/sdk-swift` (NeetechsSDK): OAuth code+PKCE S256 public client against the existing Django authorization server, structured errors, SecureStore seam, PushRouter | Kotlin 18 JVM tests, Swift 18 tests (Swift 6.1.2 on Linux) incl. RFC 7636 vector, state/redirect/expiry, single-flight refresh, sign-out racing refresh/sign-in, store failure. Three rounds of automated security review fixed. Device registration NOT included: backend has no mobile device endpoint | Neetechs_SDK 4c13639, 29244b5, 2b63ad5 |
+| Vault Android preview `Neetechs_Vault/mobile-native/android`: vault-core (NVCR/NVKW on Tink+BouncyCastle), VaultStore with single-use approvals, Compose app | 16 JVM + Robolectric tests; records/envelopes produced by libsodium (PyNaCl) open in Kotlin; emulator run (create, lock, unlock, persistence, approval, reveal); FLAG_SECURE verified. Hardware Keystore/biometric unverified (emulator has none) | Neetechs_Vault 9c0e53e, 6ce301d, e9289c3, 2fd706c |
 
 ## In progress
 
@@ -27,12 +29,13 @@ SwiftUI Design System library (SPM): new directory `swift/` with generated token
 
 ## Pending (in dependency order)
 
-5. Gallery for Qt (existing `design-gallery-test` app: add motion page), Android and iOS examples.
-6. (done: Compose, Swift Core) Remaining: Compose/SwiftUI gallery apps, origin-aware menu, pill glide for QML.
-7. Neetechs_SDK Swift and Kotlin packages.
-8. Vault Android (Kotlin/Compose), then Vault iOS source.
-9. Consumer integration (Vault, Apply first).
-10. Final qualification, docs, package candidates.
+1. Vault iOS (SwiftUI) source in `Neetechs_Vault/mobile-native/ios`: reuse the Swift VaultCore (needs Swift 6.2 to run its tests; 6.1.2 installed) and the `NeetechsUI` package; compile/device qualification blocked (no macOS).
+2. Swift VaultCore byte interop with the Kotlin codec (needs Swift 6.2 toolchain).
+3. Vault Android: DeviceApprover enrolment screen, Autofill service, Credential Manager provider (need device/emulator verification).
+4. Gallery apps (Qt motion page, Android Compose, iOS SwiftUI); origin-aware NMenu, pill glide for QML/Python.
+5. Consumer integration (Apply first): needs a qualified library consumption path; Apply and Browser not yet inspected.
+6. Desktop tracker pointer (`Neetechs_Desktop/docs/NATIVE_ECOSYSTEM_V1_PLAN.md` has others' uncommitted changes: edit carefully) and SDK/Vault AGENTS.md pointers.
+7. Final qualification report, package candidates, docs sync.
 
 ## Blocked
 
