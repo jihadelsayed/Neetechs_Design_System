@@ -8,3 +8,5 @@ playwright-report
 build-native
 __pycache__/
 *.egg-info/
+python/build/
+python/*.egg-info/
