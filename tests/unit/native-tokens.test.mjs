@@ -11,7 +11,7 @@ test('native token outputs are in sync with the source', () => {
 test('plan timing tokens are present with the specified milliseconds', () => {
   const t = JSON.parse(readFileSync('tokens/neetechs.tokens.json', 'utf8')).motion;
   const ms = Object.fromEntries(Object.entries(t).map(([k, v]) => [k, v.$value]));
-  assert.deepEqual(ms, { feedback: 100, launcher: 200, open: 220, close: 180, minimize: 280, workspace: 300, lockReveal: 350 });
+  assert.deepEqual(ms, { feedback: 100, launcher: 200, open: 220, close: 180, minimize: 280, workspace: 300, press: 120, lockReveal: 350 });
 });
 
 test('every colour defines dark, light and high contrast; no pink brand', () => {

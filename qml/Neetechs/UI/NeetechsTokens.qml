@@ -55,14 +55,8 @@ QtObject {
     readonly property int motionLockReveal: Math.round(350 * motionScale)
     readonly property int motionMinimize: Math.round(280 * motionScale)
     readonly property int motionOpen: Math.round(220 * motionScale)
-    readonly property int motionWorkspace: Math.round(300 * motionScale)
-    // Press and squash amounts are 1 (no change) and their transitions instant when motion is reduced.
     readonly property int motionPress: Math.round(120 * motionScale)
-    readonly property real pressScale: reduceMotion ? 1 : 0.97
-    readonly property real squashStretch: reduceMotion ? 1 : 1.25
-    readonly property real squashFlatten: reduceMotion ? 1 : 0.85
-    // Hold-to-confirm is a real clock: it is not scaled by profile or reduced motion, or the time left would be false.
-    readonly property int holdDuration: 1200
+    readonly property int motionWorkspace: Math.round(300 * motionScale)
     readonly property int radiusBase: 8
     readonly property int radiusPanel: 12
     readonly property int radiusSmall: 6
@@ -80,6 +74,12 @@ QtObject {
     readonly property int spaceXl: 24
     readonly property int spaceXs: 4
     readonly property int spaceXxl: 32
+
+    // Press and squash amounts are 1 (no change) when motion is reduced. The hold is a real clock: never scaled.
+    readonly property real pressScale: reduceMotion ? 1 : 0.97
+    readonly property real squashStretch: reduceMotion ? 1 : 1.25
+    readonly property real squashFlatten: reduceMotion ? 1 : 0.85
+    readonly property int holdDuration: 1200
 
     readonly property real motionScale: reduceMotion ? 0 : (profile === "performance" ? 0.6 : (profile === "premium" ? 1.15 : 1))
     readonly property bool translucency: scheme !== "highContrast" && !reduceMotion && (profile === "performance" ? false : (profile === "premium" ? true : true))

@@ -1,17 +1,19 @@
 # SPDX-License-Identifier: MIT
 """Motion constants and Qt-free helpers shared with the web and QML libraries.
 
-The values mirror src/styles/tokens/motion.css and qml/Neetechs/UI/NeetechsTokens.qml; a unit
-test fails if they drift. Importing this module needs no Qt.
+The values come from the generated tokens (tokens/neetechs.tokens.json) and a unit test pins them
+to src/styles/tokens/motion.css. Importing this module needs no Qt.
 """
 
-HOLD_DURATION_MS = 1200
+from .tokens import DURATIONS_MS, METRICS
+
+HOLD_DURATION_MS = DURATIONS_MS["holdDuration"]
 HOLD_MIN_MS = 400
 HOLD_MAX_MS = 5000
-PRESS_DURATION_MS = 120
-PRESS_SCALE = 0.97
-SQUASH_STRETCH = 1.25
-SQUASH_FLATTEN = 0.85
+PRESS_DURATION_MS = DURATIONS_MS["press"]
+PRESS_SCALE = METRICS["interaction_pressScale"]
+SQUASH_STRETCH = METRICS["interaction_squashStretch"]
+SQUASH_FLATTEN = METRICS["interaction_squashFlatten"]
 
 OUTCOMES = ("", "success", "error", "cancelled")
 

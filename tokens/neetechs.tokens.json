@@ -58,7 +58,15 @@
     "feedback":   {"$type": "duration", "$value": 100}, "launcher": {"$type": "duration", "$value": 200},
     "open":       {"$type": "duration", "$value": 220}, "close":    {"$type": "duration", "$value": 180},
     "minimize":   {"$type": "duration", "$value": 280}, "workspace": {"$type": "duration", "$value": 300},
-    "lockReveal": {"$type": "duration", "$value": 350}
+    "lockReveal": {"$type": "duration", "$value": 350},
+    "press":      {"$type": "duration", "$value": 120}
+  },
+  "interaction": {
+    "$description": "Press, squash and hold amounts shared by every platform. The scales become 1 when motion is reduced; the hold duration is a real clock and never scales.",
+    "pressScale":    {"$type": "number",   "$value": 0.97},
+    "squashStretch": {"$type": "number",   "$value": 1.25},
+    "squashFlatten": {"$type": "number",   "$value": 0.85},
+    "holdDuration":  {"$type": "duration", "$value": 1200}
   },
   "profile": {
     "performance": {"motionScale": 0.6,  "translucency": false, "blur": false},

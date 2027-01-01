@@ -44,6 +44,9 @@ METRICS = {
     "font_display": 28,
     "font_subtitle": 15,
     "font_title": 18,
+    "interaction_pressScale": 0.97,
+    "interaction_squashFlatten": 0.85,
+    "interaction_squashStretch": 1.25,
     "radius_base": 8,
     "radius_panel": 12,
     "radius_small": 6,
@@ -64,12 +67,14 @@ METRICS = {
 }
 
 DURATIONS_MS = {
+    "holdDuration": 1200,
     "close": 180,
     "feedback": 100,
     "launcher": 200,
     "lockReveal": 350,
     "minimize": 280,
     "open": 220,
+    "press": 120,
     "workspace": 300,
 }
 
