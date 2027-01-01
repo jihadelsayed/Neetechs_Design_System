@@ -136,7 +136,7 @@ for (const [n, v] of Object.entries(prof)) kt += `            "${n}" -> ${Number
 kt += '            else -> 1.0\n        }\n    }\n}\n';
 
 const outputs = {
-  'swift/Sources/NeetechsUI/Generated/NeetechsTokens.swift': sw,
+  'swift/Sources/NeetechsUICore/Generated/NeetechsTokens.swift': sw,
   'android/neetechs-ui/src/main/kotlin/com/neetechs/ui/tokens/NeetechsTokens.kt': kt,
   'qml/Neetechs/UI/NeetechsTokens.qml': q,
   'python/neetechs_ui/tokens.py': py,

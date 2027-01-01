@@ -18,6 +18,8 @@ SwiftUI Design System library (SPM): new directory `swift/` with generated token
 | Python/PySide6 parity: `motion.py`, HoldToConfirmButton, ActionButton, SearchExpand, FavoriteButton, SkeletonHandoff; constants parity test | unittest 25 pass; clean-venv upgrade 0.1.0→0.1.1.dev1 | see git log |
 | Distribution audit + DEB 0.1.9-1 candidate (QML version bump) | apt-get -s upgrade, DEB contents | see git log |
 | Web motion gallery `playground/motion.html` (10 patterns: demo, doc, source, 5-platform table; theme/accent/dir/motion controls) | 6 Chromium tests: content, axe dark/light RTL, live demos, reduced motion, 4 screenshots | see git log |
+| Jetpack Compose library `com.neetechs:ui-compose` (tokens generated, theme, NtButton/NtSwitch/NtHoldButton/NtActionButton/NtFavoriteButton/NtSkeletonHandoff/NtSearchExpand/NtSegmentedControl) | Gradle 9.0 + AGP 8.13: 11 Robolectric Compose tests pass (hold cancel/confirm/slide-off/a11y never confirms/reduced keeps clock, busy refusal, handoff, Escape, semantics); `assembleRelease` AAR built (92 KB). Found+fixed: search field collapsed on first focus callback. Not published. Android SDK 35 installed locally under ANDROID_HOME | b360d35 |
+| Swift package `NeetechsUI` (+ Foundation-only `NeetechsUICore`: tokens, motion, HoldToConfirmMachine, ActionMachine) | Swift 6.1.2 on Linux (WSL): 12 XCTest tests pass. SwiftUI layer (Theme.swift, Controls.swift) written but NOT compiled: needs Xcode | see git log |
 
 ## In progress
 
@@ -26,7 +28,7 @@ SwiftUI Design System library (SPM): new directory `swift/` with generated token
 ## Pending (in dependency order)
 
 5. Gallery for Qt (existing `design-gallery-test` app: add motion page), Android and iOS examples.
-6. SwiftUI library (SPM) and Jetpack Compose library (Gradle/Maven) with generated tokens.
+6. (done: Compose, Swift Core) Remaining: Compose/SwiftUI gallery apps, origin-aware menu, pill glide for QML.
 7. Neetechs_SDK Swift and Kotlin packages.
 8. Vault Android (Kotlin/Compose), then Vault iOS source.
 9. Consumer integration (Vault, Apply first).
@@ -34,5 +36,5 @@ SwiftUI Design System library (SPM): new directory `swift/` with generated token
 
 ## Blocked
 
-- iOS compile/device qualification: no macOS/Xcode on this machine. iOS source continues; qualification stays "blocked".
+- SwiftUI view layer compile, snapshot and device qualification (Core logic is qualified on Linux only): no macOS/Xcode on this machine. iOS source continues; qualification stays "blocked".
 - Publishing/deployment: needs explicit owner authorization.
