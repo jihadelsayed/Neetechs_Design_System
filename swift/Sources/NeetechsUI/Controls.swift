@@ -21,7 +21,7 @@ public struct NtButtonStyle: ButtonStyle {
         @Environment(\.neetechsMotion) private var motion
         @Environment(\.isEnabled) private var enabled
         var body: some View {
-            let shape = RoundedRectangle(cornerRadius: CGFloat(NeetechsTokens.radiusSmall))
+            let shape = RoundedRectangle(cornerRadius: CGFloat(NeetechsTokens.radiusPanel))
             configuration.label
                 .font(.body.weight(.medium))
                 .foregroundColor(!enabled ? colors.textDisabled : (accent ? colors.onAccent : colors.text))
@@ -102,7 +102,7 @@ public struct NtHoldButton: View {
     }
 
     public var body: some View {
-        let shape = RoundedRectangle(cornerRadius: CGFloat(NeetechsTokens.radiusSmall))
+        let shape = RoundedRectangle(cornerRadius: CGFloat(NeetechsTokens.radiusPanel))
         let holding = model.phase == .holding
         Text(title)
             .font(.body.weight(.medium))
@@ -190,7 +190,7 @@ public struct NtActionButton: View {
     }
 
     public var body: some View {
-        let shape = RoundedRectangle(cornerRadius: CGFloat(NeetechsTokens.radiusSmall))
+        let shape = RoundedRectangle(cornerRadius: CGFloat(NeetechsTokens.radiusPanel))
         let fraction: Double = outcome != nil ? 1 : (busy ? (progress.map { min(1, max(0, $0)) } ?? 0.35) : 0)
         let bar: Color = {
             switch outcome {
