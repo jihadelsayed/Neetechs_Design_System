@@ -1,6 +1,13 @@
 // SPDX-License-Identifier: MIT
 package com.neetechs.ui
 
+import com.neetechs.ui.tokens.NeetechsScheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.Modifier
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -114,5 +121,17 @@ class StructureTest {
         scale = 2f; rule.waitForIdle()
         org.junit.Assert.assertTrue("${top("This telephone")} below ${top("Neetechs")}", top("This telephone") > top("Neetechs") + 40)
         rule.onNodeWithText("This telephone").assertIsDisplayed()
+    }
+
+    @Test
+    fun aCodeKeepsItsGroupsWholeWhenTextIsLarge() {
+        val groups = listOf("a1b2", "c3d4", "e5f6", "0718")
+        var scale by mutableStateOf(1f)
+        rule.setContent { NeetechsTheme(NeetechsScheme.Light, false) {
+            CompositionLocalProvider(LocalDensity provides Density(1f, scale)) { Box(Modifier.width(320.dp)) { NtCode(groups) } }
+        } }
+        rule.onNodeWithText("a1b2  c3d4  e5f6  0718").assertIsDisplayed()
+        scale = 2f; rule.waitForIdle()
+        rule.onNodeWithText("a1b2  c3d4\ne5f6  0718").assertIsDisplayed()
     }
 }

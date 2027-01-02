@@ -190,3 +190,19 @@ fun NtSwitchRow(title: String, checked: Boolean, onCheckedChange: (Boolean) -> U
             Box(Modifier.padding(start = NeetechsTokens.spaceLg.dp).fillMaxWidth().height(1.dp).background(colors.line))
     }
 }
+
+/**
+ * A code people compare or write down: [groups] in equal columns, [perLine] to a line. Columns line up and keep their
+ * order in right-to-left languages. It halves its columns instead of cutting a group when text is large.
+ */
+@Composable
+fun NtCode(groups: List<String>, modifier: Modifier = Modifier, perLine: Int = 4) {
+    val style = TextStyle(color = Neetechs.colors.text, fontSize = 20.sp, lineHeight = 32.sp, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+        fontWeight = FontWeight.Medium, textDirection = androidx.compose.ui.text.style.TextDirection.Ltr, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        fun lines(n: Int) = groups.chunked(n).joinToString("\n") { it.joinToString("  ") }
+        val columns = (perLine downTo 1).filter { perLine % it == 0 }.first { it == 1 || measurer.measure(lines(it), style, softWrap = false).size.width <= constraints.maxWidth }
+        BasicText(lines(columns), style = style)
+    }
+}
