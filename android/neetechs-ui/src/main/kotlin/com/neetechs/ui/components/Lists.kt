@@ -101,9 +101,11 @@ fun NtListRow(
         ) {
             if (icon != null) NtIconTile(icon, tone = tone)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                BasicText(title, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                // With large text, cutting a line off hides more than it saves.
+                val large = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f
+                BasicText(title, maxLines = if (large) 4 else 2, overflow = TextOverflow.Ellipsis,
                     style = TextStyle(color = colors.text, fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium))
-                if (subtitle != null) BasicText(subtitle, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                if (subtitle != null) BasicText(subtitle, maxLines = if (large) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis,
                     style = TextStyle(color = colors.textMuted, fontSize = NeetechsTokens.fontBody.sp, lineHeight = 19.sp))
             }
             trailing?.invoke()

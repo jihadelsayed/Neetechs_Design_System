@@ -80,7 +80,9 @@ private val MinTouch: Dp = NeetechsTokens.sizeTouchHit.dp
 
 @Composable
 private fun label(text: String, color: androidx.compose.ui.graphics.Color) =
-    BasicText(text, style = TextStyle(color = color, fontSize = NeetechsTokens.fontSubtitle.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, textAlign = androidx.compose.ui.text.style.TextAlign.Center))
+    BasicText(text, style = labelStyle.copy(color = color))
+
+private val labelStyle = TextStyle(fontSize = NeetechsTokens.fontSubtitle.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
 
 /** Compact button. [tapFeedback] opts in to a 0.97 press dip (instant and unscaled with reduced motion). */
 @Composable
@@ -349,31 +351,48 @@ fun NtSkeletonHandoff(loaded: Boolean, skeleton: @Composable () -> Unit, modifie
     }
 }
 
-/** Segmented control whose selection pill glides between options. Reduced motion jumps instantly. */
+/**
+ * Segmented control whose selection pill glides between options. Reduced motion jumps instantly.
+ * With [fill], options that no longer fit side by side in one line (large text, long words) are stacked instead of broken.
+ */
 @Composable
 fun NtSegmentedControl(options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, fill: Boolean = false) {
+    if (!fill) return Segments(options, selected, onSelect, modifier, fill = false, stacked = false)
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val density = LocalDensity.current
+    val widest = remember(options, density, measurer) { options.maxOfOrNull { measurer.measure(it, labelStyle, maxLines = 1, softWrap = false, density = density).size.width } ?: 0 }
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
+        val room = with(density) { (maxWidth - 4.dp) / options.size.coerceAtLeast(1) - NeetechsTokens.spaceMd.dp * 2 }
+        Segments(options, selected, onSelect, Modifier.fillMaxWidth(), fill = true, stacked = with(density) { widest.toDp() } > room)
+    }
+}
+
+@Composable
+private fun Segments(options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier, fill: Boolean, stacked: Boolean) {
     val colors = Neetechs.colors
     val motion = Neetechs.motion
     val density = LocalDensity.current
-    val xs = remember(options.size) { androidx.compose.runtime.mutableStateListOf(*Array(options.size) { 0 }) }
-    val ws = remember(options.size) { androidx.compose.runtime.mutableStateListOf(*Array(options.size) { 0 }) }
-    val pillX by animateDpAsState(with(density) { xs.getOrElse(selected) { 0 }.toDp() }, motion.settle(), label = "pillX")
-    val pillW by animateDpAsState(with(density) { ws.getOrElse(selected) { 0 }.toDp() }, motion.settle(), label = "pillW")
+    val places = remember(options.size, stacked) { androidx.compose.runtime.mutableStateListOf(*Array(options.size) { androidx.compose.ui.unit.IntRect.Zero }) }
+    val at = places.getOrElse(selected) { androidx.compose.ui.unit.IntRect.Zero }
+    val x by animateDpAsState(with(density) { at.left.toDp() }, motion.settle(), label = "pillX")
+    val y by animateDpAsState(with(density) { at.top.toDp() }, motion.settle(), label = "pillY")
+    val w by animateDpAsState(with(density) { at.width.toDp() }, motion.settle(), label = "pillW")
     val shape = RoundedCornerShape(NeetechsTokens.radiusPanel.dp)
+    val segments: @Composable (Modifier) -> Unit = { each ->
+        options.forEachIndexed { i, text ->
+            Box(
+                each.onGloballyPositioned { places[i] = androidx.compose.ui.unit.IntRect(androidx.compose.ui.unit.IntOffset(it.positionInParent().x.toInt(), it.positionInParent().y.toInt()), it.size) }
+                    .selectable(selected = i == selected, role = Role.RadioButton, onClick = { onSelect(i) })
+                    // Inside the target, so the whole segment can be tapped and not only its text.
+                    .defaultMinSize(minWidth = MinTouch, minHeight = MinTouch).padding(horizontal = NeetechsTokens.spaceMd.dp),
+                contentAlignment = Alignment.Center,
+            ) { label(text, if (i == selected) colors.accentText else colors.textSecondary) }
+        }
+    }
     Box(modifier.clip(shape).background(colors.inset).border(1.dp, colors.line, shape).padding(2.dp)) {
         // Positions are measured from the left, so the pill starts there in right-to-left layouts too.
-        Box(Modifier.align(androidx.compose.ui.AbsoluteAlignment.TopLeft).absoluteOffset(x = pillX).width(pillW).height(MinTouch).clip(shape).background(colors.raised).border(1.dp, colors.lineStrong, shape))
-        Row(Modifier.selectableGroup()) {
-            options.forEachIndexed { i, text ->
-                Box(
-                    (if (fill) Modifier.weight(1f) else Modifier)
-                        .onGloballyPositioned { xs[i] = it.positionInParent().x.toInt() - 0; ws[i] = it.size.width }
-                        .selectable(selected = i == selected, role = Role.RadioButton, onClick = { onSelect(i) })
-                        // Inside the target, so the whole segment can be tapped and not only its text.
-                        .defaultMinSize(minWidth = MinTouch, minHeight = MinTouch).padding(horizontal = NeetechsTokens.spaceMd.dp),
-                    contentAlignment = Alignment.Center,
-                ) { label(text, if (i == selected) colors.accentText else colors.textSecondary) }
-            }
-        }
+        Box(Modifier.align(androidx.compose.ui.AbsoluteAlignment.TopLeft).absoluteOffset(x, y).width(w).height(with(density) { at.height.toDp() }).clip(shape).background(colors.raised).border(1.dp, colors.lineStrong, shape))
+        if (stacked) androidx.compose.foundation.layout.Column(Modifier.selectableGroup()) { segments(Modifier.fillMaxWidth()) }
+        else Row(Modifier.selectableGroup()) { segments(if (fill) Modifier.weight(1f) else Modifier) }
     }
 }

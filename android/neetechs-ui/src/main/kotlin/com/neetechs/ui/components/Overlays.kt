@@ -111,12 +111,15 @@ fun NtMenuButton(items: List<NtMenuItem>, modifier: Modifier = Modifier, label: 
     }
 }
 
-/** A question that must be answered before going on. The safe choice comes first in reading order. */
+/**
+ * A question that must be answered before going on. The safe choice comes first in reading order. [content] is for a
+ * short answer, such as a name; a longer form belongs on its own screen.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun NtDialog(
-    title: String, body: String, confirm: String, dismiss: String, onConfirm: () -> Unit, onDismiss: () -> Unit,
-    modifier: Modifier = Modifier, danger: Boolean = false,
+    title: String, body: String?, confirm: String, dismiss: String, onConfirm: () -> Unit, onDismiss: () -> Unit,
+    modifier: Modifier = Modifier, danger: Boolean = false, confirmEnabled: Boolean = true, content: (@Composable () -> Unit)? = null,
 ) {
     val colors = Neetechs.colors
     Dialog(onDismiss) {
@@ -126,13 +129,14 @@ fun NtDialog(
             verticalArrangement = Arrangement.spacedBy(NeetechsTokens.spaceSm.dp),
         ) {
             NtHeading(title)
-            NtBody(body, secondary = true)
+            if (body != null) NtBody(body, secondary = true)
+            content?.invoke()
             FlowRow(
                 Modifier.fillMaxWidth().padding(top = NeetechsTokens.spaceMd.dp),
                 horizontalArrangement = Arrangement.spacedBy(NeetechsTokens.spaceSm.dp, Alignment.End), verticalArrangement = Arrangement.spacedBy(NeetechsTokens.spaceSm.dp),
             ) {
                 NtButton(dismiss, onDismiss, Modifier.testTag("dialog-dismiss"))
-                NtButton(confirm, onConfirm, Modifier.testTag("dialog-confirm"), accent = !danger, danger = danger)
+                NtButton(confirm, onConfirm, Modifier.testTag("dialog-confirm"), confirmEnabled, accent = !danger, danger = danger)
             }
         }
     }

@@ -10,7 +10,7 @@ data class NtStrings(
     val back: String = "Back", val clear: String = "Clear", val show: String = "Show", val hide: String = "Hide",
     val more: String = "More options", val dismiss: String = "Dismiss",
     val working: String = "Working", val done: String = "Done", val failed: String = "Failed", val cancelled: String = "Cancelled",
-    val progress: String = "Progress",
+    val progress: String = "Progress", val notSet: String = "Not set",
 )
 
 val LocalNtStrings = staticCompositionLocalOf { NtStrings() }

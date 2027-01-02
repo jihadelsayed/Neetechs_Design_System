@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The phone's own date and time pickers in the brand colour. Values follow the generated tokens colorViolet, colorAccentText and colorRaised. -->
+    <style name="NeetechsPickerLight" parent="android:Theme.DeviceDefault.Light.Dialog.Alert">
+        <item name="android:colorAccent">#FF6D3FC0</item>
+        <item name="android:colorPrimary">#FF6D3FC0</item>
+    </style>
+    <style name="NeetechsPickerDark" parent="android:Theme.DeviceDefault.Dialog.Alert">
+        <item name="android:colorAccent">#FFB9A3EE</item>
+        <item name="android:colorPrimary">#FF252936</item>
+    </style>
+</resources>

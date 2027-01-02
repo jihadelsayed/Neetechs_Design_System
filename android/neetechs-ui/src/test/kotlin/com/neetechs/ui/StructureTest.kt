@@ -17,6 +17,7 @@ import androidx.compose.ui.test.hasProgressBarRangeInfo
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
@@ -98,5 +99,20 @@ class StructureTest {
         rule.setContent { NeetechsTheme(reducedMotion = true) { NtSwitchRow("Numbers", on, { on = it }) } }
         rule.onNodeWithText("Numbers").assertIsOff().performClick()
         rule.onNodeWithText("Numbers").assertIsOn()
+    }
+
+    @Test fun segmentsThatDoNotFitSideBySideAreStackedInsteadOfBroken() {
+        var scale by mutableStateOf(1f)
+        rule.setContent {
+            val base = androidx.compose.ui.platform.LocalDensity.current
+            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(base.density, scale)) {
+                NeetechsTheme(reducedMotion = true) { NtSegmentedControl(listOf("Neetechs", "This telephone"), 0, {}, fill = true) }
+            }
+        }
+        fun top(t: String) = rule.onNodeWithText(t).fetchSemanticsNode().boundsInRoot.top
+        assertEquals(top("Neetechs"), top("This telephone"), 0.5f)
+        scale = 2f; rule.waitForIdle()
+        org.junit.Assert.assertTrue("${top("This telephone")} below ${top("Neetechs")}", top("This telephone") > top("Neetechs") + 40)
+        rule.onNodeWithText("This telephone").assertIsDisplayed()
     }
 }
