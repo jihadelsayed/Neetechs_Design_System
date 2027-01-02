@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -61,7 +62,7 @@ fun NtTextField(
     val shape = RoundedCornerShape(NeetechsTokens.radiusPanel.dp)
     val border = when { error != null -> colors.danger; focused -> colors.focus; else -> colors.line }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NeetechsTokens.spaceXs.dp)) {
-        BasicText(label, style = TextStyle(color = colors.textSecondary, fontSize = NeetechsTokens.fontCaption.sp))
+        BasicText(label, Modifier.clearAndSetSemantics { }, style = TextStyle(color = colors.textSecondary, fontSize = NeetechsTokens.fontCaption.sp))
         Row(
             Modifier.fillMaxWidth().defaultMinSize(minHeight = NeetechsTokens.sizeTouchHit.dp)
                 .background(colors.inset, shape).border(if (focused) 2.dp else 1.dp, border, shape)

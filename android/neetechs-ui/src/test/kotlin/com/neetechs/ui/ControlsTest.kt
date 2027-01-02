@@ -12,6 +12,7 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.center
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
@@ -197,7 +198,7 @@ class TextFieldTest {
                 com.neetechs.ui.components.NtTextField("Password", text, { text = it }, secret = true, hint = "A hint", error = "Required")
             }
         }
-        rule.onNodeWithText("Password").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Password").assertIsDisplayed()   // the visible label is decorative; the field itself carries the name
         rule.onNodeWithText("Required").assertIsDisplayed()
         assertTrue(rule.onAllNodesWithText("A hint").fetchSemanticsNodes().isEmpty())
         // Masking itself is PasswordVisualTransformation; the public contract is the Show/Hide toggle and the password keyboard.
