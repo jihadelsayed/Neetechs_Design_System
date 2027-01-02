@@ -11,9 +11,9 @@ public struct NtButtonStyle: ButtonStyle {
     public var tapFeedback: Bool
     public init(accent: Bool = false, tapFeedback: Bool = false) { self.accent = accent; self.tapFeedback = tapFeedback }
     public func makeBody(configuration: Configuration) -> some View {
-        Body(configuration: configuration, accent: accent, tapFeedback: tapFeedback)
+        ButtonContent(configuration: configuration, accent: accent, tapFeedback: tapFeedback)
     }
-    private struct Body: View {
+    private struct ButtonContent: View {
         let configuration: Configuration
         let accent: Bool
         let tapFeedback: Bool
