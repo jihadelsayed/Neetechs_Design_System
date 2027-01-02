@@ -60,13 +60,13 @@ fun NtCaption(text: String, modifier: Modifier = Modifier, color: Color = Neetec
     text, modifier, style = TextStyle(color = color, fontSize = NeetechsTokens.fontCaption.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium),
 )
 
-/** A raised container. One depth strategy for the whole library: a tonal fill plus a hairline ring, no drop shadows. */
+/** A raised container. One depth strategy for the whole library: a tonal fill against the inset canvas, no outline and no drop shadow. */
 @Composable
 fun NtCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val colors = Neetechs.colors
     val shape = RoundedCornerShape(NeetechsTokens.radiusPanel.dp + 4.dp)
     Column(
-        modifier.fillMaxWidth().clip(shape).background(colors.raised).border(1.dp, colors.line, shape)
+        modifier.fillMaxWidth().clip(shape).background(colors.raised)
             .padding(NeetechsTokens.spaceLg.dp),
         verticalArrangement = Arrangement.spacedBy(NeetechsTokens.spaceMd.dp),
     ) { content() }
@@ -95,8 +95,7 @@ fun NtChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modif
     val shape = CircleShape
     Box(
         modifier.defaultMinSize(minHeight = NeetechsTokens.sizeTouchHit.dp).clip(shape)
-            .background(if (selected) colors.accent else colors.inset)
-            .border(1.dp, if (selected) colors.accent else colors.line, shape)
+            .background(if (selected) colors.accent else colors.raised)
             .clickable(role = Role.Tab, onClick = onClick)
             .padding(horizontal = NeetechsTokens.spaceLg.dp),
         contentAlignment = Alignment.Center,
@@ -110,7 +109,7 @@ fun NtChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modif
 
 enum class NtTone { Neutral, Warning, Danger, Success }
 
-/** An inline notice. The tone tints the fill and the text; the words always carry the meaning too. */
+/** An inline notice. The tone shows in the icon; the words always carry the meaning too. */
 @Composable
 fun NtBanner(text: String, modifier: Modifier = Modifier, tone: NtTone = NtTone.Neutral, action: (@Composable () -> Unit)? = null) {
     val colors = Neetechs.colors
@@ -120,16 +119,21 @@ fun NtBanner(text: String, modifier: Modifier = Modifier, tone: NtTone = NtTone.
         NtTone.Danger -> colors.danger
         NtTone.Success -> colors.success
     }
-    val shape = RoundedCornerShape(NeetechsTokens.radiusPanel.dp)
+    val icon = when (tone) {
+        NtTone.Neutral -> com.neetechs.ui.icons.NtIcons.Info
+        NtTone.Success -> com.neetechs.ui.icons.NtIcons.CheckCircle
+        else -> com.neetechs.ui.icons.NtIcons.Alert
+    }
+    val shape = RoundedCornerShape(NeetechsTokens.radiusPanel.dp + 2.dp)
     Row(
-        modifier.fillMaxWidth().clip(shape).background(colors.surface).border(1.dp, ink.copy(alpha = 0.35f), shape)
+        modifier.fillMaxWidth().clip(shape).background(colors.raised)
             // Without an action the banner is one readable node; with one, the action stays its own target.
             .then(if (action == null) Modifier.semantics(mergeDescendants = true) { } else Modifier)
-            .padding(horizontal = NeetechsTokens.spaceMd.dp, vertical = NeetechsTokens.spaceSm.dp),
+            .padding(NeetechsTokens.spaceMd.dp),
         horizontalArrangement = Arrangement.spacedBy(NeetechsTokens.spaceMd.dp), verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(8.dp).clip(CircleShape).background(ink).clearAndSetSemantics { })
-        BasicText(text, Modifier.weight(1f), style = TextStyle(color = ink, fontSize = NeetechsTokens.fontBody.sp, lineHeight = 20.sp))
+        NtIcon(icon, tint = ink)
+        BasicText(text, Modifier.weight(1f), style = TextStyle(color = if (tone == NtTone.Neutral) colors.textSecondary else colors.text, fontSize = NeetechsTokens.fontBody.sp, lineHeight = 20.sp))
         action?.invoke()
     }
 }
@@ -147,28 +151,17 @@ fun NtScreenHeader(title: String, modifier: Modifier = Modifier, actions: @Compo
     }
 }
 
-/** First-run and empty lists: a drawn mark, one line about the situation, one line about what to do, an optional action. */
+/** First-run and empty lists: what this place is for, one line about what to do, and the action that does it. */
 @Composable
-fun NtEmptyState(title: String, body: String, modifier: Modifier = Modifier, action: (@Composable () -> Unit)? = null) {
-    val colors = Neetechs.colors
-    Column(modifier.fillMaxWidth().padding(vertical = NeetechsTokens.spaceXxl.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(NeetechsTokens.spaceMd.dp)) {
-        val ring = colors.accent
-        val faint = colors.line
-        Canvas(Modifier.size(96.dp).clearAndSetSemantics { }) {
-            val c = Offset(size.width / 2, size.height / 2)
-            drawCircle(faint, radius = size.minDimension / 2, style = Stroke(2.dp.toPx()))
-            drawCircle(faint, radius = size.minDimension / 2 - 10.dp.toPx(), style = Stroke(2.dp.toPx()))
-            // Padlock: shackle and body.
-            val w = 28.dp.toPx(); val h = 22.dp.toPx()
-            drawArc(ring, 180f, 180f, false, Offset(c.x - w * 0.32f, c.y - h - 2.dp.toPx()), Size(w * 0.64f, h * 0.9f), style = Stroke(3.dp.toPx()))
-            drawRoundRect(ring, Offset(c.x - w / 2, c.y - 6.dp.toPx()), Size(w, h), androidx.compose.ui.geometry.CornerRadius(6.dp.toPx()))
-            drawCircle(colors.surface, radius = 3.dp.toPx(), center = Offset(c.x, c.y + 5.dp.toPx()))
-        }
-        NtHeading(title)
-        Box(Modifier.padding(horizontal = NeetechsTokens.spaceLg.dp)) {
-            BasicText(body, style = TextStyle(color = colors.textSecondary, fontSize = NeetechsTokens.fontSubtitle.sp, lineHeight = 22.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center))
-        }
-        action?.invoke()
+fun NtEmptyState(
+    title: String, body: String, modifier: Modifier = Modifier, icon: com.neetechs.ui.icons.NtIcons = com.neetechs.ui.icons.NtIcons.Lock,
+    action: (@Composable () -> Unit)? = null,
+) {
+    Column(modifier.fillMaxWidth().padding(vertical = NeetechsTokens.spaceXxl.dp, horizontal = NeetechsTokens.spaceLg.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(NeetechsTokens.spaceSm.dp)) {
+        NtDial(null, Modifier.padding(bottom = NeetechsTokens.spaceSm.dp), size = 96.dp) { NtIcon(icon, tint = Neetechs.colors.accentText, size = 32.dp) }
+        BasicText(title, Modifier.semantics { heading() }, style = TextStyle(color = Neetechs.colors.text, fontSize = NeetechsTokens.fontTitle.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, textAlign = androidx.compose.ui.text.style.TextAlign.Center))
+        BasicText(body, style = TextStyle(color = Neetechs.colors.textSecondary, fontSize = NeetechsTokens.fontSubtitle.sp, lineHeight = 22.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center))
+        if (action != null) Box(Modifier.padding(top = NeetechsTokens.spaceMd.dp)) { action() }
     }
 }
 

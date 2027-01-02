@@ -67,6 +67,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -79,7 +80,7 @@ private val MinTouch: Dp = NeetechsTokens.sizeTouchHit.dp
 
 @Composable
 private fun label(text: String, color: androidx.compose.ui.graphics.Color) =
-    BasicText(text, style = TextStyle(color = color, fontSize = NeetechsTokens.fontBody.sp, fontWeight = FontWeight.Medium))
+    BasicText(text, style = TextStyle(color = color, fontSize = NeetechsTokens.fontSubtitle.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, textAlign = androidx.compose.ui.text.style.TextAlign.Center))
 
 /** Compact button. [tapFeedback] opts in to a 0.97 press dip (instant and unscaled with reduced motion). */
 @Composable
@@ -90,6 +91,10 @@ fun NtButton(
     enabled: Boolean = true,
     accent: Boolean = false,
     tapFeedback: Boolean = false,
+    danger: Boolean = false,
+    icon: com.neetechs.ui.icons.NtIcons? = null,
+    /** No fill until pressed, for a secondary link such as "See all" beside a heading. */
+    plain: Boolean = false,
 ) {
     val colors = Neetechs.colors
     val motion = Neetechs.motion
@@ -102,13 +107,24 @@ fun NtButton(
             .defaultMinSize(minWidth = MinTouch, minHeight = MinTouch)
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .clip(shape)
-            .background(if (accent) colors.accent else colors.raised)
-            .border(1.dp, if (accent) colors.accent else colors.line, shape)
+            // The main action is solid; every other button is a quiet tonal fill, so only one thing on a screen asks for attention.
+            .background(when {
+                accent -> if (pressed) colors.accentPressed else colors.accent
+                danger -> colors.danger.copy(alpha = if (pressed) 0.2f else NtTint)
+                plain -> if (pressed) colors.hover else Color.Transparent
+                else -> if (pressed) colors.pressed else colors.hover
+            })
             .clickable(interactionSource = source, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = NeetechsTokens.spaceMd.dp),
+            .padding(horizontal = if (plain) NeetechsTokens.spaceMd.dp else NeetechsTokens.spaceLg.dp),
         contentAlignment = Alignment.Center,
     ) {
-        label(text, if (!enabled) colors.textDisabled else if (accent) colors.onAccent else colors.text)
+        val ink = if (!enabled) colors.textDisabled else if (accent) colors.onAccent else if (danger) colors.danger else if (plain) colors.accentText else colors.text
+        androidx.compose.foundation.layout.Row(
+            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(NeetechsTokens.spaceSm.dp), verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (icon != null) NtIcon(icon, tint = ink, size = 18.dp)
+            label(text, ink)
+        }
     }
 }
 
@@ -136,8 +152,17 @@ fun NtSwitch(
             .toggleable(value = checked, interactionSource = source, indication = null, role = Role.Switch, onValueChange = onCheckedChange),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        SwitchTrack(checked, x, thumbW, thumbH)
+        Box(Modifier.width(NeetechsTokens.spaceMd.dp))
+        label(label, colors.text)
+    }
+}
+
+@Composable
+internal fun SwitchTrack(checked: Boolean, x: Dp, thumbW: Dp = 18.dp, thumbH: Dp = 18.dp) {
+    val colors = Neetechs.colors
         Box(
-            Modifier.size(trackW, 24.dp).clip(CircleShape)
+            Modifier.size(40.dp, 24.dp).clip(CircleShape)
                 .background(if (checked) colors.accent else colors.inset)
                 .border(1.dp, if (checked) colors.accent else colors.lineStrong, CircleShape),
         ) {
@@ -146,9 +171,6 @@ fun NtSwitch(
                     .background(if (checked) colors.onAccent else colors.textSecondary),
             )
         }
-        Box(Modifier.width(NeetechsTokens.spaceMd.dp))
-        label(label, colors.text)
-    }
 }
 
 /**
@@ -247,11 +269,12 @@ fun NtActionButton(
         NtOutcome.Cancelled -> colors.warning
         null -> if (primary) colors.onAccent else colors.accent
     }
+    val strings = LocalNtStrings.current
     val description = when {
-        busy -> "Working"
-        outcome == NtOutcome.Success -> "Done"
-        outcome == NtOutcome.Error -> "Failed"
-        outcome == NtOutcome.Cancelled -> "Cancelled"
+        busy -> strings.working
+        outcome == NtOutcome.Success -> strings.done
+        outcome == NtOutcome.Error -> strings.failed
+        outcome == NtOutcome.Cancelled -> strings.cancelled
         else -> ""
     }
     Box(
@@ -265,9 +288,10 @@ fun NtActionButton(
             .padding(horizontal = NeetechsTokens.spaceMd.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Box(
+        // Gone the moment work stops: an idle button must never look busy.
+        if (busy || outcome != null) Box(
             Modifier.align(Alignment.BottomStart).fillMaxWidth(shown).height(3.dp)
-                .background(barColor).semantics { contentDescription = "Progress" },
+                .background(barColor).semantics { contentDescription = strings.progress },
         )
         label(text, if (primary) colors.onAccent else colors.text)
     }
@@ -327,7 +351,7 @@ fun NtSkeletonHandoff(loaded: Boolean, skeleton: @Composable () -> Unit, modifie
 
 /** Segmented control whose selection pill glides between options. Reduced motion jumps instantly. */
 @Composable
-fun NtSegmentedControl(options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+fun NtSegmentedControl(options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, fill: Boolean = false) {
     val colors = Neetechs.colors
     val motion = Neetechs.motion
     val density = LocalDensity.current
@@ -337,15 +361,18 @@ fun NtSegmentedControl(options: List<String>, selected: Int, onSelect: (Int) -> 
     val pillW by animateDpAsState(with(density) { ws.getOrElse(selected) { 0 }.toDp() }, motion.settle(), label = "pillW")
     val shape = RoundedCornerShape(NeetechsTokens.radiusPanel.dp)
     Box(modifier.clip(shape).background(colors.inset).border(1.dp, colors.line, shape).padding(2.dp)) {
-        Box(Modifier.absoluteOffset(x = pillX).width(pillW).height(MinTouch - 4.dp).clip(shape).background(colors.accent))
+        // Positions are measured from the left, so the pill starts there in right-to-left layouts too.
+        Box(Modifier.align(androidx.compose.ui.AbsoluteAlignment.TopLeft).absoluteOffset(x = pillX).width(pillW).height(MinTouch).clip(shape).background(colors.raised).border(1.dp, colors.lineStrong, shape))
         Row(Modifier.selectableGroup()) {
             options.forEachIndexed { i, text ->
                 Box(
-                    Modifier.defaultMinSize(minHeight = MinTouch - 4.dp).padding(horizontal = NeetechsTokens.spaceMd.dp)
+                    (if (fill) Modifier.weight(1f) else Modifier)
                         .onGloballyPositioned { xs[i] = it.positionInParent().x.toInt() - 0; ws[i] = it.size.width }
-                        .selectable(selected = i == selected, role = Role.RadioButton, onClick = { onSelect(i) }),
+                        .selectable(selected = i == selected, role = Role.RadioButton, onClick = { onSelect(i) })
+                        // Inside the target, so the whole segment can be tapped and not only its text.
+                        .defaultMinSize(minWidth = MinTouch, minHeight = MinTouch).padding(horizontal = NeetechsTokens.spaceMd.dp),
                     contentAlignment = Alignment.Center,
-                ) { label(text, if (i == selected) colors.onAccent else colors.text) }
+                ) { label(text, if (i == selected) colors.accentText else colors.textSecondary) }
             }
         }
     }

@@ -34,6 +34,10 @@ class ContrastTest {
         Triple("onViolet" to T.colorOnViolet, "violet" to T.colorViolet, 4.5),
         Triple("accentText" to T.colorAccentText, "inset" to T.colorInset, 4.5),
         Triple("textSecond" to T.colorTextSecond, "inset" to T.colorInset, 4.5),
+        Triple("textMuted" to T.colorTextMuted, "raised" to T.colorRaised, 4.5),
+        Triple("accentText" to T.colorAccentText, "raised" to T.colorRaised, 4.5),
+        Triple("onViolet" to T.colorOnViolet, "violetPress" to T.colorVioletPress, 4.5),
+        Triple("accentText" to T.colorAccentText, "selected" to T.colorSelected, 3.0),
         Triple("focus" to T.colorFocus, "surface" to T.colorSurface, 3.0),
         Triple("focus" to T.colorFocus, "inset" to T.colorInset, 3.0),
     )
@@ -45,6 +49,20 @@ class ContrastTest {
             if (r < min) failures += "$scheme ${fg.first} on ${bg.first}: %.2f < %.1f".format(r, min)
         }
         assertTrue("Contrast failures:\n" + failures.joinToString("\n"), failures.isEmpty())
+    }
+
+    /** Tiles, tags and the danger button put ink on a 10% tint of itself over a raised surface. */
+    @Test fun inkOnItsOwnTintIsReadableInEveryScheme() {
+        fun mix(ink: Long, base: Long): Long = listOf(16, 8, 0).fold(0xFF000000L) { out, shift ->
+            val a = (ink shr shift) and 255; val b = (base shr shift) and 255
+            out or (Math.round(a * 0.10 + b * 0.90) shl shift)
+        }
+        val inks = listOf("accentText" to T.colorAccentText, "warning" to T.colorWarning, "danger" to T.colorDanger, "success" to T.colorSuccess, "textSecond" to T.colorTextSecond)
+        val failures = NeetechsScheme.entries.flatMap { s -> inks.mapNotNull { (name, token) ->
+            val r = ratio(token.argb(s), mix(token.argb(s), T.colorRaised.argb(s)))
+            if (r < if (name == "success") 3.0 else 4.5) "$s $name on its tint: %.2f".format(r) else null
+        } }
+        assertTrue(failures.joinToString("\n"), failures.isEmpty())
     }
 
     @Test fun theContrastFormulaMatchesKnownValues() {

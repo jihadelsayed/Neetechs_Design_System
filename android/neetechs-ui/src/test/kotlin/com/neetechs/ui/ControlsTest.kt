@@ -202,9 +202,9 @@ class TextFieldTest {
         rule.onNodeWithText("Required").assertIsDisplayed()
         assertTrue(rule.onAllNodesWithText("A hint").fetchSemanticsNodes().isEmpty())
         // Masking itself is PasswordVisualTransformation; the public contract is the Show/Hide toggle and the password keyboard.
-        rule.onNodeWithText("Show").performClick()
-        rule.onNodeWithText("Hide").assertIsDisplayed()
-        rule.onNodeWithText("Hide").performClick()
-        rule.onNodeWithText("Show").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Show").performClick()
+        rule.onNodeWithContentDescription("Hide").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Hide").performClick()
+        rule.onNodeWithContentDescription("Show").assertIsDisplayed()
     }
 }

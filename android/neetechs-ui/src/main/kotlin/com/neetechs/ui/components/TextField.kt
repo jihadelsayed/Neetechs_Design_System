@@ -54,19 +54,21 @@ fun NtTextField(
     error: String? = null,
     /** Applied to the editable field itself (not the labelled container), for example a test tag. */
     fieldModifier: Modifier = Modifier,
+    /** One extra icon action inside the field, for example "generate". */
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val colors = Neetechs.colors
     val source = remember { MutableInteractionSource() }
     val focused by source.collectIsFocusedAsState()
     var shown by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(NeetechsTokens.radiusPanel.dp)
-    val border = when { error != null -> colors.danger; focused -> colors.focus; else -> colors.line }
+    val border = when { error != null -> colors.danger; focused -> colors.focus; else -> colors.lineStrong }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NeetechsTokens.spaceXs.dp)) {
-        BasicText(label, Modifier.clearAndSetSemantics { }, style = TextStyle(color = colors.textSecondary, fontSize = NeetechsTokens.fontCaption.sp))
+        BasicText(label, Modifier.clearAndSetSemantics { }, style = TextStyle(color = colors.textSecondary, fontSize = NeetechsTokens.fontBody.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium))
         Row(
             Modifier.fillMaxWidth().defaultMinSize(minHeight = NeetechsTokens.sizeTouchHit.dp)
-                .background(colors.inset, shape).border(if (focused) 2.dp else 1.dp, border, shape)
-                .padding(horizontal = NeetechsTokens.spaceMd.dp, vertical = NeetechsTokens.spaceXs.dp),
+                .background(colors.raised, shape).border(if (focused) 2.dp else 1.dp, border, shape)
+                .padding(start = NeetechsTokens.spaceMd.dp, end = if (secret || trailing != null) 0.dp else NeetechsTokens.spaceMd.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(NeetechsTokens.spaceSm.dp),
         ) {
@@ -77,13 +79,15 @@ fun NtTextField(
                     keyboardType = if (secret) KeyboardType.Password else keyboardType,
                     autoCorrectEnabled = !secret && keyboardType == KeyboardType.Text,
                 ),
-                textStyle = TextStyle(color = colors.text, fontSize = NeetechsTokens.fontBody.sp),
+                textStyle = TextStyle(color = colors.text, fontSize = 16.sp, lineHeight = 22.sp),
                 cursorBrush = SolidColor(colors.accent),
                 // The editable area itself is a full-height touch target, not just the line of text inside the box.
                 modifier = fieldModifier.weight(1f).defaultMinSize(minHeight = NeetechsTokens.sizeTouchHit.dp).semantics { contentDescription = label },
                 decorationBox = { inner -> Box(Modifier.padding(vertical = NeetechsTokens.spaceSm.dp), contentAlignment = Alignment.CenterStart) { inner() } },
             )
-            if (secret) NtButton(if (shown) "Hide" else "Show", { shown = !shown })
+            if (secret) NtIconButton(if (shown) com.neetechs.ui.icons.NtIcons.EyeOff else com.neetechs.ui.icons.NtIcons.Eye,
+                if (shown) LocalNtStrings.current.hide else LocalNtStrings.current.show, { shown = !shown }, tint = colors.textMuted)
+            trailing?.invoke()
         }
         val note = error ?: hint
         if (note != null) BasicText(note, style = TextStyle(color = if (error != null) colors.danger else colors.textMuted, fontSize = NeetechsTokens.fontCaption.sp))

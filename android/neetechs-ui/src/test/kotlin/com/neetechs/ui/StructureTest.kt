@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: MIT
+package com.neetechs.ui
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasProgressBarRangeInfo
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.unit.dp
+import com.neetechs.ui.components.*
+import com.neetechs.ui.icons.NtIcons
+import com.neetechs.ui.theme.NeetechsTheme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class StructureTest {
+    @get:Rule val rule = createComposeRule()
+
+    @Test fun everyGeneratedIconStaysInsideItsGrid() {
+        NtIcons.entries.forEach {
+            val b = PathParser().parsePathString(it.pathData).toPath().getBounds()
+            assertTrue("$it $b", !b.isEmpty && b.left >= 0f && b.top >= 0f && b.right <= 24f && b.bottom <= 24f)
+        }
+    }
+
+    @Test fun destinationsAreTabsAndReportTheSelection() {
+        var chosen by mutableStateOf("home")
+        rule.setContent { NeetechsTheme { NtNavigationScaffold(listOf(NtDestination("home", "Home", NtIcons.Home), NtDestination("more", "More", NtIcons.Settings)), chosen, { chosen = it }) { NtBody(chosen) } } }
+        rule.onNodeWithTag("nav-home").assertIsSelected()
+        rule.onNodeWithTag("nav-more").performClick()
+        rule.onNodeWithTag("nav-more").assertIsSelected()
+    }
+
+    @Test fun aMenuOpensFromItsButtonRunsTheItemAndCloses() {
+        var ran = 0
+        rule.setContent { NeetechsTheme(reducedMotion = true) { NtMenuButton(listOf(NtMenuItem("Delete", NtIcons.Trash, danger = true) { ran++ })) } }
+        rule.onNodeWithContentDescription("More options").performClick()
+        rule.onNodeWithText("Delete").performClick()
+        rule.waitForIdle()
+        assertEquals(1, ran)
+        rule.onNodeWithText("Delete").assertDoesNotExist()
+    }
+
+    @Test fun aSliderCanBeSetWithoutDragging() {
+        rule.setContent { NeetechsTheme { var v by remember { mutableIntStateOf(20) }; NtSlider(v, { v = it }, 8..64, "Length") } }
+        rule.onNodeWithContentDescription("Length").performSemanticsAction(SemanticsActions.SetProgress) { it(200f) }
+        rule.onNodeWithContentDescription("Length").assert(hasProgressBarRangeInfo(ProgressBarRangeInfo(64f, 8f..64f, 55)))
+    }
+
+    @Test fun libraryWordsCanBeTranslated() {
+        rule.setContent { NeetechsTheme(strings = NtStrings(back = "Tillbaka")) { NtTopBar("Detalj", {}) } }
+        rule.onNodeWithContentDescription("Tillbaka").assertExists()
+    }
+
+    @Test fun aWholeSegmentCanBeTappedNotOnlyItsText() {
+        var chosen by mutableIntStateOf(0)
+        rule.setContent { NeetechsTheme(reducedMotion = true) { NtSegmentedControl(listOf("A", "B"), chosen, { chosen = it }) } }
+        val size = rule.onNodeWithText("B").fetchSemanticsNode().size
+        val min = with(rule.density) { 44.dp.roundToPx() }
+        assertTrue("$size", size.width >= min && size.height >= min)
+        rule.onNodeWithText("B").performClick()
+        rule.onNodeWithText("B").assertIsSelected()
+    }
+
+    @Test fun anIdleActionShowsNoProgress() {
+        var busy by mutableStateOf(true)
+        rule.setContent { NeetechsTheme { NtActionButton("Save", busy, {}) } }
+        rule.onNodeWithContentDescription("Progress", useUnmergedTree = true).assertExists()
+        busy = false
+        rule.onNodeWithContentDescription("Progress", useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    @Test fun aSwitchRowIsOneNamedSwitch() {
+        var on by mutableStateOf(false)
+        rule.setContent { NeetechsTheme(reducedMotion = true) { NtSwitchRow("Numbers", on, { on = it }) } }
+        rule.onNodeWithText("Numbers").assertIsOff().performClick()
+        rule.onNodeWithText("Numbers").assertIsOn()
+    }
+}

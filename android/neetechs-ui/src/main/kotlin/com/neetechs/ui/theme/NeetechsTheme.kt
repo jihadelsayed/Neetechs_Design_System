@@ -19,6 +19,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import com.neetechs.ui.components.LocalNtStrings
+import com.neetechs.ui.components.NtStrings
 import com.neetechs.ui.motion.NeetechsMotion
 import com.neetechs.ui.tokens.NeetechsColorToken
 import com.neetechs.ui.tokens.NeetechsScheme
@@ -30,6 +32,7 @@ private fun NeetechsColorToken.color(scheme: NeetechsScheme) = Color(argb(scheme
 @Immutable
 class NeetechsColors(val scheme: NeetechsScheme, accent: Color? = null) {
     val accent: Color = accent ?: NeetechsTokens.colorViolet.color(scheme)
+    val accentPressed: Color = accent ?: NeetechsTokens.colorVioletPress.color(scheme)
     val onAccent = NeetechsTokens.colorOnViolet.color(scheme)
     val accentText = NeetechsTokens.colorAccentText.color(scheme)
     val surface = NeetechsTokens.colorSurface.color(scheme)
@@ -42,6 +45,7 @@ class NeetechsColors(val scheme: NeetechsScheme, accent: Color? = null) {
     val line = NeetechsTokens.colorLine.color(scheme)
     val lineStrong = NeetechsTokens.colorLineStrong.color(scheme)
     val hover = NeetechsTokens.colorHover.color(scheme)
+    val selected = NeetechsTokens.colorSelected.color(scheme)
     val pressed = NeetechsTokens.colorPressed.color(scheme)
     val focus = NeetechsTokens.colorFocus.color(scheme)
     val danger = NeetechsTokens.colorDanger.color(scheme)
@@ -67,11 +71,12 @@ fun NeetechsTheme(
     scheme: NeetechsScheme = if (isSystemInDarkTheme()) NeetechsScheme.Dark else NeetechsScheme.Light,
     reducedMotion: Boolean = rememberSystemReducedMotion(),
     accent: Color? = null,
+    strings: NtStrings = NtStrings(),
     content: @Composable () -> Unit,
 ) {
     val colors = remember(scheme, accent) { NeetechsColors(scheme, accent) }
     val motion = remember(reducedMotion) { NeetechsMotion(reducedMotion) }
-    CompositionLocalProvider(LocalNeetechsColors provides colors, LocalNeetechsMotion provides motion, content = content)
+    CompositionLocalProvider(LocalNeetechsColors provides colors, LocalNeetechsMotion provides motion, LocalNtStrings provides strings, content = content)
 }
 
 private fun Context.animationsDisabled(): Boolean =
