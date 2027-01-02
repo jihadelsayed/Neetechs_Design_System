@@ -134,4 +134,25 @@ class StructureTest {
         scale = 2f; rule.waitForIdle()
         rule.onNodeWithText("a1b2  c3d4\ne5f6  0718").assertIsDisplayed()
     }
+
+    @Test
+    fun digitsAreReadOneByOneAndStayInOrder() {
+        var scale by mutableStateOf(1f)
+        rule.setContent { NeetechsTheme(NeetechsScheme.Light, false) {
+            CompositionLocalProvider(LocalDensity provides Density(1f, scale), androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Rtl) { Box(Modifier.width(180.dp)) { NtDigits("012345") } }
+        } }
+        fun height() = rule.onNodeWithContentDescription("0 1 2 3 4 5").assertIsDisplayed().fetchSemanticsNode().size.height
+        val one = height()
+        scale = 2f; rule.waitForIdle()   // two lines rather than a cut or shrunken number
+        org.junit.Assert.assertTrue("$one, then ${height()}", height() > 1.8 * one)
+    }
+
+    @Test
+    fun theScanFrameLeavesItsWindowInsideThePicture() {
+        for ((w, h) in listOf(360f to 640f, 320f to 300f, 900f to 400f)) {
+            val r = scanWindow(androidx.compose.ui.geometry.Size(w, h), 280f)
+            org.junit.Assert.assertEquals(r.width, r.height, 0.01f)
+            org.junit.Assert.assertTrue("$w x $h: $r", r.left >= 24f && r.top >= 24f && r.right <= w - 24f && r.bottom <= h - 24f && r.width <= 280f)
+        }
+    }
 }
