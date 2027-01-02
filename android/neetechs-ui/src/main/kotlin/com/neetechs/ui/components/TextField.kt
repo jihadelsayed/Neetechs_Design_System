@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
@@ -64,7 +65,7 @@ fun NtTextField(
         Row(
             Modifier.fillMaxWidth().defaultMinSize(minHeight = NeetechsTokens.sizeTouchHit.dp)
                 .background(colors.inset, shape).border(if (focused) 2.dp else 1.dp, border, shape)
-                .padding(horizontal = NeetechsTokens.spaceMd.dp, vertical = NeetechsTokens.spaceSm.dp),
+                .padding(horizontal = NeetechsTokens.spaceMd.dp, vertical = NeetechsTokens.spaceXs.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(NeetechsTokens.spaceSm.dp),
         ) {
@@ -77,7 +78,9 @@ fun NtTextField(
                 ),
                 textStyle = TextStyle(color = colors.text, fontSize = NeetechsTokens.fontBody.sp),
                 cursorBrush = SolidColor(colors.accent),
-                modifier = fieldModifier.weight(1f).semantics { contentDescription = label },
+                // The editable area itself is a full-height touch target, not just the line of text inside the box.
+                modifier = fieldModifier.weight(1f).defaultMinSize(minHeight = NeetechsTokens.sizeTouchHit.dp).semantics { contentDescription = label },
+                decorationBox = { inner -> Box(Modifier.padding(vertical = NeetechsTokens.spaceSm.dp), contentAlignment = Alignment.CenterStart) { inner() } },
             )
             if (secret) NtButton(if (shown) "Hide" else "Show", { shown = !shown })
         }
