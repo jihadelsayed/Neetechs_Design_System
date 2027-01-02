@@ -31,6 +31,7 @@ private fun NeetechsColorToken.color(scheme: NeetechsScheme) = Color(argb(scheme
 class NeetechsColors(val scheme: NeetechsScheme, accent: Color? = null) {
     val accent: Color = accent ?: NeetechsTokens.colorViolet.color(scheme)
     val onAccent = NeetechsTokens.colorOnViolet.color(scheme)
+    val accentText = NeetechsTokens.colorAccentText.color(scheme)
     val surface = NeetechsTokens.colorSurface.color(scheme)
     val raised = NeetechsTokens.colorRaised.color(scheme)
     val inset = NeetechsTokens.colorInset.color(scheme)

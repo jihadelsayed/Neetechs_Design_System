@@ -58,7 +58,7 @@ fun NtTextField(
     val source = remember { MutableInteractionSource() }
     val focused by source.collectIsFocusedAsState()
     var shown by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(NeetechsTokens.radiusBase.dp)
+    val shape = RoundedCornerShape(NeetechsTokens.radiusPanel.dp)
     val border = when { error != null -> colors.danger; focused -> colors.focus; else -> colors.line }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NeetechsTokens.spaceXs.dp)) {
         BasicText(label, style = TextStyle(color = colors.textSecondary, fontSize = NeetechsTokens.fontCaption.sp))

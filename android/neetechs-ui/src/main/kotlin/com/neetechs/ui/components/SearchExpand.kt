@@ -59,7 +59,7 @@ fun NtSearchExpand(
     // Focus loss collapses only after the field has really had focus (the first callback reports "not focused").
     var hadFocus by remember { mutableStateOf(false) }
     LaunchedEffect(expanded) { if (expanded) focus.requestFocus() else hadFocus = false }
-    val shape = RoundedCornerShape(NeetechsTokens.radiusBase.dp)
+    val shape = RoundedCornerShape(NeetechsTokens.radiusPanel.dp)
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         NtButton(text = label, onClick = { onExpandedChange(!expanded) }, modifier = Modifier.semantics { contentDescription = label })
         AnimatedVisibility(

@@ -96,7 +96,7 @@ fun NtButton(
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val scale by animateFloatAsState(if (tapFeedback && pressed) motion.pressScale else 1f, motion.feedback(), label = "press")
-    val shape = RoundedCornerShape(NeetechsTokens.radiusSmall.dp)
+    val shape = RoundedCornerShape(NeetechsTokens.radiusPanel.dp)
     Box(
         modifier
             .defaultMinSize(minWidth = MinTouch, minHeight = MinTouch)
@@ -167,7 +167,7 @@ fun NtHoldButton(
 ) {
     val colors = Neetechs.colors
     val state = rememberHoldToConfirmState(durationMs, onConfirm, onCancel)
-    val shape = RoundedCornerShape(NeetechsTokens.radiusSmall.dp)
+    val shape = RoundedCornerShape(NeetechsTokens.radiusPanel.dp)
     Box(
         modifier
             .defaultMinSize(minWidth = MinTouch, minHeight = MinTouch)
@@ -229,10 +229,12 @@ fun NtActionButton(
     modifier: Modifier = Modifier,
     progress: Float? = null,
     outcome: NtOutcome? = null,
+    /** The one main action of a screen: filled with the accent. */
+    primary: Boolean = false,
 ) {
     val colors = Neetechs.colors
     val motion = Neetechs.motion
-    val shape = RoundedCornerShape(NeetechsTokens.radiusSmall.dp)
+    val shape = RoundedCornerShape(NeetechsTokens.radiusPanel.dp)
     val target = when {
         outcome != null -> 1f
         busy -> progress?.coerceIn(0f, 1f) ?: 0.35f
@@ -243,7 +245,7 @@ fun NtActionButton(
         NtOutcome.Success -> colors.success
         NtOutcome.Error -> colors.danger
         NtOutcome.Cancelled -> colors.warning
-        null -> colors.accent
+        null -> if (primary) colors.onAccent else colors.accent
     }
     val description = when {
         busy -> "Working"
@@ -256,8 +258,8 @@ fun NtActionButton(
         modifier
             .defaultMinSize(minWidth = MinTouch, minHeight = MinTouch)
             .clip(shape)
-            .background(colors.raised)
-            .border(1.dp, colors.line, shape)
+            .background(if (primary) colors.accent else colors.raised)
+            .border(1.dp, if (primary) colors.accent else colors.line, shape)
             .clickable(role = Role.Button) { if (!busy) onActivate() }
             .semantics { stateDescription = description }
             .padding(horizontal = NeetechsTokens.spaceMd.dp),
@@ -267,7 +269,7 @@ fun NtActionButton(
             Modifier.align(Alignment.BottomStart).fillMaxWidth(shown).height(3.dp)
                 .background(barColor).semantics { contentDescription = "Progress" },
         )
-        label(text, colors.text)
+        label(text, if (primary) colors.onAccent else colors.text)
     }
 }
 
@@ -333,7 +335,7 @@ fun NtSegmentedControl(options: List<String>, selected: Int, onSelect: (Int) -> 
     val ws = remember(options.size) { androidx.compose.runtime.mutableStateListOf(*Array(options.size) { 0 }) }
     val pillX by animateDpAsState(with(density) { xs.getOrElse(selected) { 0 }.toDp() }, motion.settle(), label = "pillX")
     val pillW by animateDpAsState(with(density) { ws.getOrElse(selected) { 0 }.toDp() }, motion.settle(), label = "pillW")
-    val shape = RoundedCornerShape(NeetechsTokens.radiusBase.dp)
+    val shape = RoundedCornerShape(NeetechsTokens.radiusPanel.dp)
     Box(modifier.clip(shape).background(colors.inset).border(1.dp, colors.line, shape).padding(2.dp)) {
         Box(Modifier.absoluteOffset(x = pillX).width(pillW).height(MinTouch - 4.dp).clip(shape).background(colors.accent))
         Row(Modifier.selectableGroup()) {

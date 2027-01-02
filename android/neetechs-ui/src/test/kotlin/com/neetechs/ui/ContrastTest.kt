@@ -32,6 +32,8 @@ class ContrastTest {
         Triple("success" to T.colorSuccess, "surface" to T.colorSurface, 4.5),
         Triple("warning" to T.colorWarning, "surface" to T.colorSurface, 4.5),
         Triple("onViolet" to T.colorOnViolet, "violet" to T.colorViolet, 4.5),
+        Triple("accentText" to T.colorAccentText, "inset" to T.colorInset, 4.5),
+        Triple("textSecond" to T.colorTextSecond, "inset" to T.colorInset, 4.5),
         Triple("focus" to T.colorFocus, "surface" to T.colorSurface, 3.0),
         Triple("focus" to T.colorFocus, "inset" to T.colorInset, 3.0),
     )
